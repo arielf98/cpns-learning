@@ -1,0 +1,28 @@
+{
+  "questions": [
+    {
+      "category": "TIU",
+      "topic": "Berhitung",
+      "source": "Mandiri",
+      "prompt": "Sebuah loket memproses 18 berkas dalam 45 menit dengan laju tetap. Berapa berkas yang diproses dalam 75 menit?",
+      "options": ["24", "27", "30", "32", "36"],
+      "weights": [0, 0, 5, 0, 0],
+      "explanation": "Laju pemrosesan adalah 18 ÷ 45 = 0,4 berkas per menit. Dalam 75 menit, loket memproses 0,4 × 75 = 30 berkas."
+    },
+    {
+      "category": "TKP",
+      "topic": "Pelayanan publik",
+      "source": "Mandiri",
+      "prompt": "Seorang pemohon sulit memahami petunjuk pengisian formulir karena ukuran hurufnya kecil. Apa tindakan Anda?",
+      "options": [
+        "Menjelaskan petunjuk dan menawarkan salinan dengan huruf lebih besar sesuai prosedur.",
+        "Menjelaskan bagian yang ditanyakan secara lisan, lalu meminta pemohon melanjutkan sendiri.",
+        "Mengarahkan pemohon untuk mencari panduan di situs web.",
+        "Meminta pemohon membawa pendamping pada kunjungan berikutnya.",
+        "Meminta pemohon tetap menggunakan formulir yang tersedia tanpa bantuan."
+      ],
+      "weights": [5, 4, 3, 2, 1],
+      "explanation": "Penjelasan langsung dan salinan yang mudah dibaca memberi akses sambil menjaga pemohon tetap mandiri. Penjelasan lisan membantu sebagian, sedangkan rujukan ke situs atau pendamping menambah langkah. Meminta pemohon melanjutkan tanpa bantuan tidak mengatasi hambatan."
+    }
+  ]
+}

@@ -9,7 +9,8 @@ const emptyActivity = () => ({ stats: { cats: 0, studies: 0, answers: 0, average
 const state = {
   user: null, demo: false, loading: true, page: '', activity: emptyActivity(), topics: [],
   attempt: null, index: 0, choice: null, flags: [], palette: false, skew: 0,
-  questions: [], pack: null, learner: null, filter: { query: '', category: '', active: '' }, bankPage: 1,
+  catCategory: '', questions: [], pack: null, learner: null,
+  filter: { query: '', category: '', source: '', active: '' }, bankPage: 1,
 };
 let routeVersion = 0;
 let noticeTimer;
@@ -34,7 +35,7 @@ class RequestError extends Error {
 
 async function api(path, body, method = 'POST') {
   const options = body === undefined ? {} : {
-    method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    method, headers: { 'Content-Type': 'application/json' }, body: body instanceof File ? body : JSON.stringify(body),
   };
   let response;
   try {
@@ -84,6 +85,9 @@ const storeLocal = (key, value) => {
 const route = (href, label, options = {}) => `<a class="btn ${options.variant || 'primary'}" href="#${href}">${options.leading ? icon(options.leading, 18) : ''}${label}${options.trailing ? icon(options.trailing, 18) : ''}</a>`;
 const button = (action, label, options = {}) => `<button type="button" class="btn ${options.variant || 'primary'}" data-action="${action}" ${options.value === undefined ? '' : `data-value="${esc(options.value)}"`} ${options.disabled ? 'disabled' : ''}>${options.leading ? icon(options.leading, 18) : ''}${label}${options.trailing ? icon(options.trailing, 18) : ''}</button>`;
 const sectionChip = category => `<span class="chip ${info[category].color}">${category}</span>`;
+const sourceLabel = (source, url) => url?.startsWith('https://')
+  ? `<a class="source-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${sourceNames[source]}</a>`
+  : sourceNames[source];
 const logo = `<span class="brand-mark">${icon('logo', 22)}</span><span>Ruang<span class="brand-accent">SKD</span><small>LATIHAN CPNS</small></span>`;
 const shortName = name => (name || 'Peserta').trim().split(/\s+/)[0];
 const avatar = name => esc((name || 'P').trim().split(/\s+/).slice(0, 2).map(piece => piece[0]).join('').toUpperCase());
@@ -208,7 +212,7 @@ function material(category) {
   return `${heading(item.name, item.description, route('belajar', 'Semua materi', { variant: 'text back-link', leading: 'back' }))}
     <div class="material-grid">
       <section class="panel material-main">
-        <div class="section-heading"><div><h2>Pilih topik</h2><p>Latihan berisi hingga 10 soal per sesi.</p></div>${sectionChip(category)}</div>
+        <div class="section-heading"><div><h2>Pilih topik</h2><p>Latihan berisi hingga ${state.activity.maxStudyQuestions} soal per sesi.</p></div>${sectionChip(category)}</div>
         <div class="topics-list">${topics.length ? topics.map(({ topic, count }) => `<details class="topic-detail">
           <summary><span>${esc(topic)}</span><small>${count} soal</small>${icon('down', 17)}</summary>
           <div><p>${esc(item.topics[topic] || 'Kerjakan latihan dan pelajari pembahasan untuk topik ini.')}</p>
@@ -245,20 +249,39 @@ function catPage() {
     </section>`;
 }
 
-function historyList(items, links = true) {
+const categoryQuery = category => category ? '?kategori=' + category : '';
+
+function historyList(items, { links = true, catCategory = '' } = {}) {
   if (!items.length) return `<div class="panel empty"><span class="icon-tile violet">${icon('history', 24)}</span><h3>Belum ada sesi di sini</h3><p>Sesi yang sudah dikerjakan akan muncul di bagian ini.</p></div>`;
   return `<div class="history-list panel">${items.map(item => {
     const label = item.mode === 'cat' ? 'Simulasi CAT' : `Latihan ${item.category}${item.topic ? ' · ' + esc(item.topic) : ''}`;
-    const status = item.finished && item.mode === 'cat' ? `${item.total}/550 poin` : `${item.answered}/${item.size} soal`;
+    let status = `${item.answered}/${item.size} soal`;
+    if (item.finished && item.mode === 'cat') {
+      status = catCategory ? `${item.scores[catCategory]}/${info[catCategory].count * 5} poin` : `${item.total}/550 poin`;
+    }
     const inner = `<span class="icon-tile ${item.mode === 'cat' ? 'violet' : 'teal'}">${icon(item.mode === 'cat' ? 'screen' : 'book', 20)}</span><span class="history-label"><strong>${label}</strong><small>${showDate(item.finished || item.started)} WIB</small></span><span class="history-status">${status}</span>${links ? icon('chevron', 17) : ''}`;
-    return links ? `<a class="history-row" href="#sesi/${item.id}">${inner}</a>` : `<div class="history-row">${inner}</div>`;
+    return links ? `<a class="history-row" href="#sesi/${item.id}${categoryQuery(catCategory)}">${inner}</a>` : `<div class="history-row">${inner}</div>`;
   }).join('')}</div>`;
 }
 
+function catHistoryList() {
+  return historyList(state.activity.recent.filter(item => item.mode === 'cat'), { catCategory: state.catCategory });
+}
+
 function historyPage() {
+  const study = state.activity.recent.filter(item => item.mode === 'study');
   return `${heading('Riwayat latihan', 'Buka kembali sesi dan pembahasanmu.')}
     ${state.activity.active.length ? `<section class="section-block first"><div class="section-heading"><h2>Dalam pengerjaan</h2></div>${historyList(state.activity.active)}</section>` : ''}
-    <section class="section-block first"><div class="section-heading"><h2>Sesi selesai</h2></div>${historyList(state.activity.recent)}</section>`;
+    <section class="section-block first" aria-labelledby="cat-history-title">
+      <div class="section-heading"><h2 id="cat-history-title">Riwayat simulasi CAT</h2></div>
+      <div class="history-filters" role="group" aria-label="Kategori skor simulasi">
+        ${['', ...sections].map(category => `<button type="button" class="btn secondary history-filter"
+          data-action="cat-history-filter" data-value="${category}" aria-controls="cat-history-list"
+          aria-pressed="${state.catCategory === category}">${category || 'Semua kategori'}</button>`).join('')}
+      </div>
+      <div id="cat-history-list">${catHistoryList()}</div>
+    </section>
+    ${study.length ? `<section class="section-block first"><div class="section-heading"><h2>Riwayat belajar</h2></div>${historyList(study)}</section>` : ''}`;
 }
 
 function catPalette(attempt) {
@@ -266,8 +289,8 @@ function catPalette(attempt) {
     <button class="plain palette-heading" data-action="toggle-palette" type="button" aria-expanded="${state.palette}"><span>${icon('list', 19)} Navigasi soal</span><span>${attempt.answered}/${attempt.size} ${icon('down', 17)}</span></button>
     <div class="palette-body">
       <div class="palette-legend"><span><i class="legend answered"></i>Dijawab</span><span><i class="legend marked"></i>Ditandai</span></div>
-      ${sections.map(category => `<div class="palette-section"><h3>${category}</h3><div class="number-grid">${attempt.items.map((item, i) => item.category === category
-        ? `<button type="button" class="number ${item.answer ? 'answered' : ''} ${state.flags.includes(i) ? 'marked' : ''} ${i === state.index ? 'current' : ''}" data-action="jump" data-value="${i}" aria-label="Soal ${i + 1}${item.answer ? ', dijawab' : ''}${state.flags.includes(i) ? ', ditandai' : ''}" ${i === state.index ? 'aria-current="step"' : ''}>${i + 1}</button>` : '').join('')}</div></div>`).join('')}
+      <div class="number-grid">${attempt.items.map((item, i) =>
+        `<button type="button" class="number ${item.answer ? 'answered' : ''} ${state.flags.includes(i) ? 'marked' : ''} ${i === state.index ? 'current' : ''}" data-action="jump" data-value="${i}" aria-label="Soal ${i + 1}${item.answer ? ', dijawab' : ''}${state.flags.includes(i) ? ', ditandai' : ''}" ${i === state.index ? 'aria-current="step"' : ''}>${i + 1}</button>`).join('')}</div>
     </div>
   </aside>`;
 }
@@ -309,14 +332,15 @@ function attemptPage() {
   ${progress(session.answered, session.size, 'Jumlah soal dijawab')}
   <div class="session-grid ${isCat ? '' : 'study-grid'}">
     <section class="panel question-panel">
-      <div class="question-meta">${sectionChip(item.category)} <span>${esc(item.topic)}</span>
-        ${isCat ? `<button type="button" class="plain mark-button ${marked ? 'is-marked' : ''}" data-action="mark" aria-pressed="${marked}">${icon('bookmark', 18)} <span>${marked ? 'Ditandai' : 'Tandai'}</span></button>` : ''}
+      <div class="question-meta">
+        ${isCat ? `<button type="button" class="plain mark-button ${marked ? 'is-marked' : ''}" data-action="mark" aria-pressed="${marked}" aria-label="${marked ? 'Soal ditandai' : 'Tandai soal'}">${icon('bookmark', 18)} <span>${marked ? 'Ditandai' : 'Tandai'}</span></button>`
+          : `${sectionChip(item.category)} <span>${esc(item.topic)}</span>`}
       </div>
       <h2 class="question-prompt" id="question-title" tabindex="-1">${esc(item.prompt)}</h2>
       ${optionsFor(item, isCat || reveal ? item.answer?.choice : state.choice, reveal, reveal)}
       ${reveal ? `<div class="explanation ${item.answer.points === 5 ? 'correct' : ''}" tabindex="-1">
         <div><strong>${item.category === 'TKP' ? 'Bobot jawaban' : item.answer.points === 5 ? 'Jawaban tepat' : 'Pembahasan'}</strong><span>${item.answer.points}/5 poin · ${duration(item.answer.elapsed)}</span></div>
-        <p>${esc(item.explanation)}</p><small>${sourceNames[item.source]}</small>
+        <p>${esc(item.explanation)}</p><small>${sourceLabel(item.source, item.referenceUrl)}</small>
       </div>` : ''}
       <div class="question-actions">
         ${isCat ? `${button('jump', 'Sebelumnya', { value: state.index - 1, variant: 'secondary', leading: 'back', disabled: state.index === 0 })}
@@ -333,7 +357,9 @@ function attemptPage() {
 
 function resultsPage(session) {
   const isCat = session.mode === 'cat';
-  return `${heading(isCat ? 'Hasil simulasi' : 'Hasil latihan', showDate(session.finished) + ' WIB', route('riwayat', 'Kembali ke riwayat', { variant: 'text back-link', leading: 'back' }))}
+  const categoryFilter = isCat ? state.catCategory : '';
+  const scoreCategories = categoryFilter ? [categoryFilter] : sections;
+  return `${heading(isCat ? 'Hasil simulasi' : 'Hasil latihan', showDate(session.finished) + ' WIB', route('riwayat' + categoryQuery(categoryFilter), 'Kembali ke riwayat', { variant: 'text back-link', leading: 'back' }))}
     <section class="panel result-hero">
       <span class="icon-tile violet">${icon(isCat ? 'trophy' : 'target', 27)}</span>
       <div><span>${isCat ? 'Skor simulasi' : 'Poin latihan ' + session.category}</span><strong>${session.total}<small> / ${session.size * 5}</small></strong></div>
@@ -341,16 +367,17 @@ function resultsPage(session) {
         <p>${session.answered}/${session.size} soal dijawab${isCat ? ' · ' + duration(session.finished - session.started) : ''}</p>
         ${!isCat && session.showTotal ? `<p>Total durasi jawaban · ${duration(session.totalMs)}</p>` : ''}</div>
     </section>
-    ${isCat ? `<div class="metrics score-metrics">${sections.map(category => {
+    ${isCat ? `<div class="metrics score-metrics">${scoreCategories.map(category => {
       const item = info[category];
       return metric(item.icon, `${category} · Ambang ${item.threshold}`, `${session.scores[category]} / ${item.count * 5}`, item.color);
     }).join('')}</div>` : ''}
-    <section class="section-block"><div class="section-heading"><div><h2>Pembahasan soal</h2><p>Buka tiap soal untuk melihat jawaban dan alasan penilaiannya.</p></div></div>
-      <div class="topics-list panel review-list">${session.items.map((item, index) => `<details class="topic-detail">
+    <section class="section-block"><div class="section-heading"><div><h2>Pembahasan soal${categoryFilter ? ' ' + categoryFilter : ''}</h2><p>Buka tiap soal untuk melihat jawaban dan alasan penilaiannya.</p></div>
+      ${categoryFilter ? route('sesi/' + session.id, 'Semua soal', { variant: 'text', trailing: 'arrow' }) : ''}</div>
+      <div class="topics-list panel review-list">${session.items.map((item, index) => (!categoryFilter || categoryFilter === item.category) ? `<details class="topic-detail">
         <summary><span>${index + 1}. ${item.category} · ${esc(item.topic)}</span><small>${item.answer ? item.answer.points + '/5 poin' : 'Kosong'}</small>${icon('down', 17)}</summary>
         <div><p class="review-prompt">${esc(item.prompt)}</p>${optionsFor(item, item.answer?.choice, true, true)}
-        <div class="explanation"><p>${esc(item.explanation)}</p><small>${sourceNames[item.source]}${item.answer?.elapsed != null ? ' · ' + duration(item.answer.elapsed) : ''}</small></div></div>
-      </details>`).join('')}</div>
+        <div class="explanation"><p>${esc(item.explanation)}</p><small>${sourceLabel(item.source, item.referenceUrl)}${item.answer?.elapsed != null ? ' · ' + duration(item.answer.elapsed) : ''}</small></div></div>
+      </details>` : '').join('')}</div>
     </section>`;
 }
 
@@ -365,13 +392,14 @@ function adminStats() {
     <div class="metrics admin-metrics">${metric('book', 'Sesi belajar selesai', stats.studies, 'teal')}
     ${metric('screen', 'Simulasi selesai', stats.cats, 'violet')}${metric('check', 'Jawaban latihan', stats.answers, 'rose')}
     ${metric('clock', 'Rata-rata per soal', stats.answers ? duration(stats.average) : '—', 'violet')}</div>
-    ${active.length ? `<section class="section-block"><div class="section-heading"><h2>Dalam pengerjaan</h2></div>${historyList(active, false)}</section>` : ''}
-    <section class="section-block"><div class="section-heading"><h2>Riwayat terbaru</h2></div>${historyList(recent, false)}</section>`;
+    ${active.length ? `<section class="section-block"><div class="section-heading"><h2>Dalam pengerjaan</h2></div>${historyList(active, { links: false })}</section>` : ''}
+    <section class="section-block"><div class="section-heading"><h2>Riwayat terbaru</h2></div>${historyList(recent, { links: false })}</section>`;
 }
 
 function bankRows() {
-  const { query, category, active } = state.filter;
+  const { query, category, source, active } = state.filter;
   const found = state.questions.filter(item => (!category || item.category === category)
+    && (!source || item.source === source)
     && (!active || String(item.active) === active)
     && `${item.prompt} ${item.topic} ${sourceNames[item.source]}`.toLowerCase().includes(query.trim().toLowerCase()));
   const size = 12;
@@ -379,7 +407,7 @@ function bankRows() {
   state.bankPage = Math.min(state.bankPage, pages);
   const from = (state.bankPage - 1) * size;
   return `${found.length ? found.slice(from, from + size).map(item => `<article class="bank-row">
-    <div class="bank-detail"><div>${sectionChip(item.category)} <span>${esc(item.topic)} · ${sourceNames[item.source]}</span></div><h3>${esc(item.prompt)}</h3></div>
+    <div class="bank-detail"><div>${sectionChip(item.category)} <span>${esc(item.topic)} · ${sourceLabel(item.source, item.reference_url)}</span></div><h3>${esc(item.prompt)}</h3></div>
     <span class="chip ${item.active ? 'teal' : 'neutral'}">${item.active ? 'Aktif' : 'Arsip'}</span>
     <div class="bank-actions">${button('edit-question', 'Edit', { variant: 'secondary compact', leading: 'edit', value: item.id })}
     ${button('active-setup', item.active ? 'Arsipkan' : 'Aktifkan', { variant: 'text compact', value: item.id })}</div>
@@ -393,8 +421,14 @@ function adminBank() {
   const { filter } = state;
   const activeCount = state.questions.filter(item => item.active).length;
   return `<div class="bank-heading">${heading('Bank soal', 'Kelola soal latihan dan paket simulasi CAT.')}
-    ${button('add-question', 'Tambah soal', { leading: 'plus' })}</div>
-    <section class="panel pack-panel"><span class="icon-tile violet">${icon('rotate', 23)}</span>
+    <div class="bank-heading-actions">
+      ${button('import-questions', 'Impor soal', { variant: 'secondary' })}
+      ${button('add-question', 'Tambah soal', { leading: 'plus' })}
+    </div></div>
+    <section class="panel bank-control"><span class="icon-tile teal">${icon('list', 23)}</span>
+      <div><h2>Batas soal latihan</h2><p>Maksimum ${state.maxStudyQuestions} soal per sesi latihan.</p></div>
+      ${button('study-settings', 'Ubah batas', { variant: 'secondary', leading: 'edit' })}</section>
+    <section class="panel bank-control"><span class="icon-tile violet">${icon('rotate', 23)}</span>
       <div><h2>${state.pack ? 'Paket CAT #' + state.pack.revision : 'Rotasi paket CAT'}</h2>
         <p>${state.pack ? 'Terakhir dirotasi ' + showDate(state.pack.rotated) + ' WIB.' : 'Paket dipilih dari soal aktif. Rotasi menetapkan paket untuk simulasi berikutnya.'}</p>
         <div class="pack-counts">${sections.map(category => `<span>${category} ${state.questions.filter(item => item.active && item.category === category).length}/${info[category].count} minimum</span>`).join('')}</div></div>
@@ -404,6 +438,7 @@ function adminBank() {
       <div class="bank-filters">
         <label class="search-box">${icon('search', 19)}<span class="sr-only">Cari soal</span><input id="bank-query" type="search" value="${esc(filter.query)}" placeholder="Cari soal atau topik"></label>
         <label><span class="sr-only">Kategori</span><select id="bank-category"><option value="">Semua kategori</option>${sections.map(category => `<option ${category === filter.category ? 'selected' : ''}>${category}</option>`).join('')}</select></label>
+        <label><span class="sr-only">Jenis rujukan</span><select id="bank-source"><option value="">Semua rujukan</option>${Object.entries(sourceNames).map(([key, name]) => `<option value="${key}" ${key === filter.source ? 'selected' : ''}>${name}</option>`).join('')}</select></label>
         <label><span class="sr-only">Status</span><select id="bank-active"><option value="">Semua status</option><option value="1" ${filter.active === '1' ? 'selected' : ''}>Aktif</option><option value="0" ${filter.active === '0' ? 'selected' : ''}>Arsip</option></select></label>
       </div>
       <div id="bank-rows">${bankRows()}</div>
@@ -459,10 +494,12 @@ async function loadRoute() {
   if (!state.user) return;
   const version = ++routeVersion;
   const admin = state.user.role === 'admin';
-  const requested = location.hash.slice(1);
+  const [requested, query] = location.hash.slice(1).split('?');
+  const category = new URLSearchParams(query).get('kategori');
   const valid = admin ? adminNav.some(([page]) => page === requested)
     : userNav.some(([page]) => page === requested) || /^materi\/(TWK|TIU|TKP)$/.test(requested) || /^sesi\/[\da-f-]{36}$/.test(requested);
   state.page = valid ? requested : admin ? 'admin' : 'home';
+  state.catCategory = sections.includes(category) ? category : '';
   state.attempt = null;
   state.palette = false;
   state.loadError = '';
@@ -488,7 +525,8 @@ async function loadRoute() {
       setAttempt(attempt);
     } else {
       const [activity, topics] = await Promise.all([
-        api('/activity'), ['home', 'belajar'].includes(state.page) || state.page.startsWith('materi/') ? api('/topics') : state.topics,
+        api(state.page === 'riwayat' ? '/activity?view=history' : '/activity'),
+        ['home', 'belajar'].includes(state.page) || state.page.startsWith('materi/') ? api('/topics') : state.topics,
       ]);
       if (version !== routeVersion) return;
       Object.assign(state, { activity, topics });
@@ -524,8 +562,12 @@ function confirmDialog(title, message, action, label, value, final = false) {
 }
 
 function studySetup(config) {
+  const available = state.topics
+    .filter(({ category, topic }) => category === config.category && (!config.topic || topic === config.topic))
+    .reduce((sum, { count }) => sum + count, 0);
+  const size = Math.min(state.activity.maxStudyQuestions, available);
   openDialog(`Mulai latihan ${config.category}`, `
-    <p>${config.topic ? esc(config.topic) + ' · ' : ''}Hingga 10 soal dengan pembahasan langsung. Waktu per soal dicatat tanpa batas pengerjaan.</p>
+    <p>${config.topic ? esc(config.topic) + ' · ' : ''}Hingga ${size} soal dengan pembahasan langsung. Waktu per soal dicatat tanpa batas pengerjaan.</p>
     <form id="study-form" data-config="${esc(JSON.stringify(config))}">
       <label class="check-row"><input type="checkbox" name="showTotal"><span><strong>Tampilkan total waktu</strong><small>Jumlah durasi dari soal yang sudah dijawab.</small></span></label>
       <div class="dialog-actions">${button('close', 'Batal', { variant: 'secondary' })}<button class="btn primary" type="submit">Mulai latihan ${icon('arrow', 18)}</button></div>
@@ -537,9 +579,10 @@ function questionEditor(item) {
   openDialog(item ? 'Edit soal' : 'Tambah soal', `<form id="question-form" data-id="${esc(item?.id)}">
     <div class="form-grid"><label>Kategori<select name="category">${sections.map(category => `<option ${category === item?.category ? 'selected' : ''}>${category}</option>`).join('')}</select></label>
     <label>Rujukan<select name="source">${Object.entries(sourceNames).map(([key, label]) => `<option value="${key}" ${key === (item?.source || 'Mandiri') ? 'selected' : ''}>${label}</option>`).join('')}</select></label></div>
+    <label>Tautan rujukan (opsional)<input name="referenceUrl" type="url" value="${esc(item?.reference_url)}" maxlength="512" placeholder="https://"></label>
     <label>Topik<input name="topic" list="topic-suggestions" value="${esc(item?.topic)}" required maxlength="80" placeholder="Contoh: Nasionalisme"></label>
     <datalist id="topic-suggestions"></datalist>
-    <label>Pertanyaan<textarea name="prompt" rows="3" required maxlength="2200">${esc(item?.prompt)}</textarea></label>
+    <div class="form-field"><label for="editor-prompt">Pertanyaan</label><textarea id="editor-prompt" name="prompt" rows="3" required maxlength="2200">${esc(item?.prompt)}</textarea></div>
     <fieldset class="form-options"><legend>Pilihan jawaban</legend>
       ${Array.from(letters, (letter, index) => `<label><span>${letter}</span><input name="option${index}" aria-label="Pilihan ${letter}" value="${esc(item?.options[index])}" required maxlength="850">
         <select class="tkp-weight" name="weight${index}" aria-label="Bobot pilihan ${letter}">${[1, 2, 3, 4, 5].map(weight =>
@@ -547,7 +590,7 @@ function questionEditor(item) {
     </fieldset>
     <label class="key-field">Kunci jawaban<select name="key">${Array.from(letters, (letter, index) => `<option value="${index}" ${weights[index] === 5 ? 'selected' : ''}>${letter}</option>`).join('')}</select></label>
     <p class="field-hint tkp-hint">Gunakan setiap bobot 1–5 tepat sekali. Bobot 5 untuk respons terbaik.</p>
-    <label>Pembahasan<textarea name="explanation" rows="3" required maxlength="2200">${esc(item?.explanation)}</textarea></label>
+    <div class="form-field"><label for="editor-explanation">Pembahasan</label><textarea id="editor-explanation" name="explanation" rows="3" required maxlength="2200">${esc(item?.explanation)}</textarea></div>
     <div class="dialog-actions">${button('close', 'Batal', { variant: 'secondary' })}<button class="btn primary" type="submit">Simpan soal ${icon('check', 18)}</button></div>
   </form>`);
   updateEditor();
@@ -560,6 +603,17 @@ function updateEditor() {
   const original = Object.keys(info[category].topics);
   const bank = state.questions.filter(question => question.category === category).map(question => question.topic);
   form.querySelector('datalist').innerHTML = [...new Set([...original, ...bank])].map(topic => `<option value="${esc(topic)}"></option>`).join('');
+}
+
+function importEditor() {
+  openDialog('Impor soal', `<form id="import-form">
+    <label>File JSON<input type="file" name="questionsFile" accept=".json,application/json" aria-describedby="import-hint" required></label>
+    <p id="import-hint">Unggah sampai 500 soal sekaligus, maksimal 512 KB. Soal yang sudah ada akan dilewati.</p>
+    <div class="dialog-actions">
+      <a class="btn secondary" href="/contoh-impor-soal.json" download>Unduh contoh JSON</a>
+      <button class="btn primary" type="submit">Impor soal</button>
+    </div>
+  </form>`);
 }
 
 function focusQuestion() {
@@ -632,9 +686,13 @@ async function mutateSession(action, body = {}, focus = '') {
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
 }
 
-async function refreshBank(message) {
+async function refreshBank(message, showNewest = false) {
   const data = await api('/admin/questions');
   Object.assign(state, data);
+  if (showNewest) {
+    state.bankPage = 1;
+    state.filter = { query: '', category: '', source: '', active: '' };
+  }
   closeDialog();
   render();
   flash(message);
@@ -660,8 +718,24 @@ const actions = {
     render();
   },
   'study-setup': config => studySetup(JSON.parse(config)),
+  'study-settings': () => openDialog('Ubah batas soal latihan', `
+    <form id="study-settings-form">
+      <label>Jumlah maksimum soal per sesi
+        <input type="number" name="maxStudyQuestions" min="1" max="${Number.MAX_SAFE_INTEGER}" step="1" required value="${state.maxStudyQuestions}">
+      </label>
+      <p>Berlaku untuk latihan topik dan campuran yang baru dimulai. Jumlah soal mengikuti ketersediaan bank soal.</p>
+      <div class="dialog-actions">${button('close', 'Batal', { variant: 'secondary' })}<button class="btn primary" type="submit">Simpan batas</button></div>
+    </form>`),
   'cat-setup': () => confirmDialog('Mulai simulasi CAT?', 'Hitung mundur 100 menit dimulai segera. Kamu dapat kembali ke sesi ini kapan saja sebelum waktunya habis.', 'cat-start', 'Mulai sekarang'),
   'cat-start': () => start({ mode: 'cat' }),
+  'cat-history-filter'(category) {
+    state.catCategory = category;
+    history.replaceState(null, '', '#riwayat' + categoryQuery(category));
+    for (const control of document.querySelectorAll('.history-filter')) {
+      control.setAttribute('aria-pressed', String(control.dataset.value === category));
+    }
+    document.querySelector('#cat-history-list').innerHTML = catHistoryList();
+  },
   'toggle-palette'() {
     state.palette = !state.palette;
     const palette = document.querySelector('#palette');
@@ -716,6 +790,7 @@ const actions = {
     document.querySelector('.bank-section')?.scrollIntoView({ block: 'start' });
   },
   'add-question': () => questionEditor(null),
+  'import-questions': importEditor,
   'edit-question': id => questionEditor(state.questions.find(item => item.id === id)),
   'active-setup'(id) {
     const item = state.questions.find(question => question.id === id);
@@ -766,24 +841,38 @@ document.addEventListener('click', event => {
 
 document.addEventListener('submit', event => {
   const form = event.target;
-  if (!['login-form', 'study-form', 'question-form'].includes(form.id)) return;
+  if (!['login-form', 'study-form', 'study-settings-form', 'question-form', 'import-form'].includes(form.id)) return;
   event.preventDefault();
   const data = new FormData(form);
   perform(event.submitter, async () => {
     if (form.id === 'login-form') return handleAuth(api('/login', Object.fromEntries(data)));
     if (form.id === 'study-form') return start({ ...JSON.parse(form.dataset.config), mode: 'study', showTotal: data.has('showTotal') });
+    if (form.id === 'study-settings-form') {
+      const { maxStudyQuestions } = await api('/admin/study-settings', { maxStudyQuestions: Number(data.get('maxStudyQuestions')) }, 'PATCH');
+      state.maxStudyQuestions = maxStudyQuestions;
+      closeDialog();
+      render();
+      document.querySelector('[data-action="study-settings"]')?.focus({ preventScroll: true });
+      return flash('Batas soal latihan disimpan.');
+    }
+    if (form.id === 'import-form') {
+      const file = data.get('questionsFile');
+      if (file.size > 512 * 1024) throw new Error('Ukuran file maksimal 512 KB.');
+      const { added, duplicates } = await api('/admin/questions/import', file);
+      const message = `${added} soal ditambahkan.${duplicates ? ` ${duplicates} duplikat dilewati.` : ''}`;
+      return refreshBank(message, added > 0);
+    }
     const id = form.dataset.id;
-    const input = Object.fromEntries(['category', 'source', 'topic', 'prompt', 'explanation'].map(key => [key, data.get(key)]));
+    const input = Object.fromEntries(['category', 'source', 'referenceUrl', 'topic', 'prompt', 'explanation'].map(key => [key, data.get(key)]));
     input.options = Array.from(letters, (_, index) => data.get('option' + index));
     input.weights = Array.from(letters, (_, index) => input.category === 'TKP' ? Number(data.get('weight' + index)) : index === Number(data.get('key')) ? 5 : 0);
     await api('/admin/questions' + (id ? '/' + id : ''), input, id ? 'PATCH' : 'POST');
-    if (!id) { state.bankPage = 1; state.filter = { query: '', category: '', active: '' }; }
-    return refreshBank(id ? 'Perubahan soal disimpan.' : 'Soal baru ditambahkan.');
+    return refreshBank(id ? 'Perubahan soal disimpan.' : 'Soal baru ditambahkan.', !id);
   });
 });
 
 document.addEventListener('input', event => {
-  const filters = { 'bank-query': 'query', 'bank-category': 'category', 'bank-active': 'active' };
+  const filters = { 'bank-query': 'query', 'bank-category': 'category', 'bank-source': 'source', 'bank-active': 'active' };
   const field = filters[event.target.id];
   if (!field) return;
   state.filter[field] = event.target.value;

@@ -45,6 +45,7 @@ export const info = {
 export const sourceNames = {
   '2024': 'Pola 2024',
   '2026': 'Kisi-kisi 2026',
+  Tryout: 'Tryout publik',
   Mandiri: 'Soal mandiri',
 };
 

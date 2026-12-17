@@ -3,6 +3,8 @@ const limits = { TWK: 65, TIU: 80, TKP: 166 };
 const categories = Object.keys(format);
 const sessionMs = 7 * 24 * 60 * 60 * 1000;
 const catMs = 100 * 60 * 1000;
+const importMaxBytes = 512 * 1024;
+const importMaxQuestions = 500;
 
 class ApiError extends Error {
   constructor(status, message) {
@@ -22,6 +24,7 @@ const prepare = (db, sql, ...values) => db.prepare(sql).bind(...values);
 const one = (db, sql, ...values) => prepare(db, sql, ...values).first();
 const all = async (db, sql, ...values) => (await prepare(db, sql, ...values).all()).results;
 const run = (db, sql, ...values) => prepare(db, sql, ...values).run();
+const studySettings = db => one(db, 'SELECT max_questions AS maxStudyQuestions FROM study_settings WHERE id = 1');
 
 async function payload(request) {
   const input = await request.text();
@@ -123,18 +126,18 @@ function parsedQuestion(row) {
 }
 
 function snapshot(row) {
-  const { id, category, topic, source, prompt, options, weights, explanation } = parsedQuestion(row);
+  const { id, category, topic, source, prompt, options, weights, explanation, reference_url } = parsedQuestion(row);
   const order = shuffled([0, 1, 2, 3, 4]);
   return {
-    id, category, topic, source, prompt, explanation,
+    id, category, topic, source, prompt, explanation, referenceUrl: reference_url,
     options: order.map(index => options[index]), weights: order.map(index => weights[index]),
   };
 }
 
 function mix(rows, size) {
-  const styles = rows.filter(row => row.source === '2024');
-  const current = rows.filter(row => row.source === '2026');
-  const picked = [...styles.slice(0, Math.round(size / 3)), ...current.slice(0, Math.round(size / 2))];
+  const quotas = [['2026', 0.50], ['2024', 0.30], ['Tryout', 0.15]];
+  const picked = quotas.flatMap(([source, share]) =>
+    rows.filter(row => row.source === source).slice(0, Math.floor(size * share)));
   const used = new Set(picked.map(row => row.id));
   return shuffled(picked.concat(rows.filter(row => !used.has(row.id)).slice(0, size - picked.length)));
 }
@@ -148,7 +151,13 @@ function chooseCat(rows, pack, rotating) {
     if (available.length < format[category]) {
       throw new ApiError(409, `Perlu ${format[category]} soal aktif ${category}. Saat ini tersedia ${available.length}.`);
     }
-    if (!rotating && ids.size) return shuffled(available.slice(0, format[category]));
+    if (!rotating && ids.size) {
+      const reserved = available.filter(row => ids.has(row.id));
+      if (reserved.length === format[category]
+          && (reserved.some(row => row.source === 'Tryout') || !available.some(row => row.source === 'Tryout'))) {
+        return shuffled(reserved);
+      }
+    }
     return mix(available, format[category]);
   });
 }
@@ -194,7 +203,9 @@ function publicAttempt(row) {
     if (study && !row.finished && index > activeIndex && activeIndex !== -1) return { category: question.category };
     const { id, category, topic, source, prompt, options, weights, explanation } = question;
     const item = { id, category, topic, source, prompt, options, opened: opened[index] };
-    if (row.finished || (study && answers[index])) return { ...item, weights, explanation, answer: answers[index] };
+    if (row.finished || (study && answers[index])) {
+      return { ...item, weights, explanation, referenceUrl: question.referenceUrl, answer: answers[index] };
+    }
     if (answers[index]) item.answer = { choice: answers[index].choice };
     return item;
   });
@@ -220,7 +231,7 @@ async function startAttempt(db, user, input) {
     : await all(db, 'SELECT * FROM questions WHERE active = 1 AND category = ? AND (? IS NULL OR topic = ?)', category, topic, topic);
   if (!rows.length) throw new ApiError(409, 'Belum ada soal aktif untuk materi ini.');
   const selected = isCat ? chooseCat(rows, await one(db, 'SELECT * FROM cat_pack WHERE id = 1'), false)
-    : mix(shuffled(rows), Math.min(10, rows.length));
+    : mix(shuffled(rows), Math.min((await studySettings(db)).maxStudyQuestions, rows.length));
   const id = crypto.randomUUID();
   const now = Date.now();
   await run(db, `INSERT INTO attempts(id, role, mode, category, topic, show_total, questions, started, deadline)
@@ -271,10 +282,15 @@ async function changeAttempt(db, user, id, action, input) {
   return publicAttempt(await getAttempt(db, user, id));
 }
 
-async function activity(db) {
+async function activity(db, forHistory = false) {
   await expire(db, 'user');
+  const history = forHistory
+    ? Promise.all(['cat', 'study'].map(mode => all(db,
+      `SELECT * FROM attempts WHERE role = ? AND mode = ? AND finished IS NOT NULL
+        ORDER BY finished DESC, id DESC LIMIT 30`, 'user', mode))).then(groups => groups.flat())
+    : all(db, 'SELECT * FROM attempts WHERE role = ? AND finished IS NOT NULL ORDER BY finished DESC LIMIT 30', 'user');
   const [recent, active, stats] = await Promise.all([
-    all(db, 'SELECT * FROM attempts WHERE role = ? AND finished IS NOT NULL ORDER BY finished DESC LIMIT 30', 'user'),
+    history,
     all(db, 'SELECT * FROM attempts WHERE role = ? AND finished IS NULL ORDER BY started DESC LIMIT 30', 'user'),
     one(db, `SELECT COALESCE(SUM(CASE WHEN mode = 'cat' AND finished IS NOT NULL THEN 1 ELSE 0 END), 0) AS cats,
       COALESCE(SUM(CASE WHEN mode = 'study' AND finished IS NOT NULL THEN 1 ELSE 0 END), 0) AS studies,
@@ -294,7 +310,7 @@ function validateQuestion(input) {
   const explanation = trim(input.explanation, 2200);
   const options = Array.isArray(input.options) ? input.options.map(item => trim(item, 850)) : [];
   const weights = Array.isArray(input.weights) ? input.weights : [];
-  if (!categories.includes(category) || !['2024', '2026', 'Mandiri'].includes(source) || !topic || !prompt
+  if (!categories.includes(category) || !['2024', '2026', 'Tryout', 'Mandiri'].includes(source) || !topic || !prompt
       || !explanation || options.length !== 5 || options.some(option => !option)
       || new Set(options.map(option => option.toLowerCase())).size !== 5) {
     throw new ApiError(400, 'Isi topik, soal, lima pilihan berbeda, dan pembahasan.');
@@ -303,7 +319,55 @@ function validateQuestion(input) {
   if (weights.some(weight => !Number.isInteger(weight)) || [...weights].sort((a, b) => a - b).join(',') !== expected) {
     throw new ApiError(400, category === 'TKP' ? 'Isi bobot TKP 1–5, masing-masing tepat sekali.' : 'Pilih satu kunci jawaban.');
   }
-  return [category, topic, source, prompt, JSON.stringify(options), JSON.stringify(weights), explanation];
+  let referenceUrl = null;
+  if (input.referenceUrl) {
+    const reference = trim(input.referenceUrl, 512);
+    const url = URL.parse(reference);
+    if (url?.protocol !== 'https:' || url.username || url.password) {
+      throw new ApiError(400, 'Tautan rujukan harus menggunakan HTTPS.');
+    }
+    referenceUrl = url.href;
+  }
+  return [category, topic, source, prompt, JSON.stringify(options), JSON.stringify(weights), explanation, referenceUrl];
+}
+
+async function importQuestions(db, request) {
+  const tooLarge = () => new ApiError(413, 'Ukuran file maksimal 512 KB.');
+  if (Number(request.headers.get('Content-Length')) > importMaxBytes) throw tooLarge();
+  const file = await request.arrayBuffer();
+  if (file.byteLength > importMaxBytes) throw tooLarge();
+
+  let questions;
+  try {
+    const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(file));
+    questions = data?.questions;
+  } catch {
+    throw new ApiError(400, 'File JSON tidak valid. Gunakan format seperti di contoh.');
+  }
+  if (!Array.isArray(questions) || questions.length < 1 || questions.length > importMaxQuestions) {
+    throw new ApiError(400, `Isi daftar “questions” dengan 1–${importMaxQuestions} soal.`);
+  }
+
+  const created = Date.now();
+  const statements = questions.map((question, index) => {
+    try {
+      if (!question || typeof question !== 'object' || Array.isArray(question)) {
+        throw new ApiError(400, 'Gunakan objek soal seperti di file contoh.');
+      }
+      const values = validateQuestion(question);
+      const [category, , , prompt] = values;
+      return prepare(db, `INSERT INTO questions(id, category, topic, source, prompt, options, weights, explanation, reference_url, created)
+        SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        WHERE NOT EXISTS (SELECT 1 FROM questions WHERE category = ? AND prompt = ? COLLATE NOCASE)`,
+      crypto.randomUUID(), ...values, created, category, prompt);
+    } catch (error) {
+      if (!(error instanceof ApiError)) throw error;
+      throw new ApiError(error.status, `Soal ke-${index + 1}. ${error.message}`);
+    }
+  });
+  const results = await db.batch(statements);
+  const added = results.reduce((count, result) => count + result.meta.changes, 0);
+  return json({ added, duplicates: questions.length - added }, added ? 201 : 200);
 }
 
 async function adminRoute(db, path, method, request) {
@@ -312,21 +376,34 @@ async function adminRoute(db, path, method, request) {
       "SELECT name, email, login_count, last_login FROM users WHERE role = 'user'") });
   }
   if (path === '/api/admin/questions' && method === 'GET') {
-    const questions = await all(db, 'SELECT * FROM questions ORDER BY created DESC, id');
-    return json({ questions: questions.map(parsedQuestion), pack: await one(db, 'SELECT revision, rotated FROM cat_pack WHERE id = 1') });
+    const [questions, pack, settings] = await Promise.all([
+      all(db, 'SELECT * FROM questions ORDER BY created DESC, id'),
+      one(db, 'SELECT revision, rotated FROM cat_pack WHERE id = 1'),
+      studySettings(db),
+    ]);
+    return json({ questions: questions.map(parsedQuestion), pack, ...settings });
+  }
+  if (path === '/api/admin/study-settings' && method === 'PATCH') {
+    const { maxStudyQuestions } = await payload(request);
+    if (!Number.isSafeInteger(maxStudyQuestions) || maxStudyQuestions < 1) {
+      throw new ApiError(400, 'Isi jumlah maksimum soal dengan bilangan bulat positif.');
+    }
+    await run(db, 'UPDATE study_settings SET max_questions = ? WHERE id = 1', maxStudyQuestions);
+    return json({ maxStudyQuestions });
   }
   if (path === '/api/admin/questions' && method === 'POST') {
-    await run(db, `INSERT INTO questions(id, category, topic, source, prompt, options, weights, explanation, created)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, crypto.randomUUID(), ...validateQuestion(await payload(request)), Date.now());
+    await run(db, `INSERT INTO questions(id, category, topic, source, prompt, options, weights, explanation, reference_url, created)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, crypto.randomUUID(), ...validateQuestion(await payload(request)), Date.now());
     return json({ ok: true }, 201);
   }
+  if (path === '/api/admin/questions/import' && method === 'POST') return importQuestions(db, request);
   const item = path.match(/^\/api\/admin\/questions\/([\w-]+)$/);
   if (item && method === 'PATCH') {
     const input = await payload(request);
     const result = typeof input.active === 'boolean'
       ? await run(db, 'UPDATE questions SET active = ? WHERE id = ?', Number(input.active), item[1])
       : await run(db, `UPDATE questions SET category = ?, topic = ?, source = ?, prompt = ?, options = ?, weights = ?,
-        explanation = ? WHERE id = ?`, ...validateQuestion(input), item[1]);
+        explanation = ?, reference_url = ? WHERE id = ?`, ...validateQuestion(input), item[1]);
     if (!result.meta.changes) throw new ApiError(404, 'Soal tidak ditemukan.');
     return json({ ok: true });
   }
@@ -365,7 +442,10 @@ async function api(request, env, url) {
     return adminRoute(db, path, method, request);
   }
   if (user.role !== 'user') throw new ApiError(403, 'Gunakan akun peserta untuk mengerjakan latihan.');
-  if (path === '/api/activity' && method === 'GET') return json(await activity(db));
+  if (path === '/api/activity' && method === 'GET') {
+    const [progress, settings] = await Promise.all([activity(db, url.searchParams.get('view') === 'history'), studySettings(db)]);
+    return json({ ...progress, ...settings });
+  }
   if (path === '/api/topics' && method === 'GET') return json(await all(db,
     'SELECT category, topic, COUNT(*) AS count FROM questions WHERE active = 1 GROUP BY category, topic ORDER BY topic'));
   if (path === '/api/attempts' && method === 'POST') return json(await startAttempt(db, user, await payload(request)), 201);
