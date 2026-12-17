@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ruang-skd-kemenlu",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": true,
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ruang-skd-kemenlu",
+      "database_id": "00000000-0000-4000-8000-000000000000"
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+const format = { TWK: 30, TIU: 35, TKP: 45 };
+const limits = { TWK: 65, TIU: 80, TKP: 166 };
+const categories = Object.keys(format);
+const sessionMs = 7 * 24 * 60 * 60 * 1000;
+const catMs = 100 * 60 * 1000;
+
+class ApiError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function json(body, status = 200, headers = {}) {
+  return Response.json(body, {
+    status,
+    headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers },
+  });
+}
+
+const prepare = (db, sql, ...values) => db.prepare(sql).bind(...values);
+const one = (db, sql, ...values) => prepare(db, sql, ...values).first();
+const all = async (db, sql, ...values) => (await prepare(db, sql, ...values).all()).results;
+const run = (db, sql, ...values) => prepare(db, sql, ...values).run();
+
+async function payload(request) {
+  const input = await request.text();
+  if (input.length > 18000) throw new ApiError(413, 'Isian terlalu panjang.');
+  try {
+    const data = JSON.parse(input);
+    if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+  } catch {
+    // Invalid JSON is handled as a validation error.
+  }
+  throw new ApiError(400, 'Isian tidak valid.');
+}
+
+async function digest(value) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function equalHash(a, b) {
+  let difference = a.length ^ b.length;
+  for (let i = 0; i < a.length; i++) difference |= a.charCodeAt(i) ^ (b.charCodeAt(i) || 0);
+  return difference === 0;
+}
+
+function readToken(request) {
+  return (request.headers.get('Cookie') || '').match(/(?:^|;\s*)skd_session=([a-f\d-]{72})(?:;|$)/i)?.[1];
+}
+
+const demoAllowed = (env, url) => env.DEMO_MODE === '1' && ['127.0.0.1', 'localhost'].includes(url.hostname);
+
+function sessionCookie(request, value, maxAge) {
+  const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
+  return `skd_session=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${secure}`;
+}
+
+async function currentUser(request, db) {
+  const token = readToken(request);
+  if (!token) return null;
+  return one(db, `SELECT u.role, u.name, u.email FROM sessions s JOIN users u USING (role)
+    WHERE s.token = ? AND s.expires > ?`, await digest(token), Date.now());
+}
+
+async function login(request, env, demo = false) {
+  const db = env.DB;
+  const input = await payload(request);
+  let user;
+  if (demo) {
+    if (!demoAllowed(env, new URL(request.url)) || !['admin', 'user'].includes(input.role)) {
+      throw new ApiError(404, 'Halaman tidak ditemukan.');
+    }
+    const name = input.role === 'admin' ? 'Admin' : 'Peserta';
+    const email = input.role + '@demo.ruang-skd.test';
+    await run(db, `INSERT OR IGNORE INTO users(role, email, name, salt, verifier) VALUES (?, ?, ?, '', '')`,
+      input.role, email, name);
+    user = await one(db, 'SELECT * FROM users WHERE email = ?', email);
+    if (!user || user.verifier) throw new ApiError(409, 'Akun lokal sudah disiapkan. Gunakan formulir masuk.');
+  } else {
+    const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
+    const password = input.password;
+    if (!email || email.length > 254 || typeof password !== 'string' || password.length > 128) {
+      throw new ApiError(400, 'Isi email dan kata sandi yang valid.');
+    }
+    const now = Date.now();
+    const client = await digest(request.headers.get('CF-Connecting-IP') || 'local');
+    const expired = now - 15 * 60 * 1000;
+    const count = await one(db, `INSERT INTO login_windows(client, since, hits) VALUES (?, ?, 1)
+      ON CONFLICT(client) DO UPDATE SET hits = CASE WHEN since < ? THEN 1 ELSE hits + 1 END,
+      since = CASE WHEN since < ? THEN excluded.since ELSE since END RETURNING hits`, client, now, expired, expired);
+    if (count.hits > 15) throw new ApiError(429, 'Terlalu banyak percobaan. Coba lagi dalam 15 menit.');
+    user = await one(db, 'SELECT * FROM users WHERE email = ?', email);
+    const hash = await digest((user?.salt || '0'.repeat(32)) + password);
+    if (!equalHash(hash, user?.verifier || '0'.repeat(64)) || !user?.verifier) {
+      throw new ApiError(401, 'Email atau kata sandi salah.');
+    }
+  }
+  const token = crypto.randomUUID() + crypto.randomUUID();
+  const now = Date.now();
+  await db.batch([
+    prepare(db, 'DELETE FROM sessions WHERE expires <= ?', now),
+    prepare(db, 'DELETE FROM login_windows WHERE since < ?', now - 86400000),
+    prepare(db, 'INSERT INTO sessions(token, role, expires) VALUES (?, ?, ?)', await digest(token), user.role, now + sessionMs),
+    prepare(db, 'UPDATE users SET last_login = ?, login_count = login_count + 1 WHERE role = ?', now, user.role),
+  ]);
+  return json({ user: { role: user.role, name: user.name, email: user.email } }, 200,
+    { 'Set-Cookie': sessionCookie(request, token, sessionMs / 1000) });
+}
+
+function shuffled(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function parsedQuestion(row) {
+  return { ...row, options: JSON.parse(row.options), weights: JSON.parse(row.weights) };
+}
+
+function snapshot(row) {
+  const { id, category, topic, source, prompt, options, weights, explanation } = parsedQuestion(row);
+  const order = shuffled([0, 1, 2, 3, 4]);
+  return {
+    id, category, topic, source, prompt, explanation,
+    options: order.map(index => options[index]), weights: order.map(index => weights[index]),
+  };
+}
+
+function mix(rows, size) {
+  const styles = rows.filter(row => row.source === '2024');
+  const current = rows.filter(row => row.source === '2026');
+  const picked = [...styles.slice(0, Math.round(size / 3)), ...current.slice(0, Math.round(size / 2))];
+  const used = new Set(picked.map(row => row.id));
+  return shuffled(picked.concat(rows.filter(row => !used.has(row.id)).slice(0, size - picked.length)));
+}
+
+function chooseCat(rows, pack, rotating) {
+  const ids = new Set(pack ? JSON.parse(pack.ids) : []);
+  const pool = shuffled(rows).sort((a, b) =>
+    (Number(ids.has(b.id)) - Number(ids.has(a.id))) * (rotating ? -1 : 1));
+  return categories.flatMap(category => {
+    const available = pool.filter(row => row.category === category);
+    if (available.length < format[category]) {
+      throw new ApiError(409, `Perlu ${format[category]} soal aktif ${category}. Saat ini tersedia ${available.length}.`);
+    }
+    if (!rotating && ids.size) return shuffled(available.slice(0, format[category]));
+    return mix(available, format[category]);
+  });
+}
+
+function attemptSummary(row) {
+  const questions = JSON.parse(row.questions);
+  const answers = JSON.parse(row.answers);
+  const scores = { TWK: 0, TIU: 0, TKP: 0 };
+  let totalMs = 0;
+  for (const [index, answer] of Object.entries(answers)) {
+    scores[questions[index].category] += answer.points;
+    totalMs += answer.elapsed ?? 0;
+  }
+  return {
+    id: row.id, mode: row.mode, category: row.category, topic: row.topic, showTotal: Boolean(row.show_total),
+    started: row.started, finished: row.finished, deadline: row.deadline,
+    answered: Object.keys(answers).length, size: questions.length,
+    scores, total: Object.values(scores).reduce((sum, score) => sum + score, 0), totalMs,
+    meetsThreshold: categories.every(category => scores[category] >= limits[category]),
+  };
+}
+
+async function expire(db, role) {
+  await run(db, `UPDATE attempts SET finished = deadline
+    WHERE role = ? AND finished IS NULL AND deadline <= ?`, role, Date.now());
+}
+
+async function getAttempt(db, user, id) {
+  await expire(db, user.role);
+  const row = await one(db, 'SELECT * FROM attempts WHERE id = ? AND role = ?', id, user.role);
+  if (!row) throw new ApiError(404, 'Sesi tidak ditemukan.');
+  return row;
+}
+
+function publicAttempt(row) {
+  const summary = attemptSummary(row);
+  const questions = JSON.parse(row.questions);
+  const answers = JSON.parse(row.answers);
+  const opened = JSON.parse(row.opened);
+  const study = row.mode === 'study';
+  const activeIndex = questions.findIndex((_, index) => !answers[index]);
+  const items = questions.map((question, index) => {
+    if (study && !row.finished && index > activeIndex && activeIndex !== -1) return { category: question.category };
+    const { id, category, topic, source, prompt, options, weights, explanation } = question;
+    const item = { id, category, topic, source, prompt, options, opened: opened[index] };
+    if (row.finished || (study && answers[index])) return { ...item, weights, explanation, answer: answers[index] };
+    if (answers[index]) item.answer = { choice: answers[index].choice };
+    return item;
+  });
+  if (!study && !row.finished) {
+    const { scores, total, meetsThreshold, ...progress } = summary;
+    return { ...progress, items, now: Date.now() };
+  }
+  return { ...summary, items, now: Date.now() };
+}
+
+async function startAttempt(db, user, input) {
+  if (input.mode !== 'cat' && input.mode !== 'study') throw new ApiError(400, 'Pilih mode latihan.');
+  const isCat = input.mode === 'cat';
+  const category = isCat ? null : input.category;
+  const topic = !isCat && typeof input.topic === 'string' && input.topic ? input.topic : null;
+  if (!isCat && !categories.includes(category)) throw new ApiError(400, 'Pilih materi latihan.');
+  if (isCat) {
+    await expire(db, user.role);
+    const active = await one(db, "SELECT * FROM attempts WHERE role = ? AND mode = 'cat' AND finished IS NULL", user.role);
+    if (active) return publicAttempt(active);
+  }
+  const rows = isCat ? await all(db, 'SELECT * FROM questions WHERE active = 1')
+    : await all(db, 'SELECT * FROM questions WHERE active = 1 AND category = ? AND (? IS NULL OR topic = ?)', category, topic, topic);
+  if (!rows.length) throw new ApiError(409, 'Belum ada soal aktif untuk materi ini.');
+  const selected = isCat ? chooseCat(rows, await one(db, 'SELECT * FROM cat_pack WHERE id = 1'), false)
+    : mix(shuffled(rows), Math.min(10, rows.length));
+  const id = crypto.randomUUID();
+  const now = Date.now();
+  await run(db, `INSERT INTO attempts(id, role, mode, category, topic, show_total, questions, started, deadline)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(role) WHERE mode = 'cat' AND finished IS NULL DO NOTHING`,
+    id, user.role, input.mode, category, topic, Number(!isCat && input.showTotal === true),
+    JSON.stringify(selected.map(snapshot)), now, isCat ? now + catMs : null);
+  const row = isCat
+    ? await one(db, "SELECT * FROM attempts WHERE role = ? AND mode = 'cat' AND finished IS NULL", user.role)
+    : await getAttempt(db, user, id);
+  if (!row) throw new ApiError(409, 'Sesi sudah diselesaikan. Silakan mulai lagi.');
+  return publicAttempt(row);
+}
+
+async function changeAttempt(db, user, id, action, input) {
+  const row = await getAttempt(db, user, id);
+  if (row.finished) return publicAttempt(row);
+  const now = Date.now();
+  if (action === 'finish') {
+    await run(db, 'UPDATE attempts SET finished = COALESCE(MIN(deadline, ?), ?) WHERE id = ? AND finished IS NULL', now, now, id);
+    return publicAttempt(await getAttempt(db, user, id));
+  }
+  const index = input.index;
+  const questions = JSON.parse(row.questions);
+  const answers = JSON.parse(row.answers);
+  const study = row.mode === 'study';
+  if (!Number.isInteger(index) || !questions[index]) throw new ApiError(400, 'Nomor soal tidak valid.');
+  const path = '$."' + index + '"';
+  if (study && answers[index]) return publicAttempt(row);
+  if (study && index !== questions.findIndex((_, position) => !answers[position])) {
+    throw new ApiError(409, 'Selesaikan soal sebelumnya dahulu.');
+  }
+  if (action === 'open' && study) {
+    await run(db, 'UPDATE attempts SET opened = json_insert(opened, ?, ?) WHERE id = ? AND finished IS NULL',
+      path, now, id);
+  }
+  if (action === 'answer') {
+    const choice = input.choice;
+    if (!Number.isInteger(choice) || choice < 0 || choice > 4) throw new ApiError(400, 'Pilih satu jawaban.');
+    const opened = JSON.parse(row.opened)[index];
+    if (study && opened == null) throw new ApiError(409, 'Buka soal sebelum menjawab.');
+    const answer = { choice, points: questions[index].weights[choice], elapsed: study ? Math.max(0, now - opened) : null };
+    await run(db, `UPDATE attempts SET answers = CASE WHEN mode = 'study'
+      THEN json_insert(answers, ?, json(?)) ELSE json_set(answers, ?, json(?)) END
+      WHERE id = ? AND finished IS NULL AND (deadline IS NULL OR deadline > ?)`,
+      path, JSON.stringify(answer), path, JSON.stringify(answer), id, now);
+  }
+  return publicAttempt(await getAttempt(db, user, id));
+}
+
+async function activity(db) {
+  await expire(db, 'user');
+  const [recent, active, stats] = await Promise.all([
+    all(db, 'SELECT * FROM attempts WHERE role = ? AND finished IS NOT NULL ORDER BY finished DESC LIMIT 30', 'user'),
+    all(db, 'SELECT * FROM attempts WHERE role = ? AND finished IS NULL ORDER BY started DESC LIMIT 30', 'user'),
+    one(db, `SELECT COALESCE(SUM(CASE WHEN mode = 'cat' AND finished IS NOT NULL THEN 1 ELSE 0 END), 0) AS cats,
+      COALESCE(SUM(CASE WHEN mode = 'study' AND finished IS NOT NULL THEN 1 ELSE 0 END), 0) AS studies,
+      COALESCE(SUM(CASE WHEN mode = 'study' THEN (SELECT COUNT(*) FROM json_each(answers)) ELSE 0 END), 0) AS answers,
+      (SELECT COALESCE(AVG(json_extract(j.value, '$.elapsed')), 0)
+        FROM attempts a, json_each(a.answers) j WHERE a.role = 'user' AND a.mode = 'study') AS average
+      FROM attempts WHERE role = 'user'`),
+  ]);
+  return { recent: recent.map(attemptSummary), active: active.map(attemptSummary), stats };
+}
+
+function validateQuestion(input) {
+  const trim = (value, max) => typeof value === 'string' && value.trim().length <= max ? value.trim() : '';
+  const { category, source } = input;
+  const topic = trim(input.topic, 80);
+  const prompt = trim(input.prompt, 2200);
+  const explanation = trim(input.explanation, 2200);
+  const options = Array.isArray(input.options) ? input.options.map(item => trim(item, 850)) : [];
+  const weights = Array.isArray(input.weights) ? input.weights : [];
+  if (!categories.includes(category) || !['2024', '2026', 'Mandiri'].includes(source) || !topic || !prompt
+      || !explanation || options.length !== 5 || options.some(option => !option)
+      || new Set(options.map(option => option.toLowerCase())).size !== 5) {
+    throw new ApiError(400, 'Isi topik, soal, lima pilihan berbeda, dan pembahasan.');
+  }
+  const expected = category === 'TKP' ? '1,2,3,4,5' : '0,0,0,0,5';
+  if (weights.some(weight => !Number.isInteger(weight)) || [...weights].sort((a, b) => a - b).join(',') !== expected) {
+    throw new ApiError(400, category === 'TKP' ? 'Isi bobot TKP 1–5, masing-masing tepat sekali.' : 'Pilih satu kunci jawaban.');
+  }
+  return [category, topic, source, prompt, JSON.stringify(options), JSON.stringify(weights), explanation];
+}
+
+async function adminRoute(db, path, method, request) {
+  if (path === '/api/admin/stats' && method === 'GET') {
+    return json({ ...await activity(db), learner: await one(db,
+      "SELECT name, email, login_count, last_login FROM users WHERE role = 'user'") });
+  }
+  if (path === '/api/admin/questions' && method === 'GET') {
+    const questions = await all(db, 'SELECT * FROM questions ORDER BY created DESC, id');
+    return json({ questions: questions.map(parsedQuestion), pack: await one(db, 'SELECT revision, rotated FROM cat_pack WHERE id = 1') });
+  }
+  if (path === '/api/admin/questions' && method === 'POST') {
+    await run(db, `INSERT INTO questions(id, category, topic, source, prompt, options, weights, explanation, created)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, crypto.randomUUID(), ...validateQuestion(await payload(request)), Date.now());
+    return json({ ok: true }, 201);
+  }
+  const item = path.match(/^\/api\/admin\/questions\/([\w-]+)$/);
+  if (item && method === 'PATCH') {
+    const input = await payload(request);
+    const result = typeof input.active === 'boolean'
+      ? await run(db, 'UPDATE questions SET active = ? WHERE id = ?', Number(input.active), item[1])
+      : await run(db, `UPDATE questions SET category = ?, topic = ?, source = ?, prompt = ?, options = ?, weights = ?,
+        explanation = ? WHERE id = ?`, ...validateQuestion(input), item[1]);
+    if (!result.meta.changes) throw new ApiError(404, 'Soal tidak ditemukan.');
+    return json({ ok: true });
+  }
+  if (path === '/api/admin/rotate' && method === 'POST') {
+    const previous = await one(db, 'SELECT * FROM cat_pack WHERE id = 1');
+    const rows = await all(db, 'SELECT * FROM questions WHERE active = 1');
+    const ids = chooseCat(rows, previous, true).map(row => row.id);
+    const pack = await one(db, `INSERT INTO cat_pack(id, ids, rotated) VALUES (1, ?, ?)
+      ON CONFLICT(id) DO UPDATE SET ids = excluded.ids, rotated = excluded.rotated, revision = revision + 1
+      WHERE revision = ? RETURNING revision, rotated`, JSON.stringify(ids), Date.now(), previous?.revision ?? 0);
+    if (!pack) throw new ApiError(409, 'Paket baru saja diperbarui. Muat ulang lalu coba lagi.');
+    return json({ pack });
+  }
+  throw new ApiError(404, 'Halaman tidak ditemukan.');
+}
+
+async function api(request, env, url) {
+  const { DB: db } = env;
+  const path = url.pathname;
+  const method = request.method;
+  if (method !== 'GET' && request.headers.get('Origin') !== url.origin) {
+    throw new ApiError(403, 'Permintaan ditolak.');
+  }
+  if (path === '/api/login' && method === 'POST') return login(request, env);
+  if (path === '/api/demo' && method === 'POST') return login(request, env, true);
+  if (path === '/api/logout' && method === 'POST') {
+    const token = readToken(request);
+    if (token) await run(db, 'DELETE FROM sessions WHERE token = ?', await digest(token));
+    return json({ ok: true }, 200, { 'Set-Cookie': sessionCookie(request, '', 0) });
+  }
+  const user = await currentUser(request, db);
+  if (path === '/api/session' && method === 'GET') return json({ user, demo: demoAllowed(env, url) });
+  if (!user) throw new ApiError(401, 'Silakan masuk kembali untuk melanjutkan.');
+  if (path.startsWith('/api/admin/')) {
+    if (user.role !== 'admin') throw new ApiError(403, 'Halaman ini khusus admin.');
+    return adminRoute(db, path, method, request);
+  }
+  if (user.role !== 'user') throw new ApiError(403, 'Gunakan akun peserta untuk mengerjakan latihan.');
+  if (path === '/api/activity' && method === 'GET') return json(await activity(db));
+  if (path === '/api/topics' && method === 'GET') return json(await all(db,
+    'SELECT category, topic, COUNT(*) AS count FROM questions WHERE active = 1 GROUP BY category, topic ORDER BY topic'));
+  if (path === '/api/attempts' && method === 'POST') return json(await startAttempt(db, user, await payload(request)), 201);
+  const attempt = path.match(/^\/api\/attempts\/([a-f\d-]{36})(?:\/(open|answer|finish))?$/);
+  if (attempt) {
+    if (method === 'GET' && !attempt[2]) return json(publicAttempt(await getAttempt(db, user, attempt[1])));
+    if (method === 'POST' && attempt[2]) return json(await changeAttempt(db, user, attempt[1], attempt[2], await payload(request)));
+  }
+  throw new ApiError(404, 'Halaman tidak ditemukan.');
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (!url.pathname.startsWith('/api/')) {
+      const response = await env.ASSETS.fetch(request);
+      const headers = new Headers(response.headers);
+      headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+      headers.set('X-Content-Type-Options', 'nosniff');
+      headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+      return new Response(response.body, { status: response.status, headers });
+    }
+    try {
+      return await api(request, env, url);
+    } catch (error) {
+      if (error instanceof ApiError) return json({ error: error.message }, error.status);
+      console.error(error.message);
+      return json({ error: 'Terjadi gangguan. Coba lagi sebentar.' }, 500);
+    }
+  },
+};
