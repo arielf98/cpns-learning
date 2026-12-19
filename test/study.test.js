@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 import worker from '../src/worker.js';
+import { isDiagramPath, needsDiagram } from '../public/diagrams.js';
 
 const origin = 'http://localhost';
 
@@ -26,16 +27,25 @@ async function fixture(t, { seed = false, limit = 10, role = 'user' } = {}) {
     },
     batch: statements => Promise.all(statements.map(statement => statement.run())),
   };
-  const env = { DB, DEMO_MODE: '1' };
+  const diagrams = new Set(readdirSync(new URL('../public/figural/', import.meta.url)));
+  const ASSETS = {
+    fetch(request) {
+      const path = new URL(request.url).pathname;
+      return diagrams.has(path.slice('/figural/'.length))
+        ? new Response(null, { headers: { 'Content-Type': 'image/png' } })
+        : new Response(null, { status: 404 });
+    },
+  };
+  const env = { DB, ASSETS, DEMO_MODE: '1' };
   const login = await worker.fetch(new Request(`${origin}/api/demo`, {
     method: 'POST', headers: { Origin: origin }, body: JSON.stringify({ role }),
   }), env);
   assert.equal(login.status, 200);
   const headers = { Origin: origin, Cookie: login.headers.get('Set-Cookie').split(';')[0] };
 
-  async function request(path, input, status) {
+  async function request(path, input, status, method = 'POST') {
     const response = await worker.fetch(new Request(`${origin}/api${path}`, {
-      headers, ...(input && { method: 'POST', body: JSON.stringify(input) }),
+      headers, ...(input && { method, body: JSON.stringify(input) }),
     }), env);
     if (status) assert.equal(response.status, status, await response.clone().text());
     else assert.ok(response.ok, `${response.status} ${await response.clone().text()}`);
@@ -211,6 +221,44 @@ test('the corrected TKP rubric gives a second payment the lowest score after cho
   assert.match(result.items[0].explanation, /biaya ganda/);
 });
 
+test('built-in and packaged diagram questions include real PNG files', async t => {
+  const { sql } = await fixture(t, { seed: true });
+  const questions = sql.prepare('SELECT topic, image_path AS imagePath FROM questions').all();
+  const directory = new URL('../bank-soal/', import.meta.url);
+  for (const file of readdirSync(directory).filter(name => name.endsWith('.json'))) {
+    questions.push(...JSON.parse(readFileSync(new URL(file, directory), 'utf8')).questions);
+  }
+  for (const { topic, imagePath } of questions.filter(q => needsDiagram(q.topic))) {
+    assert.ok(isDiagramPath(imagePath), topic);
+    const png = readFileSync(new URL('../public' + imagePath, import.meta.url));
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', imagePath);
+  }
+});
+
+test('figural and matrix questions require a published PNG on creation, edit and import', async t => {
+  const { request, sql } = await fixture(t, { role: 'admin' });
+  const path = '/admin/questions';
+  const base = {
+    category: 'TIU', source: '2026', topic: 'Penalaran matriks', prompt: 'Lengkapi kisi.',
+    options: ['A', 'B', 'C', 'D', 'E'], weights: [0, 0, 0, 0, 5], explanation: 'Pola isi dan kosong.',
+  };
+  for (const topic of ['Serial figural', 'Analogi Figural', 'Ketidaksamaan figural', 'PENALARAN  MATRIKS']) {
+    assert.match((await request(path, { ...base, topic }, 400)).error, /PNG/);
+  }
+  const text = { ...base, topic: 'Analitis' };
+  for (const imagePath of [null, '/figural/a.svg', '/figural/tidak-ada.png']) {
+    const result = await request(path + '/import', { questions: [text, { ...base, imagePath }] }, 400);
+    assert.match(result.error, /Soal ke-2.*PNG/);
+    assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM questions').get().n, 0);
+  }
+  const imagePath = '/figural/tiu-023.png';
+  await request(path, { ...base, imagePath }, 201);
+  const { id } = sql.prepare('SELECT id FROM questions').get();
+  await request(path + '/' + id, base, 200, 'PATCH');
+  await request(path + '/' + id, { ...base, imagePath: null }, 400, 'PATCH');
+  assert.equal(sql.prepare('SELECT image_path FROM questions').get().image_path, imagePath);
+});
+
 test('import keeps distinct diagrams with the same instructions and rejects a reused diagram', async t => {
   const { request } = await fixture(t, { role: 'admin' });
   const diagram = {
@@ -219,14 +267,14 @@ test('import keeps distinct diagrams with the same instructions and rejects a re
     explanation: 'Panel A melanjutkan deret.',
   };
   const questions = [
-    { ...diagram, imagePath: '/figural/one.png' },
-    { ...diagram, imagePath: '/figural/two.png' },
-    { ...diagram, imagePath: '/figural/one.png', prompt: 'Lanjutkan urutan panel.' },
+    { ...diagram, imagePath: '/figural/tiu-015.png' },
+    { ...diagram, imagePath: '/figural/tiu-016.png' },
+    { ...diagram, imagePath: '/figural/tiu-015.png', prompt: 'Lanjutkan urutan panel.' },
   ];
   assert.deepEqual(await request('/admin/questions/import', { questions }), { added: 2, duplicates: 1 });
   const result = await request('/admin/questions', null);
   assert.deepEqual(new Set(result.questions.map(question => question.image_path)),
-    new Set(['/figural/one.png', '/figural/two.png']));
+    new Set(['/figural/tiu-015.png', '/figural/tiu-016.png']));
 });
 
 test('importing an older pack cannot bring back a retired question', async t => {

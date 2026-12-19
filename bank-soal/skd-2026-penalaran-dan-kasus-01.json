@@ -1,0 +1,916 @@
+{
+  "about": "Latihan orisinal Ruang SKD berdasarkan Lampiran I bagian F Kepmen PANRB 674 Tahun 2026. Bobot TKP merupakan penilaian latihan. Tautan pembanding menunjukkan cakupan tema, bukan asal redaksi soal atau kunci resmi.",
+  "references": [
+    {
+      "name": "Kepmen PANRB 674/2026, Lampiran I bagian F, hlm. 15–18",
+      "url": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=15"
+    },
+    {
+      "name": "Privat Al Faiz — topik pola bilangan TIU 2026",
+      "url": "https://www.youtube.com/channel/UCAe69wlClVVHexL0l0gdHKQ"
+    },
+    {
+      "name": "Viracun — topik optimalisasi biaya TIU 2026",
+      "url": "https://www.youtube.com/watch?v=lUasoWzKCac"
+    },
+    {
+      "name": "JadiASN — penalaran induktif dan analitis",
+      "url": "https://jadiasn.id/soal-soal-cpns-2026-tiu/"
+    },
+    {
+      "name": "JadiASN — contoh pembobotan TKP",
+      "url": "https://jadiasn.id/apa-itu-tkp-dalam-cpns/"
+    },
+    {
+      "name": "Naskah UUD NRI Tahun 1945, JDIH DPR",
+      "url": "https://jdih.dpr.go.id/index/uu1945"
+    },
+    {
+      "name": "Modul Integritas untuk Umum, KPK",
+      "url": "https://aclc.kpk.go.id/materi-pembelajaran/pendidikan/buku/modul-integritas-untuk-umum"
+    }
+  ],
+  "questions": [
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Untuk mengirim 31 peti dalam satu perjalanan, tersedia mobil kecil berkapasitas 6 peti dan mobil besar berkapasitas 11 peti. Sewa per mobil masing-masing Rp350.000 dan Rp600.000. Kendaraan boleh berangkat tanpa terisi penuh. Berapa biaya sewa terendah?",
+      "options": [
+        "Rp2.100.000",
+        "Rp1.750.000",
+        "Rp1.900.000",
+        "Rp1.800.000",
+        "Rp1.650.000"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Tiga mobil besar mengangkut hingga 33 peti seharga Rp1.800.000. Jika memakai dua mobil besar, sisa 9 peti butuh dua mobil kecil sehingga totalnya Rp1.900.000. Satu mobil besar perlu didampingi empat mobil kecil dengan total Rp2.000.000. Enam mobil kecil saja menghabiskan Rp2.100.000. Empat mobil besar sudah melampaui biaya pilihan pertama.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Berhitung",
+      "source": "2026",
+      "prompt": "Sebuah pencetak memberi nomor pada setiap halaman buku mulai dari 1 tanpa nol di depan. Untuk seluruh nomor halaman, pencetak memakai tepat 432 digit. Berapa nomor halaman terakhir?",
+      "options": [
+        "180",
+        "216",
+        "181",
+        "176",
+        "144"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Nomor 1 sampai 9 memakai 9 digit. Nomor 10 sampai 99 memakai 90 × 2 = 180 digit. Sisa 432 − 189 = 243 digit cukup untuk 81 nomor tiga digit. Mulai dari 100, nomor ke-81 adalah 180.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Pada pukul 04.40, berapa besar sudut terkecil antara jarum pendek dan jarum panjang pada jam analog yang kedua jarumnya bergerak kontinu?",
+      "options": [
+        "80°",
+        "120°",
+        "100°",
+        "110°",
+        "140°"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jarum panjang berada 40 × 6° = 240° dari angka 12 searah jarum jam. Jarum pendek sudah bergerak 40 × 0,5° melewati angka 4 sehingga posisinya 120° + 20° = 140°. Selisihnya 100°. Hasil 120° mengabaikan gerak jarum pendek selama 40 menit.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Deret angka",
+      "source": "2026",
+      "prompt": "Untuk berpindah ke suku berikutnya, tambahkan hasil satu operasi dasar yang sama atas kedua digit suku saat ini. Lengkapi deret 23, 28, 38, 49, 62, 70, …, ….",
+      "options": [
+        "80 dan 88",
+        "77 dan 84",
+        "78 dan 93",
+        "77 dan 91",
+        "83 dan 94"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Jumlahkan semua digit suku terakhir sebagai penambah. Dari 23 diperoleh 23 + 2 + 3 = 28. Penambah berikutnya 10, 11, 13, dan 8 menghasilkan 38, 49, 62, dan 70. Dua langkah akhir adalah 70 + 7 + 0 = 77 lalu 77 + 7 + 7 = 91.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Berhitung",
+      "source": "2026",
+      "prompt": "Hitung tepat nilai 1/(2 × 3) + 1/(3 × 4) + 1/(4 × 5) + 1/(5 × 6) + 1/(6 × 7).",
+      "options": [
+        "1/2",
+        "3/7",
+        "1/3",
+        "5/14",
+        "5/42"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Setiap pecahan dapat dipecah menjadi selisih dua kebalikan berurutan, misalnya 1/(2 × 3) = 1/2 − 1/3. Suku −1/3 terhapus oleh +1/3 berikutnya dan begitu seterusnya hingga 1/6. Hasilnya 1/2 − 1/7 = 5/14.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Perbandingan kuantitatif",
+      "source": "2026",
+      "prompt": "Tanpa pembulatan, tentukan urutan dari nilai terbesar ke terkecil untuk P = 498 × 502, Q = 499 × 501, dan R = 500 × 500.",
+      "options": [
+        "Q, R, P",
+        "P, R, Q",
+        "P, Q, R",
+        "R, P, Q",
+        "R, Q, P"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Ketiga pasangan berpusat di 500. Hasil kali (500 − a)(500 + a) sama dengan 500² − a². Karena itu P = 250.000 − 4, Q = 250.000 − 1, dan R = 250.000. Semakin jauh kedua faktor dari 500, semakin kecil hasil kalinya.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Di dalam kain pembungkus ada 2 kelereng putih, 5 hitam, dan 7 hijau. Kelereng diambil satu per satu tanpa melihat dan tanpa mengembalikan. Berapa kali pengambilan paling sedikit agar pasti ada empat kelereng sewarna di tangan?",
+      "options": [
+        "8",
+        "9",
+        "4",
+        "10",
+        "7"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Selama belum ada empat yang sewarna, paling banyak dapat terambil 2 putih, 3 hitam, dan 3 hijau. Susunan delapan ini masih mungkin terjadi. Kelereng kesembilan pasti hitam atau hijau sehingga salah satu warna mencapai empat.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Enam orang duduk melingkar dengan jarak antarkursi sama. Jika dihitung searah jarum jam, Beni duduk tepat setelah Ana. Dira berhadapan dengan Ana. Eko bertetangga dengan Ana dan Fani. Cici menempati kursi tersisa. Siapa yang berhadapan dengan Eko?",
+      "options": [
+        "Dira",
+        "Cici",
+        "Fani",
+        "Beni",
+        "Ana"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Nomori kursi searah jarum jam mulai dari Ana di kursi 1. Beni di 2, Dira di 4. Eko harus di 6 karena kursi 2 sudah terisi. Fani di 5, sehingga Cici di 3. Kursi 3 berhadapan dengan kursi 6.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Tiket emas disimpan di satu dari lima kotak K, L, M, N, dan P. Tiga petunjuk berbunyi “Tiket ada di K atau L”, “Tiket tidak ada di M”, dan “Tiket ada di N atau K”. Jika tepat satu petunjuk benar, di kotak mana tiket berada?",
+      "options": [
+        "M",
+        "P",
+        "L",
+        "N",
+        "K"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Uji tiap kemungkinan lokasi. Jika di K, ketiga petunjuk benar. Jika di L, dua petunjuk pertama benar. Jika di M, semuanya salah. Jika di N, dua petunjuk terakhir benar. Di P, hanya petunjuk kedua yang benar.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Kurir dapat melewati jalur dua arah berikut dengan waktu tempuh dalam menit. A–B (6), A–C (3), C–B (2), B–D (4), C–D (9), D–E (3), dan B–E (8). Tanpa waktu singgah, berapa menit tercepat dari A ke E?",
+      "options": [
+        "13",
+        "12",
+        "20",
+        "15",
+        "14"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ke B lebih cepat lewat C, yaitu 3 + 2 = 5 menit. Ke D paling cepat lewat B sehingga perlu 5 + 4 = 9 menit. E bisa dicapai dari B dalam total 5 + 8 = 13 menit atau dari D dalam 9 + 3 = 12 menit. Jalur tercepat adalah A–C–B–D–E.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Penalaran induktif",
+      "source": "2026",
+      "prompt": "Pada hari yang sama, tiga toko melaporkan tinta pudar pada cetakan. Toko pertama memakai mesin X dan tinta seri K, toko kedua mesin Y dan tinta seri K, toko ketiga mesin Z dan tinta seri K. Dua toko lain yang memakai mesin X dan Z dengan tinta seri L tidak melaporkan masalah. Hipotesis mana yang paling layak diuji lebih dahulu?",
+      "options": [
+        "Mesin X memudarkan semua jenis tinta.",
+        "Mesin Y mengakibatkan seluruh laporan itu.",
+        "Ada masalah yang khas pada tinta seri K.",
+        "Mesin X dan Z hanya cocok dengan tinta seri K.",
+        "Seri L juga bermasalah pada mesin Z."
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Semua toko yang mengeluh memakai tinta seri K meskipun mesinnya berbeda. Pada mesin X dan Z ada pembanding dengan seri L tanpa keluhan. Bukti ini mengarahkan uji ke seri K. Untuk memeriksa penyebab, kedua seri masih perlu dicoba pada mesin, kertas, dan pengaturan yang sama.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Penalaran induktif",
+      "source": "2026",
+      "prompt": "Survei kerusakan mencatat 12 paket rusak dari 600 kiriman jalur laut, 8 dari 200 kiriman jalur darat, dan 5 dari 100 kiriman jalur udara. Untuk kiriman berikutnya dengan kondisi sebanding, perkiraan risiko per paket mana yang paling didukung data?",
+      "options": [
+        "Tertinggi pada jalur laut karena jumlah kerusakannya terbesar.",
+        "Jalur laut dua kali lebih berisiko daripada jalur darat.",
+        "Tertinggi pada jalur udara, disusul darat lalu laut.",
+        "Jalur darat dan udara sama tinggi karena keduanya di bawah sepuluh kasus.",
+        "Jalur udara paling aman karena hanya lima paket rusak."
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Perkiraan risiko memakai proporsi terhadap jumlah kiriman masing-masing. Laut 12/600 = 2%, darat 8/200 = 4%, dan udara 5/100 = 5%. Urutan risiko ini merupakan perkiraan dari sampel, sehingga dapat berubah dalam pengamatan berikutnya.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Silogisme",
+      "source": "2026",
+      "prompt": "Lebih dari separuh anggota suatu paduan suara dapat membaca not balok. Lebih dari separuh anggota paduan suara yang sama dapat bermain piano. Kesimpulan apa yang pasti benar?",
+      "options": [
+        "Ada anggota yang memiliki kedua kemampuan itu.",
+        "Sebagian besar anggota memiliki kedua kemampuan itu.",
+        "Ada anggota yang tidak memiliki kedua kemampuan tersebut.",
+        "Semua anggota yang bermain piano bisa membaca not balok.",
+        "Jumlah anggota yang bermain piano sama dengan yang membaca not balok."
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jika kedua kelompok terpisah, gabungannya akan melebihi jumlah seluruh anggota. Jadi ada irisan. Misalnya pada 10 anggota, dua kelompok berisi masing-masing 6 orang dapat beririsan hanya 2 orang. Besar irisan maupun kesamaan ukuran kelompok tidak ditentukan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Penalaran matriks",
+      "source": "2026",
+      "prompt": "Dua panel pertama pada tiap baris ditumpuk tanpa digeser. Warna hasil di setiap posisi hanya bergantung pada dua warna di posisi itu. Panel mana yang melengkapi baris terakhir?",
+      "options": [
+        "Hitam, putih, putih",
+        "Putih, putih, hitam",
+        "Hitam, hitam, putih",
+        "Putih, hitam, putih",
+        "Hitam, putih, hitam"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dua titik hitam menghasilkan putih, begitu pula dua titik putih. Pasangan yang berbeda warna menghasilkan hitam, dalam kedua urutan. Pada baris terakhir hanya posisi pertama yang warnanya berbeda. Hasilnya ●○○.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17",
+      "imagePath": "/figural/skd26-kasus01-14.png"
+    },
+    {
+      "category": "TIU",
+      "topic": "Perbandingan kuantitatif",
+      "source": "2026",
+      "prompt": "Bilangan real x memenuhi |x − 4| < 2. Jika P = x + 2 dan Q = 2x, pernyataan mana yang selalu benar?",
+      "options": [
+        "P lebih besar daripada Q.",
+        "Q lebih besar daripada P.",
+        "Selisih Q dan P selalu 2.",
+        "P sama dengan Q.",
+        "Urutan P dan Q bergantung pada nilai x."
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jarak x ke 4 kurang dari 2 sehingga 2 < x < 6. Karena Q − P = x − 2, selisihnya selalu positif, tetapi besarnya dapat berubah. Nilai x = 2 yang membuat keduanya sama tidak termasuk.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Dua kereta sepanjang 150 m dan 210 m melaju pada rel sejajar dalam arah berlawanan dengan kecepatan 72 km/jam dan 90 km/jam. Sejak kedua ujung depan sejajar, berapa detik hingga kedua ujung belakang tepat berpapasan?",
+      "options": [
+        "6 detik",
+        "12 detik",
+        "4 detik",
+        "8 detik",
+        "72 detik"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Panjang gabungan kedua kereta adalah 150 + 210 = 360 m. Itulah jarak relatif yang harus ditempuh. Kecepatan saling mendekat adalah 72 + 90 = 162 km/jam atau 45 m/detik. Waktunya 360 ÷ 45 = 8 detik. Selisih kecepatan dipakai bila arah geraknya sama.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Perjanjian internasional yang akan dibuat Presiden mengharuskan perubahan undang-undang Indonesia. Perunding memperkirakan tidak ada tambahan beban keuangan negara. Menurut Pasal 11 ayat (2) UUD NRI Tahun 1945, apa konsekuensinya?",
+      "options": [
+        "Persetujuan DPR baru diperlukan bila kedua akibat tersebut timbul bersamaan.",
+        "Presiden tetap wajib memperoleh persetujuan DPR.",
+        "Persetujuan MPR diperlukan karena perjanjian mengubah hukum nasional.",
+        "DPD memberi persetujuan sebagai pengganti DPR dalam perjanjian tanpa biaya.",
+        "Presiden cukup memberi tahu DPR karena tidak timbul tambahan beban anggaran."
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 11 ayat (2) memakai penghubung “dan/atau”. Keharusan mengubah atau membentuk undang-undang sudah menjadi alasan tersendiri bagi perlunya persetujuan DPR. Perkiraan biaya dalam kasus ini tidak menghapus syarat tersebut.",
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Dalam simulasi ketatanegaraan terdapat 36 provinsi dan 600 anggota DPR. Rancangan mana yang memenuhi kedua batas dalam Pasal 22C ayat (2) UUD NRI Tahun 1945 tentang komposisi DPD? Gunakan hanya ketentuan pasal tersebut.",
+      "options": [
+        "Sebanyak 20 provinsi mengirim 6 anggota dan 16 provinsi mengirim 5 anggota.",
+        "Setiap provinsi mengirim 7 anggota.",
+        "Setiap provinsi mengirim 5 anggota.",
+        "Separuh provinsi mengirim 4 anggota dan sisanya 6 anggota.",
+        "Setiap provinsi mengirim 6 anggota."
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlah wakil tiap provinsi harus sama dan jumlah seluruh anggota DPD paling banyak sepertiga anggota DPR. Dalam simulasi ini batasnya 200. Lima orang per provinsi menghasilkan 180, sedangkan enam menghasilkan 216. Pembagian 6 dan 5 mencapai 200 tetapi melanggar kesamaan jumlah per provinsi.",
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Seorang menteri meminta agar rancangan amar putusan perkara yang melibatkan kementeriannya memperoleh persetujuan menteri sebelum dibacakan. Asas konstitusional mana yang paling langsung dilanggar jika permintaan ini dipenuhi?",
+      "options": [
+        "Kemerdekaan kekuasaan kehakiman.",
+        "Kewenangan Presiden mengangkat dan memberhentikan menteri.",
+        "Kewenangan DPR membentuk undang-undang.",
+        "Kemandirian lembaga pemeriksa keuangan negara.",
+        "Otonomi pemerintahan provinsi dan kabupaten."
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 24 ayat (1) UUD NRI Tahun 1945 menjamin kemerdekaan kekuasaan kehakiman. Menempatkan isi putusan di bawah persetujuan pejabat eksekutif memberi pihak yang berperkara kendali atas hasil peradilan.",
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Tim penyusun bagan pertanggungjawaban keuangan negara hanya menggambar satu panah dari BPK ke DPR untuk penyerahan hasil pemeriksaan. Berdasarkan Pasal 23E ayat (2) UUD NRI Tahun 1945, dua penerima mana yang juga perlu dicantumkan sesuai kewenangannya?",
+      "options": [
+        "Presiden dan MPR",
+        "MPR dan DPD",
+        "Komisi Yudisial dan DPRD",
+        "DPD dan DPRD",
+        "DPRD dan Mahkamah Agung"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pasal 23E ayat (2) menyebut tiga lembaga perwakilan sebagai penerima sesuai kewenangan masing-masing. Karena DPR sudah ada dalam bagan, dua panah yang perlu dilengkapi menuju DPD dan DPRD. Penyerahan hasil ini berbeda dari tahap tindak lanjut pemeriksaan.",
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
+    },
+    {
+      "category": "TWK",
+      "topic": "Bela negara",
+      "source": "2026",
+      "prompt": "Seorang peserta pelatihan menyatakan bahwa hak dan kewajiban warga untuk membela negara menjadikan seluruh warga otomatis berkedudukan sama dengan TNI dan Polri dalam sistem pertahanan dan keamanan rakyat semesta. Apa koreksi yang sesuai dengan Pasal 27 ayat (3) dan Pasal 30 ayat (2) UUD NRI Tahun 1945?",
+      "options": [
+        "Hak membela negara melekat pada warga, tetapi kewajibannya hanya melekat pada TNI.",
+        "Rakyat menjadi kekuatan utama, sedangkan TNI dan Polri merupakan kekuatan pendukung.",
+        "Rakyat dan Polri sama-sama merupakan kekuatan pendukung bagi TNI.",
+        "Warga baru memperoleh hak membela negara setelah mengikuti pendidikan militer.",
+        "Kewajiban warga tetap berlaku dan rakyat berperan sebagai kekuatan pendukung."
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Pasal 27 ayat (3) mengatur hak sekaligus kewajiban setiap warga dalam pembelaan negara. Pasal 30 ayat (2) membedakan peran dalam sistem pertahanan dan keamanan rakyat semesta. TNI dan Polri menjadi kekuatan utama, sementara rakyat menjadi kekuatan pendukung.",
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
+    },
+    {
+      "category": "TWK",
+      "topic": "Integritas",
+      "source": "2026",
+      "prompt": "Ketua koperasi pegawai menetapkan bahwa kendaraan koperasi hanya boleh digunakan untuk kegiatan koperasi. Ia memakai mobil itu untuk pindahan pribadi pada hari libur, mencatat perjalanannya secara terbuka, dan mengganti seluruh biaya. Di mana letak masalah integritasnya?",
+      "options": [
+        "Ia melanggar batas penggunaan yang ia tetapkan sendiri.",
+        "Penggantian biaya menghapus masalah karena koperasi tidak kehilangan uang.",
+        "Pencatatan perjalanan membuat pemakaian tersebut setara dengan kegiatan koperasi.",
+        "Persoalannya semata-mata terletak pada cara menghitung biaya perjalanan.",
+        "Masalah hanya muncul apabila ada anggota yang memerlukan mobil pada hari itu."
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keterbukaan catatan menjawab persoalan kejujuran pelaporan. Penggantian biaya menjawab persoalan pengeluaran. Keduanya tidak mengubah tujuan perjalanan pribadi. Integritas juga menuntut konsistensi menjalankan aturan yang diberlakukan kepada anggota lain.",
+      "referenceUrl": "https://aclc.kpk.go.id/materi-pembelajaran/pendidikan/buku/modul-integritas-untuk-umum"
+    },
+    {
+      "category": "TWK",
+      "topic": "Integritas",
+      "source": "2026",
+      "prompt": "Empat anggota tim sepakat bahwa seorang petugas tidak boleh kehilangan giliran pelatihan karena bersaksi jujur dalam pemeriksaan internal. Ketika pimpinan justru mencoret namanya dengan alasan itu, hanya Rini yang mengajukan keberatan disertai bukti meski ia juga terancam dicoret. Nilai integritas apa yang paling membedakan tindakan Rini dari tiga rekannya?",
+      "options": [
+        "Ketekunan belajar",
+        "Keberanian moral",
+        "Kedisiplinan waktu",
+        "Kesederhanaan",
+        "Kemandirian ekonomi"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keempat anggota memiliki penilaian yang sama. Pembeda utamanya adalah kesediaan Rini menyatakan keberatan atas ketidakadilan meskipun ada risiko pribadi. Ia memakai bukti dan jalur keberatan untuk membela prinsip yang diyakininya.",
+      "referenceUrl": "https://aclc.kpk.go.id/materi-pembelajaran/pendidikan/buku/modul-integritas-untuk-umum"
+    },
+    {
+      "category": "TWK",
+      "topic": "Nasionalisme",
+      "source": "2026",
+      "prompt": "Kartu angkutan buatan beberapa daerah berhasil di wilayah masing-masing. Penumpang lintas provinsi harus membeli kartu baru di setiap perbatasan. Kebijakan mana yang paling mencerminkan upaya memperkuat kesatuan nasional sambil mempertahankan ruang inovasi daerah?",
+      "options": [
+        "Menetapkan satu desain kartu nasional sambil mempertahankan pembatasan wilayah pakai.",
+        "Mewajibkan semua daerah memakai nama layanan yang sama tanpa mengubah sistem transaksi.",
+        "Memberi potongan harga kartu kedua kepada penumpang dari provinsi lain.",
+        "Memakai sistem provinsi berpenumpang terbanyak dan melarang pengembangan lokal.",
+        "Menyepakati standar transaksi bersama agar kartu daerah dapat dipakai lintas provinsi."
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Standar bersama menghubungkan layanan antardaerah dan menghilangkan hambatan bagi warga yang bepergian. Daerah tetap dapat mengembangkan layanannya. Kesamaan nama atau desain saja belum memungkinkan transaksi lintas wilayah.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=15"
+    },
+    {
+      "category": "TWK",
+      "topic": "Nasionalisme",
+      "source": "2026",
+      "prompt": "Dalam final olahraga antarnegara, rekaman resmi memperlihatkan poin penentu bagi Indonesia diberikan secara keliru. Kapten masih dapat meminta peninjauan sesuai prosedur. Sikap mana yang paling menunjukkan kebanggaan nasional yang bertanggung jawab?",
+      "options": [
+        "Menyerahkan medali langsung kepada lawan sebelum keputusan resmi keluar.",
+        "Menentukan sikap melalui jajak pendapat pendukung tim nasional.",
+        "Meminta agar kesalahan dibahas secara tertutup sesudah masa peninjauan berakhir.",
+        "Meminta peninjauan dan menerima hasilnya meski poin Indonesia berkurang.",
+        "Mempertahankan poin karena tugas kapten ialah memastikan kemenangan negaranya."
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Kapten membawa nama Indonesia sekaligus terikat pada sportivitas. Peninjauan memberi kesempatan memperbaiki kekeliruan melalui mekanisme yang berlaku. Menyerahkan medali sendiri mendahului kewenangan penentu hasil, sedangkan sengaja menunggu batas waktu mempertahankan keuntungan yang keliru.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=15"
+    },
+    {
+      "category": "TWK",
+      "topic": "Bahasa Indonesia",
+      "source": "2026",
+      "prompt": "Baca pengumuman ini. “Mulai Mei, seluruh pengunjung ruang baca wajib memesan tempat, kecuali pengunjung yang hanya mengembalikan buku di loket luar. Layanan pengembalian di loket luar berakhir pukul 15.00.” Pukul 14.00, Rama hendak mengembalikan buku lalu membaca koran di ruang baca. Apa yang berlaku bagi Rama?",
+      "options": [
+        "Ia cukup menunjukkan buku yang dikembalikan untuk memperoleh tempat baca.",
+        "Ia dapat mengembalikan buku, tetapi wajib memesan tempat untuk membaca.",
+        "Ia bebas memesan atau tidak karena telah datang sebelum pukul 15.00.",
+        "Ia harus menunggu sampai pukul 15.00 agar dapat masuk ruang baca tanpa memesan.",
+        "Ia wajib memesan tempat hanya jika ingin meminjam koran untuk dibawa pulang."
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata “hanya” membatasi pengecualian pada satu kegiatan, yaitu pengembalian di loket luar. Rencana membaca koran membuat Rama juga menjadi pengguna ruang baca. Batas pukul 15.00 mengatur waktu layanan pengembalian.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TWK",
+      "topic": "Bahasa Indonesia",
+      "source": "2026",
+      "prompt": "Bacalah kutipan ini. “Program kebun sekolah membuat siswa mengenal bahan pangan setempat. Tentu saja, memiliki kebun belum menjamin perubahan kebiasaan makan. Karena itu, siswa juga diajak menyusun menu dari hasil panen.” Apa fungsi kalimat kedua dalam alur argumentasi?",
+      "options": [
+        "Merinci urutan pekerjaan siswa dalam merawat tanaman.",
+        "Membatalkan pernyataan bahwa siswa mengenal bahan pangan setempat.",
+        "Menjelaskan batas manfaat kebun sebagai alasan kegiatan lanjutan.",
+        "Menyimpulkan bahwa program penyusunan menu telah berhasil.",
+        "Mengalihkan pembicaraan dari kebiasaan makan ke biaya kebun."
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kalimat pertama menyebut manfaat berupa pengenalan pangan. Kalimat kedua menunjukkan bahwa manfaat tersebut belum tentu mengubah kebiasaan. Batas itulah yang menjelaskan perlunya praktik menyusun menu pada kalimat ketiga.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TWK",
+      "topic": "Bahasa Indonesia",
+      "source": "2026",
+      "prompt": "Notula mencatat, “Pengelola memperkirakan taman dapat dibuka pada Juni jika pemeriksaan jembatan selesai. Tim pemeriksa baru menyepakati tanggal kunjungan.” Judul berita mana yang paling setia pada sumber dan tingkat kepastian informasi?",
+      "options": [
+        "Pemeriksaan Jembatan Tuntas, Taman Siap Dibuka Juni",
+        "Tim Pemeriksa Usulkan Penundaan Pembukaan Taman hingga Kunjungan Juni",
+        "Pengelola dan Pemeriksa Sepakati Jadwal Pembukaan Taman",
+        "Pengelola Perkirakan Taman Bisa Dibuka Juni jika Pemeriksaan Jembatan Usai",
+        "Tim Pemeriksa Pastikan Taman Dibuka Juni setelah Kunjungan ke Jembatan"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Perkiraan datang dari pengelola dan bergantung pada selesainya pemeriksaan. Tim pemeriksa baru menetapkan kunjungan. Judul yang akurat mempertahankan pelaku, sifat perkiraan, serta syaratnya tanpa mengubah jadwal kunjungan menjadi keputusan pembukaan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TKP",
+      "topic": "Pelayanan publik",
+      "source": "2026",
+      "prompt": "Seorang pemohon menelepon untuk menarik permohonan cetak ulang kartu karena kartu lamanya sudah ditemukan. Cetak massal dimulai 15 menit lagi. Sesuai prosedur, Anda bisa menahan cetak sementara dengan nomor permohonan, tetapi pembatalan permanen memerlukan verifikasi pemilik. Apa yang Anda lakukan?",
+      "options": [
+        "Menahan cetak sesuai prosedur, memandu verifikasi pemilik, lalu mengonfirmasi hasilnya.",
+        "Menyarankan pemohon datang besok untuk mengurus kartu yang telanjur dicetak.",
+        "Membatalkan permohonan secara permanen berdasarkan nomor yang disebutkan penelepon.",
+        "Memulai verifikasi lewat kanal resmi dan mengawasi tenggat cetak tanpa memasang penahanan sementara.",
+        "Mengirim panduan penarikan mandiri dan meminta pemohon melaporkan jika ada kendala."
+      ],
+      "weights": [
+        5,
+        2,
+        1,
+        4,
+        3
+      ],
+      "explanation": "Penahanan sementara memberi waktu untuk memverifikasi pemilik sebelum tindakan permanen. Verifikasi langsung tanpa penahanan masih berisiko melewati jadwal cetak. Panduan mandiri kurang membantu dalam waktu sempit. Menunda sampai besok membebani pemohon, sedangkan pembatalan tanpa verifikasi dapat merugikan pemilik yang sah.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TKP",
+      "topic": "Pelayanan publik",
+      "source": "2026",
+      "prompt": "Pada akhir konsultasi, warga mengatakan pertanyaannya terjawab, tetapi tetap ingin mengajukan keberatan formal atas keputusan yang diterimanya. Di aplikasi, tombol “Tutup seluruh urusan” akan menonaktifkan formulir keberatan untuk nomor tersebut. Ada pilihan terpisah untuk menyelesaikan konsultasi. Apa tindakan Anda?",
+      "options": [
+        "Menutup seluruh urusan karena warga sudah menyatakan penjelasan Anda cukup.",
+        "Membiarkan kedua status terbuka dan memberikan alamat halaman keberatan kepada warga.",
+        "Menutup konsultasi saja dan membantu warga membuka formulir keberatan dengan nomor yang sama.",
+        "Mempertahankan kedua akses sambil mendampingi pengajuan, lalu menjadwalkan penutupan konsultasi.",
+        "Menandai konsultasi sebagai keberatan di catatan pribadi agar bisa dibahas saat rapat."
+      ],
+      "weights": [
+        1,
+        3,
+        5,
+        4,
+        2
+      ],
+      "explanation": "Kebutuhan informasi telah selesai, sedangkan hak mengajukan keberatan masih akan dipakai. Pemisahan status menjaga akses sekaligus membuat catatan layanan akurat. Mendampingi tanpa segera memperbarui status masih membantu. Menyerahkan tautan saja memberi dukungan lebih sedikit. Catatan pribadi tidak menggantikan pengajuan, dan penutupan menyeluruh justru menutup akses.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TKP",
+      "topic": "Jejaring kerja",
+      "source": "2026",
+      "prompt": "Tim lapangan mahir mewawancarai warga, tetapi kesulitan membaca peta. Tim pemetaan mahir mengolah lokasi, tetapi pertanyaannya sering disalahpahami warga. Dalam sebulan keduanya harus bisa bekerja mandiri. Anda punya waktu untuk dua kunjungan gabungan. Bagaimana memanfaatkannya?",
+      "options": [
+        "Memasangkan anggota lintas tim agar berganti peran di lapangan dan saling menilai praktik.",
+        "Mengadakan demonstrasi dua arah di lokasi dan meminta tiap tim berlatih sendiri setelahnya.",
+        "Menugaskan tim pemetaan mengerjakan kedua fungsi dan meminta tim lapangan menunggu hasilnya.",
+        "Meminta kedua tim saling menukar panduan dan mengadakan diskusi setelah kunjungan terakhir.",
+        "Mempertahankan pembagian menurut keahlian awal agar hasil dua kunjungan optimal."
+      ],
+      "weights": [
+        5,
+        4,
+        1,
+        3,
+        2
+      ],
+      "explanation": "Pertukaran peran memberi tiap tim kesempatan mencoba keterampilan baru dengan umpan balik dari ahlinya. Demonstrasi dua arah membantu, tetapi praktik mandirinya tidak diamati. Panduan kurang memberi kesempatan latihan. Pembagian lama hanya memenuhi kebutuhan sesaat, sedangkan penugasan sepihak menghilangkan kesempatan belajar satu tim.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TKP",
+      "topic": "Jejaring kerja",
+      "source": "2026",
+      "prompt": "Setelah tiga putaran konsultasi, sebuah perkumpulan menolak hadir kembali. Mereka selalu mengirim usulan, tetapi tidak pernah tahu usul mana yang digunakan atau mengapa ada yang ditolak. Anda memegang catatan keputusan lengkap dan boleh membagikan alasannya. Bagaimana membangun kembali kerja sama?",
+      "options": [
+        "Mengirim tabel keputusan beserta alasannya dan menawarkan waktu untuk menjawab pertanyaan.",
+        "Mengirim undangan baru disertai ucapan penghargaan atas partisipasi mereka selama ini.",
+        "Mengganti perkumpulan itu dengan mitra baru agar jadwal konsultasi tidak mundur.",
+        "Mengundang perwakilannya menghadiri rapat keputusan mendatang tanpa meninjau tiga putaran sebelumnya.",
+        "Meninjau hasil tiap usulan bersama dan menyepakati cara mengabari mereka ke depan."
+      ],
+      "weights": [
+        4,
+        2,
+        1,
+        3,
+        5
+      ],
+      "explanation": "Mitra meminta kejelasan pengaruh kontribusinya. Membahas keputusan terdahulu sekaligus menyepakati pemberian kabar mencegah masalah berulang. Tabel keputusan menjawab kebutuhan sekarang. Undangan rapat berikutnya hanya membantu ke depan, ucapan terima kasih tidak menjelaskan keputusan, dan mengganti mitra memutus hubungan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TKP",
+      "topic": "Sosial budaya",
+      "source": "2026",
+      "prompt": "Dalam pelatihan wawancara lapangan, seorang anggota tim memberi nilai kejujuran rendah kepada narasumber yang jarang menatap pewawancara. Ia menyatakan bahwa di keluarganya tatapan langsung menandakan ketulusan. Anda diminta memimpin evaluasi. Apa langkah terbaik?",
+      "options": [
+        "Mempertahankan nilai awal agar standar perilaku pewawancara berlaku sama untuk semua.",
+        "Meminta penilai kedua memeriksa isi wawancara tanpa melihat catatan tentang tatapan.",
+        "Menanyakan kebiasaan kontak mata kepada narasumber sebelum menentukan apakah nilai awal dipertahankan.",
+        "Menyesuaikan skor kontak mata menurut dugaan Anda tentang adat asal narasumber.",
+        "Mengajak tim mengganti patokan tatapan dengan uji konsistensi keterangan terhadap bukti."
+      ],
+      "weights": [
+        1,
+        4,
+        3,
+        2,
+        5
+      ],
+      "explanation": "Makna kontak mata dapat berbeda antarorang. Memeriksa isi keterangan dan memperbaiki kriteria melindungi narasumber berikutnya juga. Penilaian kedua membantu kasus ini. Meminta penjelasan pribadi masih membebani narasumber, sedangkan dugaan berbasis asal dan pemaksaan satu kebiasaan sama-sama berisiko bias.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=18"
+    },
+    {
+      "category": "TKP",
+      "topic": "Sosial budaya",
+      "source": "2026",
+      "prompt": "Keluarga rekan yang berduka meminta waktu tenang tanpa kunjungan selama tiga hari. Beberapa kolega merasa tidak datang segera berarti kurang peduli menurut tradisi mereka. Keluarga bersedia menerima pesan tertulis melalui satu penghubung. Apa yang Anda usulkan?",
+      "options": [
+        "Meneruskan permintaan keluarga dan mengajak tim mengirim kartu bersama lewat penghubung saja.",
+        "Mengutus satu orang berkunjung sekarang supaya tradisi tim tetap terwakili.",
+        "Menunda semua bentuk dukungan selama tiga hari lalu menanyakan waktu kunjungan yang sesuai.",
+        "Mengajak seluruh tim datang sebentar karena kunjungan singkat dianggap wajar.",
+        "Menitipkan pesan lewat penghubung dan meminta izin berkunjung setelah masa tenang."
+      ],
+      "weights": [
+        4,
+        2,
+        3,
+        1,
+        5
+      ],
+      "explanation": "Pesan melalui penghubung memungkinkan tim segera menunjukkan perhatian sambil menghormati ruang pribadi keluarga. Meminta izin untuk kunjungan kemudian juga menampung keinginan kolega. Kartu saja tetap sesuai permintaan. Menunda seluruh dukungan melewatkan kanal yang tersedia. Kunjungan seorang wakil maupun rombongan melanggar permintaan keluarga.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=18"
+    },
+    {
+      "category": "TKP",
+      "topic": "Teknologi informasi",
+      "source": "2026",
+      "prompt": "Nomor koleksi perpustakaan terdiri dari dua sampai tujuh karakter. Kode 0037 dan 37 mewakili koleksi berbeda. Saat berkas dibuka di pengolah angka, keduanya tampil sebagai 37. Berkas asli masih utuh. Langkah apa yang Anda pilih sebelum mencetak label?",
+      "options": [
+        "Tambahkan nol di depan semua nomor hingga panjangnya tujuh karakter.",
+        "Minta pengelola katalog menyiapkan ekspor teks yang telah diuji sebelum proses dilanjutkan.",
+        "Gabungkan baris yang bernomor sama dan cetak satu label untuk setiap nomor.",
+        "Tunda cetak untuk kode yang terlihat kembar dan lanjutkan untuk kode yang tampak berbeda.",
+        "Impor ulang kolom nomor sebagai teks dan cocokkan setiap kode dengan berkas asli."
+      ],
+      "weights": [
+        2,
+        4,
+        1,
+        3,
+        5
+      ],
+      "explanation": "Kode adalah identitas. Impor sebagai teks menjaga nol di awal, lalu pencocokan memastikan hasilnya sesuai sumber. Ekspor ulang teruji juga aman meski bergantung pada pihak lain. Memeriksa hanya nomor kembar melewatkan kode rusak yang kebetulan tetap unik. Menyeragamkan panjang mengubah kode yang sah dan penggabungan menghilangkan data.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=18"
+    },
+    {
+      "category": "TKP",
+      "topic": "Teknologi informasi",
+      "source": "2026",
+      "prompt": "Dua petugas memperbarui catatan inspeksi yang sama ketika tidak ada jaringan. Satu mencatat nomor alat baru, satu lagi memperbaiki hasil pengukuran. Setelah tersambung, aplikasi menawarkan pilihan “Pakai versi terakhir” atau “Bandingkan perubahan”. Kedua isian perlu dipertahankan. Apa tindakan Anda?",
+      "options": [
+        "Memilih versi yang paling baru lalu meminta petugas lain mengingat kembali bagian yang hilang.",
+        "Mengaktifkan pilihan versi terakhir otomatis untuk semua inspeksi agar peringatan tidak muncul.",
+        "Memadukan isian terverifikasi dan mengecek hasil sinkronisasi bersama kedua petugas.",
+        "Menyimpan kedua versi di ruang kerja resmi dan meminta pengelola data menyatukannya sebelum publikasi.",
+        "Mempertahankan kedua versi sebagai draf terpisah dan memberi catatan agar keduanya dibaca bersama."
+      ],
+      "weights": [
+        2,
+        1,
+        5,
+        4,
+        3
+      ],
+      "explanation": "Perubahan menyentuh dua isian berbeda sehingga dapat dipadukan setelah diperiksa. Bantuan pengelola tetap menjaga kedua versi meski menambah waktu. Dua draf menunda penyelesaian konflik. Mengandalkan ingatan berisiko menghilangkan rincian, dan pengaturan otomatis memperluas risiko itu ke inspeksi lain.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=18"
+    },
+    {
+      "category": "TKP",
+      "topic": "Profesionalisme",
+      "source": "2026",
+      "prompt": "Dua penilai memeriksa sepuluh contoh karya yang sama. Nilai mereka hampir selalu berselisih dua tingkat karena berbeda menafsirkan istilah “dapat diterapkan” dalam rubrik. Anda memimpin penilaian dan hasil belum diumumkan. Tindakan mana yang paling menjaga mutu penilaian?",
+      "options": [
+        "Menguji kesepahaman lewat contoh acuan sesuai rubrik lalu menilai ulang karya terdampak.",
+        "Merata-ratakan nilai kedua penilai sambil mencatat perbedaan tafsir dalam laporan akhir.",
+        "Menambah satu tingkat pada semua nilai penilai yang lebih ketat agar selisih mengecil.",
+        "Meminta penilai ketiga menelaah seluruh perbedaan berdasarkan rubrik dan mencatat alasannya.",
+        "Memakai nilai penilai yang lebih senior tanpa meninjau contoh karyanya."
+      ],
+      "weights": [
+        5,
+        3,
+        2,
+        4,
+        1
+      ],
+      "explanation": "Perbedaan tafsir yang sistematis perlu diperbaiki pada cara menggunakan rubrik sebelum penilaian ulang. Penelaah ketiga memberi pemeriksaan independen, tetapi belum menyelaraskan dua penilai. Rata-rata menyembunyikan masalah, penambahan angka mengasumsikan selisih seragam, dan senioritas tidak menguji bukti pada karya.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=18"
+    },
+    {
+      "category": "TKP",
+      "topic": "Profesionalisme",
+      "source": "2026",
+      "prompt": "Saat pemeriksaan rutin, timbangan pengiriman gagal pada uji beban acuan. Catatan menunjukkan uji terakhir yang lulus terjadi dua jam lalu. Sebagian paket yang ditimbang sejak saat itu masih di gudang dan tersedia timbangan cadangan yang sudah lolos uji. Sebagai penanggung jawab mutu, apa prioritas Anda?",
+      "options": [
+        "Memakai alat cadangan untuk kiriman baru dan meminta teknisi memeriksa timbangan lama saja.",
+        "Mengurangi semua hasil lama sebesar selisih yang terlihat pada satu beban acuan.",
+        "Meneruskan penimbangan dengan alat lama sampai teknisi memastikan penyebabnya.",
+        "Mengganti alat, menimbang ulang paket yang masih ada, lalu melaporkan gangguan beserta waktunya.",
+        "Mengganti alat dan menelusuri semua paket sejak uji terakhir untuk ditimbang ulang."
+      ],
+      "weights": [
+        3,
+        2,
+        1,
+        4,
+        5
+      ],
+      "explanation": "Langkah lengkap mencakup penghentian alat bermasalah dan penelusuran seluruh hasil yang mungkin terdampak, termasuk paket yang telah keluar. Memeriksa paket tersisa membatasi sebagian dampak. Pergantian alat saja hanya melindungi kiriman baru. Satu beban acuan belum membuktikan koreksi seragam, dan penggunaan berlanjut menambah hasil yang meragukan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=18"
+    },
+    {
+      "category": "TKP",
+      "topic": "Anti radikalisme",
+      "source": "2026",
+      "prompt": "Koordinator relawan menyodorkan pernyataan dukungan kepada satu gerakan politik. Ia meminta setiap relawan menandatangani di depan kelompok atau kehilangan jadwal mengajar. Program terbuka bagi semua dan tidak mensyaratkan afiliasi politik. Anda pengurus yang berwenang menahan perubahan jadwal. Bagaimana menyikapinya?",
+      "options": [
+        "Mendampingi relawan yang keberatan untuk melapor sendiri setelah jadwal diubah.",
+        "Menjalankan pencoretan karena koordinator menganggap keseragaman politik memperkuat tim.",
+        "Menahan pencoretan, melaporkan pemaksaan, dan membuka jalur keberatan aman bagi relawan.",
+        "Mengganti penandatanganan terbuka dengan formulir tertutup yang tetap wajib disetujui.",
+        "Menolak syarat itu dalam rapat dan mempertahankan jadwal semula sambil meminta koordinator mencabutnya."
+      ],
+      "weights": [
+        3,
+        1,
+        5,
+        2,
+        4
+      ],
+      "explanation": "Yang perlu dihentikan adalah pemaksaan sikap politik dan ancaman kehilangan peran. Menjaga jadwal dan melibatkan pengelola melalui saluran aman melindungi relawan dari pembalasan. Penolakan di rapat membantu tetapi kurang melindungi pelapor. Pendampingan setelah pencoretan terlambat. Formulir tertutup masih memaksa, sedangkan pencoretan menjalankan ancaman.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=18"
+    },
+    {
+      "category": "TKP",
+      "topic": "Anti radikalisme",
+      "source": "2026",
+      "prompt": "Seorang peserta kursus bercerita empat mata bahwa ia ingin keluar dari kelompok yang mendesaknya menyerang tempat pertemuan pihak lain. Ia takut dikucilkan dan meminta bantuan. Tidak ada informasi tentang waktu atau lokasi serangan. Tersedia petugas perlindungan peserta. Apa respons Anda?",
+      "options": [
+        "Menghubungi petugas perlindungan secara terbatas saat itu juga dan memberi tahu peserta cara memperoleh pendampingan.",
+        "Menyarankan peserta menjauh dari kelompok dan kembali melapor jika menerima rincian ancaman.",
+        "Meminta peserta bertahan di kelompok agar dapat mengumpulkan informasi lebih lengkap sendiri.",
+        "Mendengarkan tanpa menghakimi, menilai ancaman, dan segera mendampinginya menghubungi petugas.",
+        "Menceritakan identitas peserta dalam forum kursus agar seluruh kelas ikut mengawasinya."
+      ],
+      "weights": [
+        4,
+        3,
+        2,
+        5,
+        1
+      ],
+      "explanation": "Peserta sedang mencari jalan keluar dari tekanan menuju kekerasan. Pendampingan langsung sekaligus penilaian ancaman membantu menjaga keselamatannya dan memungkinkan tindak lanjut yang tepat. Rujukan terbatas tetap membantu. Menunggu rincian menunda dukungan, meminta peserta bertahan menambah paparan, dan membuka identitasnya dapat memicu stigma serta pembalasan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=18"
+    }
+  ]
+}

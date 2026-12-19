@@ -1,0 +1,779 @@
+{
+  "about": "Latihan orisinal TIU berdasarkan Kepmen PANRB 674 Tahun 2026, Lampiran I bagian F, halaman 16–17. Tingkat kesulitan merupakan estimasi penyusun.",
+  "questions": [
+    {
+      "category": "TIU",
+      "topic": "Silogisme",
+      "source": "2026",
+      "prompt": "Empat kartu masing-masing memuat satu huruf di satu sisi dan satu angka di sisi lain. Sisi yang tampak adalah E, K, 4, dan 7. Aturannya berbunyi “Jika hurufnya vokal, angkanya genap.” Himpunan kartu terkecil mana yang perlu dibalik untuk menguji aturan itu secara tuntas?",
+      "options": [
+        "K dan 4",
+        "E dan 7",
+        "E dan 4",
+        "K dan 7",
+        "E, 4, dan 7"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pelanggaran hanya terjadi pada pasangan vokal dan angka ganjil. E harus diperiksa karena mungkin menyembunyikan angka ganjil. Angka 7 juga perlu diperiksa karena mungkin menyembunyikan vokal. Huruf K boleh berpasangan dengan angka apa pun dan angka 4 boleh berpasangan dengan huruf apa pun.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Silogisme",
+      "source": "2026",
+      "prompt": "Setiap permohonan yang lolos memiliki tanda digital atau cap fisik, atau keduanya. Semua permohonan bercap fisik tercatat di register. Premis tambahan mana yang cukup untuk menyimpulkan bahwa setiap permohonan yang lolos tercatat di register?",
+      "options": [
+        "Setiap permohonan yang bertanda digital dan bercap fisik tercatat di register.",
+        "Setiap permohonan yang lolos dan tercatat di register memiliki tanda digital.",
+        "Sebagian permohonan yang lolos hanya memiliki cap fisik.",
+        "Semua permohonan bertanda digital tanpa cap fisik tercatat di register.",
+        "Semua permohonan tanpa tanda digital mempunyai cap fisik."
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Kasus bercap fisik sudah tercakup, termasuk yang juga bertanda digital. Satu celah tersisa ialah permohonan yang hanya bertanda digital. Memastikan kelompok itu tercatat menutup seluruh kemungkinan. Implikasi dari tercatat ke bertanda digital tidak menjamin arah sebaliknya.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Silogisme",
+      "source": "2026",
+      "prompt": "Setiap desa di kecamatan itu memiliki sedikitnya satu bidan yang bertugas di desa tersebut. Setiap bidan yang bertugas di suatu desa pernah mengikuti pelatihan gizi. Seorang bidan boleh bertugas di lebih dari satu desa. Apa yang pasti benar?",
+      "options": [
+        "Setiap bidan terlatih gizi bertugas di desa yang berbeda.",
+        "Untuk setiap desa ada bidan terlatih gizi yang bertugas di sana.",
+        "Ada desa yang dilayani oleh lebih dari satu bidan terlatih gizi.",
+        "Ada seorang bidan terlatih gizi yang bertugas di semua desa.",
+        "Banyaknya bidan terlatih gizi setidaknya sama dengan jumlah desa."
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pilih desa mana pun. Premis pertama menjamin ada bidan yang bertugas di sana, lalu premis kedua menjamin pelatihannya. Bidan di dua desa dapat sama atau berbeda. Karena itu kita tidak bisa memastikan jumlah bidan, satu petugas untuk seluruh desa, maupun adanya petugas ganda.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Penalaran induktif",
+      "source": "2026",
+      "prompt": "Pelatih menyurvei peserta yang masih hadir pada pertemuan terakhir. Sebanyak 92% menyatakan jadwal malam nyaman. Ia lalu menduga jadwal itu cocok untuk seluruh pendaftar awal. Temuan tambahan mana yang paling melemahkan dugaan itu?",
+      "options": [
+        "Seluruh peserta yang hadir pada pertemuan terakhir mengisi survei.",
+        "Sebagian besar peserta yang bertahan menggunakan angkutan umum.",
+        "Survei kedua terhadap kelompok yang sama menghasilkan angka 90%.",
+        "Hampir separuh pendaftar berhenti sejak awal karena bekerja pada malam hari.",
+        "Sebagian peserta yang bertahan lebih menyukai malam daripada siang."
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Survei akhir melewatkan orang yang sudah keluar. Bila banyak peserta justru keluar karena benturan jadwal, hasil dari mereka yang bertahan cenderung terlalu optimistis untuk seluruh pendaftar. Respons lengkap atau pengukuran ulang pada kelompok akhir tetap melewatkan kelompok yang berhenti.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Penalaran induktif",
+      "source": "2026",
+      "prompt": "Jumlah pengunjung per triwulan pada tahun pertama adalah 60, 100, 70, 110. Tahun kedua mencatat 70, 110, 80, 120. Tahun ketiga sejauh ini mencatat 80, 120, 90. Jika pola musiman dan kenaikan tahunan yang terlihat berlanjut, berapa perkiraan terbaik untuk triwulan terakhir tahun ketiga?",
+      "options": [
+        "140",
+        "120",
+        "110",
+        "100",
+        "130"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Bandingkan triwulan yang sama antartahun. Masing-masing naik 10 orang per tahun, sehingga triwulan keempat mengikuti 110, 120, 130. Hal ini juga sesuai dengan kenaikan 40 dari triwulan ketiga ke keempat pada dua tahun pertama. Menambah 10 langsung pada 90 memakai pembanding yang keliru.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Penalaran induktif",
+      "source": "2026",
+      "prompt": "Empat petak dengan kondisi awal serupa diuji berulang kali. Rata-rata hasil panen tanpa perlakuan 20 kg, dengan pupuk saja 21 kg, dengan naungan saja 20 kg, dan dengan keduanya 33 kg. Penjelasan sementara mana yang paling sesuai dengan perbandingan ini?",
+      "options": [
+        "Naungan sendiri tampak menambah hasil sekitar 13 kg per petak.",
+        "Pupuk tampak menambah hasil yang sama dengan atau tanpa naungan.",
+        "Tambahan hasil dari pupuk tampak lebih besar saat petak dinaungi.",
+        "Peningkatan saat keduanya dipakai sama dengan jumlah peningkatan masing-masing.",
+        "Kenaikan hasil terutama tampak saat pupuk digunakan tanpa naungan."
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tanpa naungan, tambahan hasil dari pupuk hanya 21 − 20 = 1 kg. Dengan naungan, tambahannya 33 − 20 = 13 kg. Jika efek keduanya sekadar dijumlahkan, hasilnya hanya 20 + 1 + 0 = 21 kg. Data mendukung dugaan bahwa manfaat pupuk bergantung pada kondisi naungan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Lima lokakarya A, B, C, D, E berdurasi sama. Pasangan yang tidak boleh berlangsung bersamaan adalah A–B, B–C, C–D, D–E, dan E–A. Ruang tersedia tanpa batas dan setiap lokakarya menempati satu slot penuh. Berapa jumlah slot waktu minimum?",
+      "options": [
+        "1 slot",
+        "4 slot",
+        "5 slot",
+        "3 slot",
+        "2 slot"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Andaikan hanya ada dua slot dan A di slot pertama. B terpaksa di slot kedua, C di slot pertama, lalu D di slot kedua. E berbenturan dengan D sekaligus A sehingga tidak mendapat tempat. Tiga slot cukup dengan pembagian A dan C, B dan D, lalu E sendiri.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Di antara sejumlah keping yang tampak sama, tepat satu lebih ringan dan semua yang lain sama berat. Hanya tersedia neraca dua lengan tanpa anak timbangan. Berapa jumlah keping terbanyak yang masih memungkinkan Anda menemukan keping ringan secara pasti dalam dua kali penimbangan atau kurang?",
+      "options": [
+        "4 keping",
+        "9 keping",
+        "12 keping",
+        "8 keping",
+        "6 keping"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Neraca memiliki tiga kemungkinan hasil, yaitu kiri lebih ringan, kanan lebih ringan, atau seimbang. Dua penimbangan membedakan paling banyak 3 × 3 = 9 kemungkinan. Batas ini tercapai. Timbang tiga lawan tiga dari sembilan keping. Kelompok yang lebih ringan, atau tiga sisanya bila seimbang, memuat keping yang dicari. Timbang satu lawan satu dari kelompok itu untuk menentukannya.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Tiga stoples berlabel “Kopi”, “Teh”, dan “Campuran”. Isinya, dalam suatu urutan, adalah kopi saja, teh saja, serta campuran kopi dan teh dalam saset. Semua label salah. Anda mengambil satu saset dari stoples berlabel “Campuran” dan mendapat teh. Apa isi stoples berlabel “Kopi” dan “Teh”, berturut-turut?",
+      "options": [
+        "Kopi saja dan teh saja",
+        "Teh saja dan campuran",
+        "Campuran dan kopi saja",
+        "Campuran dan teh saja",
+        "Teh saja dan kopi saja"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Stoples berlabel Campuran tidak mungkin berisi campuran. Karena saset yang keluar teh, isinya teh saja. Tersisa kopi saja dan campuran. Stoples berlabel Kopi tidak boleh berisi kopi saja sehingga harus berisi campuran. Stoples berlabel Teh berarti berisi kopi saja.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Enam regu masing-masing bertemu setiap regu lain tepat sekali. Pemenang mendapat 3 poin dan yang kalah 0 poin. Jika seri, kedua regu mendapat masing-masing 1 poin. Jumlah poin semua regu setelah pertandingan terakhir adalah 39. Berapa pertandingan berakhir seri?",
+      "options": [
+        "6 pertandingan",
+        "12 pertandingan",
+        "9 pertandingan",
+        "5 pertandingan",
+        "3 pertandingan"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ada 6 × 5 ÷ 2 = 15 pertandingan karena tiap pasangan hanya bertemu sekali. Jika semua menghasilkan pemenang, tersedia 45 poin. Setiap hasil seri membagikan 2 poin sehingga mengurangi total sebanyak 1 poin. Kekurangan 45 − 39 = 6 berarti enam pertandingan seri.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Empat lampu P, Q, R, S mula-mula padam. Setiap kali tombol ditekan, tepat dua lampu bertetangga pada barisan P–Q–R–S berganti keadaan. Anda boleh memilih pasangan bertetangga mana pun setiap kali menekan. Keadaan akhir mana yang mustahil dicapai?",
+      "options": [
+        "Keempat lampu menyala.",
+        "Hanya P dan S menyala.",
+        "Hanya Q dan R menyala.",
+        "Hanya P dan R menyala.",
+        "Hanya P, Q, dan S menyala."
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Setiap tekanan menambah dua, mengurangi dua, atau mempertahankan jumlah lampu yang menyala. Jumlahnya selalu genap. Untuk menyalakan P dan S saja, tekan PQ, QR, lalu RS. Pasangan PR didapat dari PQ dan QR. Menekan QR saja atau PQ lalu RS juga menghasilkan pilihan yang mungkin.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Berhitung",
+      "source": "2026",
+      "prompt": "Nilai x ditulis 0,23333… dengan hanya angka 3 yang berulang tanpa akhir. Berapa pecahan paling sederhana yang menyatakan x?",
+      "options": [
+        "2/9",
+        "7/30",
+        "23/99",
+        "7/33",
+        "23/100"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kalikan dengan 10 dan 100 agar bagian berulang sejajar. Diperoleh 10x = 2,333… dan 100x = 23,333…. Selisihnya 90x = 21 sehingga x = 21/90 = 7/30. Pecahan 23/99 akan mengulang kedua digit 2 dan 3.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Berhitung",
+      "source": "2026",
+      "prompt": "Tanpa menuliskan seluruh hasil perkalian 1 × 2 × 3 × … × 80, tentukan banyak angka nol berturut-turut di ujung kanan hasilnya.",
+      "options": [
+        "20",
+        "18",
+        "16",
+        "8",
+        "19"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Setiap nol di ujung membutuhkan satu pasangan faktor 2 dan 5. Faktor 2 lebih banyak sehingga cukup hitung faktor 5. Ada 16 kelipatan 5, termasuk 25, 50, dan 75 yang masing-masing menyumbang satu faktor 5 tambahan. Belum ada kelipatan 125. Totalnya 16 + 3 = 19.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Berhitung",
+      "source": "2026",
+      "prompt": "Sederhanakan bentuk akar (√72 − √32 + √18) ÷ √2. Berapa nilai tepatnya?",
+      "options": [
+        "5",
+        "3",
+        "√29",
+        "4",
+        "6"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Karena 72 = 36 × 2, 32 = 16 × 2, dan 18 = 9 × 2, pembilang menjadi (6 − 4 + 3)√2. Pembagian dengan √2 memberi 5. Menggabungkan 72 − 32 + 18 di bawah satu tanda akar akan menghasilkan √29 setelah dibagi, tetapi akar tidak dapat dijumlahkan dengan cara itu.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Berhitung",
+      "source": "2026",
+      "prompt": "Untuk dua bilangan a dan b, didefinisikan a ★ b = 2a − b. Berapa nilai (7 ★ 4) ★ (3 ★ 5)?",
+      "options": [
+        "9",
+        "17",
+        "19",
+        "29",
+        "21"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Hitung kedua bagian dalam kurung terlebih dahulu. Nilai 7 ★ 4 adalah 14 − 4 = 10 dan nilai 3 ★ 5 adalah 6 − 5 = 1. Pada langkah terakhir, argumen pertama adalah 10 sehingga hasilnya 2 × 10 − 1 = 19. Menghitung seluruh rangkaian dari kiri akan mengabaikan pengelompokan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Deret angka",
+      "source": "2026",
+      "prompt": "Pada deret 1, 11, 21, 1211, 111221, …, setiap suku mendeskripsikan kelompok digit yang sama dan bersebelahan pada suku sebelumnya. Baca dari kiri dengan menyebut banyaknya digit lalu digitnya. Apa suku berikutnya?",
+      "options": [
+        "4112",
+        "311221",
+        "31221",
+        "312211",
+        "132211"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pisahkan 111221 menjadi 111, 22, dan 1. Tiga angka satu ditulis 31, dua angka dua ditulis 22, lalu satu angka satu ditulis 11. Hasil gabungannya 312211. Menuliskan 4112 berarti menghitung semua angka satu sekaligus padahal ada dua kelompok terpisah.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Deret angka",
+      "source": "2026",
+      "prompt": "Deret 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, … memuat setiap bilangan positif n sebanyak n kali, dari kecil ke besar. Berapa jumlah suku ke-210 dan ke-211?",
+      "options": [
+        "39",
+        "40",
+        "42",
+        "43",
+        "41"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Akhir blok n berada di posisi 1 + 2 + … + n = n(n + 1)/2. Untuk n = 20 hasilnya tepat 210. Suku ke-210 masih bernilai 20, sedangkan suku ke-211 sudah bernilai 21. Jumlahnya 41. Menganggap keduanya berada dalam blok yang sama mengabaikan batas blok.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Deret angka",
+      "source": "2026",
+      "prompt": "Tepat satu suku dalam catatan 7, 103, 151, 175, 189, 193, 196 salah salin. Selisih positif antarsuku yang benar selalu menjadi setengah selisih sebelumnya. Pasangan nilai salah dan penggantinya yang tepat adalah …",
+      "options": [
+        "189 menjadi 187",
+        "193 menjadi 192",
+        "103 menjadi 105",
+        "151 menjadi 149",
+        "175 menjadi 177"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dua selisih pertama 96 dan 48. Selisih yang diharapkan berikutnya 24, 12, 6, dan 3. Dari 175 seharusnya diperoleh 187, lalu 193 dan 196. Mengoreksi 189 sekaligus memperbaiki kedua selisih di sekelilingnya.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Perbandingan kuantitatif",
+      "source": "2026",
+      "prompt": "Massa dua benda masing-masing ditampilkan sebagai 2,4 kg dan 3,6 kg setelah dibulatkan ke 0,1 kg terdekat. P adalah jumlah massa sebenarnya. Q tepat 6,0 kg. Dari tiga hubungan P < Q, P = Q, dan P > Q, mana saja yang mungkin?",
+      "options": [
+        "Hanya P < Q dan P > Q.",
+        "Hanya P = Q.",
+        "Hanya P = Q dan P > Q.",
+        "Ketiganya mungkin.",
+        "Hanya P < Q dan P = Q."
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Benda bermassa 2,39 dan 3,59 kg menghasilkan jumlah 5,98 kg. Pasangan 2,40 dan 3,60 menghasilkan 6,00 kg. Pasangan 2,41 dan 3,61 menghasilkan 6,02 kg. Ketiganya menunjukkan tampilan yang sama setelah pembulatan masing-masing, jadi ketiga hubungan mungkin.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Perbandingan kuantitatif",
+      "source": "2026",
+      "prompt": "P = 8¹¹, Q = 4¹⁷, dan R = 2³⁵. Manakah hubungan yang tepat di antara ketiganya?",
+      "options": [
+        "R = Q dan Q = 2P",
+        "P = Q dan R = 4P",
+        "R = 2Q dan Q = 2P",
+        "R = 4Q dan Q = 2P",
+        "P = 2Q dan Q = 2R"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ubah semua bilangan ke basis 2. P = (2³)¹¹ = 2³³, Q = (2²)¹⁷ = 2³⁴, dan R = 2³⁵. Setiap kenaikan satu pada pangkat menggandakan nilai. R memang empat kali P, tetapi hanya dua kali Q.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Perbandingan kuantitatif",
+      "source": "2026",
+      "prompt": "P adalah luas satu keping bundar berdiameter 30 cm. Q adalah jumlah luas dua keping bundar berdiameter 18 cm dan 24 cm. Berapa perbandingan P terhadap Q?",
+      "options": [
+        "1 : 1",
+        "5 : 7",
+        "25 : 16",
+        "7 : 5",
+        "25 : 49"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Luas lingkaran dengan diameter d adalah πd²/4. Faktor π/4 sama untuk setiap keping, sehingga cukup membandingkan 30² dengan 18² + 24². Keduanya 900. Menjumlahkan diameter menjadi 42 lalu membandingkannya dengan 30 akan menghasilkan perbandingan yang keliru.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Perbandingan kuantitatif",
+      "source": "2026",
+      "prompt": "P, Q, dan R masing-masing menyatakan banyaknya pembagi bulat positif dari 72, 64, dan 81. Bilangan 1 dan bilangan itu sendiri ikut dihitung. Pernyataan mana yang benar?",
+      "options": [
+        "P = Q + R + 1",
+        "Q = R",
+        "P = Q + R",
+        "P = 2Q",
+        "R = P − Q + 1"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Karena 72 = 2³ × 3², pembagi positifnya mempunyai empat pilihan pangkat 2 dan tiga pilihan pangkat 3, termasuk pangkat nol. Jadi P = 12. Untuk 64 = 2⁶ ada 7 pembagi dan untuk 81 = 3⁴ ada 5. Maka P = 7 + 5 = Q + R.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Robot pemeriksa memanjat tiang setinggi 23 m dari permukaan tanah. Setiap menit kerja ia naik 5 m, kemudian selama satu menit istirahat ia merosot 2 m. Begitu menyentuh puncak, robot mengunci posisi. Berapa menit sejak mulai bekerja sampai pertama kali menyentuh puncak?",
+      "options": [
+        "15 menit",
+        "12 menit",
+        "9 menit",
+        "14 menit",
+        "13 menit"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Satu siklus dua menit menghasilkan kenaikan bersih 3 m. Setelah enam siklus atau 12 menit, robot berada di 18 m. Pada menit kerja berikutnya ia naik 5 m dan mencapai 23 m. Menit istirahat ketujuh tidak terjadi karena robot sudah mengunci posisi.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Setiap buku harus dipindai dahulu selama 4 menit lalu dijilid selama 7 menit. Ada satu pemindai dan satu penjilid dengan operator berbeda. Masing-masing hanya bisa menangani satu buku sekaligus, tetapi keduanya boleh bekerja bersamaan pada buku berbeda. Jika delapan buku siap pada awal kerja dan perpindahan seketika, berapa menit paling cepat hingga semuanya selesai?",
+      "options": [
+        "56 menit",
+        "60 menit",
+        "88 menit",
+        "63 menit",
+        "77 menit"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penjilid baru bisa mulai setelah pemindaian pertama selesai pada menit ke-4. Setelah itu buku berikutnya selalu siap karena pemindaian lebih cepat daripada penjilidan. Delapan kali penjilidan membutuhkan 56 menit sehingga waktu total 4 + 56 = 60 menit. Hasil 88 menit mengabaikan kerja bersamaan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Dua dadu adil, merah dan putih, masing-masing bernomor 1 sampai 6, dilempar secara independen. Anda hanya diberi tahu bahwa setidaknya satu dadu menunjukkan 5. Berapa peluang jumlah kedua mata dadu tepat 9?",
+      "options": [
+        "1/9",
+        "2/9",
+        "2/11",
+        "1/11",
+        "1/6"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ada enam pasangan dengan dadu merah bernilai 5 dan enam dengan dadu putih bernilai 5. Pasangan (5,5) terhitung dua kali sehingga tersisa 11 pasangan yang sama mungkin. Jumlah 9 terjadi pada (5,4) dan (4,5). Jawaban 1/6 sesuai jika sejak awal dadu tertentu diketahui menunjukkan 5.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Seluruh permukaan sebuah kubus kayu dicat. Setelah kering, kubus itu dipotong menjadi 125 kubus kecil identik dalam susunan 5 × 5 × 5. Berapa banyak kubus kecil yang tepat dua sisinya terkena cat?",
+      "options": [
+        "60 kubus",
+        "44 kubus",
+        "36 kubus",
+        "24 kubus",
+        "54 kubus"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kubus kecil dengan dua sisi bercat terletak pada rusuk besar, kecuali di sudut karena sudut memiliki tiga sisi bercat. Dari lima kubus di tiap rusuk, hanya tiga di tengah yang memenuhi syarat. Ada 12 rusuk, jadi hasilnya 12 × 3 = 36.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Lonceng menandai pukul enam dengan enam dentang. Dari awal dentang pertama hingga awal dentang keenam berlalu 15 detik. Jika jarak waktu antardentang tetap, berapa detik dari awal dentang pertama hingga awal dentang kedua belas pada tengah hari?",
+      "options": [
+        "33 detik",
+        "45 detik",
+        "27 detik",
+        "30 detik",
+        "36 detik"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Enam dentang memiliki lima selang waktu, sehingga satu selang berlangsung 15 ÷ 5 = 3 detik. Untuk dua belas dentang terdapat sebelas selang, jadi diperlukan 11 × 3 = 33 detik. Menggandakan 15 detik keliru karena jumlah selangnya tidak ikut berlipat dua.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Dalam lomba 100 m, ketika Arga menyentuh garis akhir, Beni baru menempuh 90 m. Pada lomba 100 m lain, ketika Beni finis, Candra baru menempuh 80 m. Ketiganya selalu berlari dengan laju tetap masing-masing yang sama di setiap lomba dan mulai bersamaan. Jika Arga berlomba dengan Candra sejauh 100 m, berapa meter lagi yang harus ditempuh Candra saat Arga finis?",
+      "options": [
+        "26 m",
+        "28 m",
+        "20 m",
+        "18 m",
+        "30 m"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Laju Beni adalah 90/100 dari laju Arga. Laju Candra 80/100 dari laju Beni, sehingga laju Candra relatif terhadap Arga adalah 0,9 × 0,8 = 0,72. Saat Arga mencapai 100 m, Candra mencapai 72 m dan masih kurang 28 m. Selisih 10 m dan 20 m berasal dari durasi lomba berbeda.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Sebuah buletin terdiri dari 48 halaman bernomor 1–48, termasuk sampul. Lembaran kertas ditumpuk, dilipat sekali di tengah, lalu distaples pada lipatan seperti buku tipis. Setiap lembar memuat empat halaman. Lembar yang memuat halaman 13 dilepas seluruhnya. Tiga halaman lain mana yang ikut lepas?",
+      "options": [
+        "14, 36, dan 37",
+        "14, 15, dan 16",
+        "12, 35, dan 36",
+        "14, 35, dan 36",
+        "12, 36, dan 37"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Lembar terluar memuat 1, 2, 47, 48. Setiap bergerak satu lembar ke dalam, pasangan nomor kecil naik dua dan pasangan nomor besar turun dua. Halaman 13 ada di lembar ketujuh sehingga bersama 14 serta 47 − 12 = 35 dan 48 − 12 = 36. Empat halaman pada satu lembar tidak seluruhnya berurutan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Jalan kota membentuk petak persegi. Untuk tiba di tujuan, seorang pejalan kaki harus bergerak tepat 4 blok ke timur dan 3 blok ke utara dalam urutan bebas. Ia hanya boleh bergerak ke timur atau utara. Simpang yang terletak 2 blok ke timur dan 1 blok ke utara dari titik awal ditutup. Berapa rute berbeda yang masih dapat dipilih?",
+      "options": [
+        "18 rute",
+        "12 rute",
+        "15 rute",
+        "34 rute",
+        "17 rute"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Dari tujuh langkah, pilih tiga langkah ke utara. Ada 7 × 6 × 5 ÷ (3 × 2 × 1) = 35 rute. Menuju simpang tertutup ada 3 urutan untuk dua langkah timur dan satu utara. Dari sana tersisa dua langkah timur dan dua utara dengan 6 urutan. Jadi 3 × 6 = 18 rute terhalang dan 35 − 18 = 17 rute tetap terbuka.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Di stan festival, setiap 4 gelas kosong dapat ditukar dengan satu gelas penuh. Setelah diminum, gelas itu juga boleh ditukarkan bersama sisa gelas kosong. Rombongan mulai dengan 25 gelas kosong, tidak membeli lagi, dan tidak boleh meminjam gelas. Berapa minuman tambahan paling banyak yang dapat diperoleh?",
+      "options": [
+        "10 minuman",
+        "8 minuman",
+        "6 minuman",
+        "9 minuman",
+        "7 minuman"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pada putaran pertama, 24 gelas ditukar menjadi enam minuman dengan satu gelas tersisa. Setelah diminum ada tujuh gelas kosong. Menukar empat dan meminum isinya menyisakan empat gelas kosong. Satu penukaran terakhir menyisakan satu gelas. Totalnya 6 + 1 + 1 = 8 minuman.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Serial figural",
+      "source": "2026",
+      "prompt": "Pada setiap langkah, semua simbol berubah serentak. Setiap segitiga menjadi segitiga diikuti lingkaran, sedangkan setiap lingkaran menjadi segitiga. Pilih panel berikutnya.",
+      "options": [
+        "Lingkaran di posisi 2, 5, 7",
+        "Lingkaran di posisi 2, 4, 7",
+        "Lingkaran di posisi 3, 5, 8",
+        "Lingkaran di posisi 2, 4, 6",
+        "Lingkaran di posisi 2, 5, 8"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Baca lima simbol pada panel terakhir dari kiri ke kanan. Hasil penggantiannya berurutan adalah [▲○], [▲], [▲○], [▲○], [▲]. Gabungkan menjadi ▲○▲▲○▲○▲. Lakukan penggantian hanya sekali per langkah.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17",
+      "imagePath": "/figural/skd26-tiu02-32.png"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analogi figural",
+      "source": "2026",
+      "prompt": "Terapkan aturan perubahan pada contoh ke panel di sebelah kanan. Pilih susunan yang tepat.",
+      "options": [
+        "Baris atas bintang, belah ketupat, persegi",
+        "Baris atas lingkaran, persegi, bintang",
+        "Baris atas belah ketupat kosong, segitiga, belah ketupat isi",
+        "Baris atas bintang, persegi, lingkaran",
+        "Baris atas belah ketupat isi, segitiga, belah ketupat kosong"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Kolom kiri berisi ★, ■, ○ dari atas ke bawah. Ketiganya menjadi baris pertama. Kolom kanan ◇, △, ◆ menjadi baris kedua. Membaca dari bawah ke atas akan membalik urutan isi setiap kolom.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17",
+      "imagePath": "/figural/skd26-tiu02-33.png"
+    },
+    {
+      "category": "TIU",
+      "topic": "Penalaran matriks",
+      "source": "2026",
+      "prompt": "Setiap baris dan kolom harus memuat satu lingkaran, satu segitiga, dan satu persegi. Tepat satu bentuk di tiap baris dan kolom berwarna hitam. Bentuk mana yang mengisi tanda tanya?",
+      "options": [
+        "Persegi hitam",
+        "Persegi kosong",
+        "Lingkaran hitam",
+        "Segitiga kosong",
+        "Segitiga hitam"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Baris ketiga dan kolom kedua sama-sama kekurangan persegi. Keduanya juga belum memiliki simbol hitam. Maka simbol yang diperlukan adalah persegi hitam ■. Persegi kosong memenuhi syarat bentuk saja.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17",
+      "imagePath": "/figural/skd26-tiu02-34.png"
+    },
+    {
+      "category": "TIU",
+      "topic": "Penalaran matriks",
+      "source": "2026",
+      "prompt": "Tiap baris mengikuti aturan yang sama untuk memilih dan mengurutkan bentuk dari dua panel pertama ke panel ketiga. Lengkapi baris terakhir.",
+      "options": [
+        "Persegi, segitiga, lingkaran, belah ketupat",
+        "Persegi, segitiga, belah ketupat",
+        "Bintang, lingkaran",
+        "Belah ketupat, lingkaran, persegi",
+        "Belah ketupat, segitiga, persegi"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Contoh menunjukkan bahwa hanya bentuk yang muncul di kedua panel dipertahankan, dengan urutan dari panel pertama. Baca dari kiri ke kanan. ◆ muncul di panel kedua, ★ dan ○ tidak muncul, sedangkan ▲ dan □ muncul. Urutan yang dipertahankan adalah ◆ ▲ □. Mengikuti panel kedua menghasilkan tiga bentuk yang tepat dengan urutan yang salah.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17",
+      "imagePath": "/figural/skd26-tiu02-35.png"
+    }
+  ]
+}

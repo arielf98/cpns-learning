@@ -1,3 +1,5 @@
+import { isDiagramPath, needsDiagram } from '../public/diagrams.js';
+
 const format = { TWK: 30, TIU: 35, TKP: 45 };
 const limits = { TWK: 65, TIU: 80, TKP: 166 };
 const categories = Object.keys(format);
@@ -428,13 +430,24 @@ function validateQuestion(input) {
     referenceUrl = url.href;
   }
   const imagePath = input.imagePath || null;
-  if (imagePath !== null && (typeof imagePath !== 'string' || !/^\/figural\/[a-z0-9-]{1,80}\.png$/.test(imagePath))) {
+  if (!imagePath && needsDiagram(topic)) {
+    throw new ApiError(400, 'Soal figural dan Penalaran Matriks wajib memakai diagram PNG. Isi imagePath dari /figural/.');
+  }
+  if (imagePath !== null && !isDiagramPath(imagePath)) {
     throw new ApiError(400, 'Gunakan path gambar PNG dari folder /figural/.');
   }
   return [category, topic, source, prompt, JSON.stringify(options), JSON.stringify(weights), explanation, referenceUrl, imagePath];
 }
 
-async function importQuestions(db, request) {
+async function checkDiagram(assets, origin, path, prefix = '') {
+  if (!path) return;
+  const response = await assets.fetch(new Request(new URL(path, origin), { method: 'HEAD' }));
+  if (!response.ok || response.headers.get('Content-Type') !== 'image/png') {
+    throw new ApiError(400, prefix + 'Diagram PNG belum tersedia di ' + path);
+  }
+}
+
+async function importQuestions(db, request, assets) {
   const tooLarge = () => new ApiError(413, 'Ukuran file maksimal 512 KB.');
   if (Number(request.headers.get('Content-Length')) > importMaxBytes) throw tooLarge();
   const file = await request.arrayBuffer();
@@ -452,6 +465,7 @@ async function importQuestions(db, request) {
   }
 
   const created = Date.now();
+  const diagrams = new Map();
   const statements = questions.map((question, index) => {
     try {
       if (!question || typeof question !== 'object' || Array.isArray(question)) {
@@ -459,6 +473,7 @@ async function importQuestions(db, request) {
       }
       const values = validateQuestion(question);
       const [category, , , prompt, , , , , imagePath] = values;
+      if (imagePath && !diagrams.has(imagePath)) diagrams.set(imagePath, index + 1);
       return prepare(db, `INSERT INTO questions(id, category, topic, source, prompt, options, weights, explanation, reference_url, image_path, created)
         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
         WHERE NOT EXISTS (SELECT 1 FROM questions WHERE category = ?
@@ -471,12 +486,17 @@ async function importQuestions(db, request) {
       throw new ApiError(error.status, `Soal ke-${index + 1}. ${error.message}`);
     }
   });
+  const images = [...diagrams];
+  for (let i = 0; i < images.length; i += 6) {
+    await Promise.all(images.slice(i, i + 6).map(([path, number]) =>
+      checkDiagram(assets, request.url, path, `Soal ke-${number}. `)));
+  }
   const results = await db.batch(statements);
   const added = results.reduce((count, result) => count + result.meta.changes, 0);
   return json({ added, duplicates: questions.length - added }, added ? 201 : 200);
 }
 
-async function adminRoute(db, path, method, request) {
+async function adminRoute(db, path, method, request, assets) {
   if (path === '/api/admin/stats' && method === 'GET') {
     return json({ ...await activity(db), learner: await one(db,
       "SELECT name, email, login_count, last_login FROM users WHERE role = 'user'") });
@@ -498,21 +518,28 @@ async function adminRoute(db, path, method, request) {
     return json({ maxStudyQuestions });
   }
   if (path === '/api/admin/questions' && method === 'POST') {
+    const values = validateQuestion(await payload(request));
+    await checkDiagram(assets, request.url, values.at(-1));
     await run(db, `INSERT INTO questions(id, category, topic, source, prompt, options, weights, explanation, reference_url, image_path, created)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, crypto.randomUUID(), ...validateQuestion(await payload(request)), Date.now());
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, crypto.randomUUID(), ...values, Date.now());
     return json({ ok: true }, 201);
   }
-  if (path === '/api/admin/questions/import' && method === 'POST') return importQuestions(db, request);
+  if (path === '/api/admin/questions/import' && method === 'POST') return importQuestions(db, request, assets);
   const item = path.match(/^\/api\/admin\/questions\/([\w-]+)$/);
   if (item && method === 'PATCH') {
     const input = await payload(request);
     const toggleActive = typeof input.active === 'boolean';
+    if (!toggleActive && !Object.hasOwn(input, 'imagePath')) {
+      const current = await one(db, 'SELECT image_path FROM questions WHERE id = ?', item[1]);
+      if (!current) throw new ApiError(404, 'Soal tidak ditemukan.');
+      input.imagePath = current.image_path;
+    }
     const values = toggleActive ? null : validateQuestion(input);
+    if (values) await checkDiagram(assets, request.url, values.at(-1));
     const result = toggleActive
       ? await run(db, 'UPDATE questions SET active = ? WHERE id = ?', Number(input.active), item[1])
       : await run(db, `UPDATE questions SET category = ?, topic = ?, source = ?, prompt = ?, options = ?, weights = ?,
-        explanation = ?, reference_url = ?, image_path = CASE WHEN ? THEN image_path ELSE ? END WHERE id = ?`,
-      ...values.slice(0, -1), Number(!Object.hasOwn(input, 'imagePath')), values.at(-1), item[1]);
+        explanation = ?, reference_url = ?, image_path = ? WHERE id = ?`, ...values, item[1]);
     if (!result.meta.changes) throw new ApiError(404, 'Soal tidak ditemukan.');
     return json({ ok: true });
   }
@@ -548,7 +575,7 @@ async function api(request, env, url) {
   if (!user) throw new ApiError(401, 'Silakan masuk kembali untuk melanjutkan.');
   if (path.startsWith('/api/admin/')) {
     if (user.role !== 'admin') throw new ApiError(403, 'Halaman ini khusus admin.');
-    return adminRoute(db, path, method, request);
+    return adminRoute(db, path, method, request, env.ASSETS);
   }
   if (user.role !== 'user') throw new ApiError(403, 'Gunakan akun peserta untuk mengerjakan latihan.');
   if (path === '/api/activity' && method === 'GET') {

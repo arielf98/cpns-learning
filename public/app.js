@@ -1,4 +1,5 @@
 import { icon, info, sourceNames } from './content.js';
+import { isDiagramPath, needsDiagram } from './diagrams.js';
 
 const app = document.querySelector('#app');
 const notice = document.querySelector('#notice');
@@ -643,7 +644,12 @@ function questionEditor(item) {
     <label>Topik<input name="topic" list="topic-suggestions" value="${esc(item?.topic)}" required maxlength="80" placeholder="Contoh: Nasionalisme"></label>
     <datalist id="topic-suggestions"></datalist>
     <div class="form-field"><label for="editor-prompt">Pertanyaan</label><textarea id="editor-prompt" name="prompt" rows="3" required maxlength="2200">${esc(item?.prompt)}</textarea></div>
-    ${questionImage(item?.image_path)}
+    <div id="diagram-field" class="form-field">
+      <label for="editor-image">Diagram PNG</label>
+      <input id="editor-image" name="imagePath" value="${esc(item?.image_path)}" maxlength="93" placeholder="/figural/nama-soal.png" aria-describedby="diagram-hint">
+      <small id="diagram-hint">Gunakan PNG yang sudah diterbitkan. Sesuaikan urutan pilihan A–E dengan gambar.</small>
+      <div id="diagram-preview"></div>
+    </div>
     <fieldset class="form-options"><legend>Pilihan jawaban</legend>
       ${Array.from(letters, (letter, index) => `<label><span>${letter}</span><input name="option${index}" aria-label="Pilihan ${letter}" value="${esc(item?.options[index])}" required maxlength="850">
         <select class="tkp-weight" name="weight${index}" aria-label="Bobot pilihan ${letter}">${[1, 2, 3, 4, 5].map(weight =>
@@ -655,6 +661,16 @@ function questionEditor(item) {
     <div class="dialog-actions">${button('close', 'Batal', { variant: 'secondary' })}<button class="btn primary" type="submit">Simpan soal ${icon('check', 18)}</button></div>
   </form>`);
   updateEditor();
+  const { topic, imagePath } = dialog.querySelector('form').elements;
+  function updateDiagram() {
+    imagePath.required = needsDiagram(topic.value);
+    dialog.querySelector('#diagram-field').hidden = !imagePath.required && !item?.image_path && !imagePath.value;
+    const path = imagePath.value.trim();
+    dialog.querySelector('#diagram-preview').innerHTML = isDiagramPath(path) ? questionImage(path) : '';
+  }
+  topic.addEventListener('input', updateDiagram);
+  imagePath.addEventListener('input', updateDiagram);
+  updateDiagram();
 }
 
 function updateEditor() {
@@ -669,7 +685,7 @@ function updateEditor() {
 function importEditor() {
   openDialog('Impor soal', `<form id="import-form">
     <label>File JSON<input type="file" name="questionsFile" accept=".json,application/json" aria-describedby="import-hint" required></label>
-    <p id="import-hint">Unggah sampai 500 soal sekaligus, maksimal 512 KB. Soal yang sudah ada akan dilewati.</p>
+    <p id="import-hint">Unggah sampai 500 soal sekaligus, maksimal 512 KB. Soal yang sudah ada akan dilewati. Untuk figural dan Penalaran Matriks, isi <code>imagePath</code> dengan alamat PNG yang sudah tersedia di /figural/.</p>
     <div class="dialog-actions">
       <a class="btn secondary" href="/contoh-impor-soal.json" download>Unduh contoh JSON</a>
       <button class="btn primary" type="submit">Impor soal</button>
@@ -934,6 +950,7 @@ document.addEventListener('submit', event => {
     }
     const id = form.dataset.id;
     const input = Object.fromEntries(['category', 'source', 'referenceUrl', 'topic', 'prompt', 'explanation'].map(key => [key, data.get(key)]));
+    input.imagePath = data.get('imagePath').trim() || null;
     input.options = Array.from(letters, (_, index) => data.get('option' + index));
     input.weights = Array.from(letters, (_, index) => input.category === 'TKP' ? Number(data.get('weight' + index)) : index === Number(data.get('key')) ? 5 : 0);
     await api('/admin/questions' + (id ? '/' + id : ''), input, id ? 'PATCH' : 'POST');

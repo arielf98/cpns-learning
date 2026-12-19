@@ -1,0 +1,445 @@
+{
+  "about": "20 latihan TIU tingkat sulit berdasarkan Kepmen PANRB Nomor 674 Tahun 2026, Lampiran I bagian F, halaman 16–17. Soal orisinal. Tingkat kesulitan merupakan perkiraan penyusun.",
+  "questions": [
+    {
+      "category": "TIU",
+      "topic": "Silogisme",
+      "source": "2026",
+      "prompt": "Setiap naskah yang lolos seleksi dibacakan, dipajang, atau keduanya. Jika naskah anonim dibacakan, panitia membuka identitasnya. Identitas semua penulis anonim tetap tertutup. Naskah hanya dipajang jika mencantumkan nama penulis. Naskah anonim tidak mencantumkan nama. Kesimpulan mana yang pasti benar?",
+      "options": [
+        "Tidak ada naskah anonim yang lolos seleksi.",
+        "Semua naskah yang mencantumkan nama lolos seleksi.",
+        "Ada naskah anonim yang dipajang tanpa dibacakan.",
+        "Setiap naskah yang dipajang pasti lolos seleksi.",
+        "Setiap naskah yang dibacakan juga dipajang."
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Naskah anonim tidak mungkin dibacakan karena itu mengharuskan pembukaan identitas. Jalur pajangan juga tertutup karena memerlukan nama. Jadi tidak ada naskah anonim yang dapat memenuhi syarat kelulusan. Memiliki nama saja belum menjamin kelulusan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Silogisme",
+      "source": "2026",
+      "prompt": "Setiap laporan proyek disahkan tepat satu orang dan tidak boleh disahkan oleh salah satu penulisnya. Laporan Meranti dan Kenari harus disahkan oleh orang yang sama. Hanya Ayu, Bima, Citra, Damar, dan Eka yang boleh mengesahkan. Meranti ditulis Ayu dan Bima, sedangkan Kenari ditulis Citra. Pengesah Meranti juga harus mengesahkan Jati. Dari pernyataan “Jati disahkan Eka” dan “Jati ditulis Damar”, tepat satu yang benar. Siapa yang pasti mengesahkan Kenari?",
+      "options": [
+        "Damar",
+        "Bima",
+        "Citra",
+        "Eka",
+        "Ayu"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pengesah bersama tidak boleh Ayu, Bima, atau Citra. Jika Eka mengesahkan ketiganya, Jati tidak ditulis Damar. Jika Damar mengesahkan ketiganya, Jati harus ditulis Damar, yang menyalahi larangan mengesahkan tulisan sendiri. Maka Eka yang mengesahkan ketiganya.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Penalaran induktif",
+      "source": "2026",
+      "prompt": "Tim P menyelesaikan tepat waktu 9 dari 10 kasus ringan dan 54 dari 90 kasus berat. Tim Q menyelesaikan tepat waktu 72 dari 90 kasus ringan dan 5 dari 10 kasus berat. Manakah simpulan yang paling cermat tentang catatan kedua tim?",
+      "options": [
+        "Jika komposisi kasus disamakan, persentase tiap jenis kasus memprediksi hasil seri.",
+        "P unggul pada kedua jenis kasus sehingga persentase gabungannya juga lebih tinggi.",
+        "P unggul pada tiap tingkat kesulitan, tetapi Q unggul jika seluruh kasus digabung.",
+        "P unggul pada kasus ringan saja, sedangkan Q unggul pada kasus berat dan gabungan.",
+        "Q unggul pada tiap tingkat kesulitan karena lebih banyak kasusnya selesai tepat waktu."
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Untuk kasus ringan, P mencapai 90% dan Q 80%. Untuk kasus berat, P mencapai 60% dan Q 50%. Namun, hasil gabungan P hanya 63 dari 100, sedangkan Q 77 dari 100. Sebagian besar pekerjaan P adalah kasus berat. Membaca total saja dapat membalik kesan tentang kinerja per kelompok.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Penalaran induktif",
+      "source": "2026",
+      "prompt": "Gudang mencatat jumlah paket yang keluar selama tujuh hari, yaitu 12, 30, 18, 42, 24, 36, 15. Pada hari kedua sampai ketujuh tercatat 4, 10, 6, 14, 8, 12 peti kosong yang kembali. Pola pengembalian diperkirakan tetap, tetapi pada hari kedelapan gudang tutup sehingga semua pengembalian hari itu digabung ke hari kesembilan. Jika pada hari kedelapan tidak ada paket keluar, berapa total peti yang diperkirakan kembali selama hari ketujuh sampai dengan hari kesembilan?",
+      "options": [
+        "12 peti",
+        "5 peti",
+        "17 peti",
+        "13 peti",
+        "19 peti"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasangkan pengembalian dengan kiriman sehari sebelumnya. Berturut-turut hasilnya 12 ÷ 3 = 4, 30 ÷ 3 = 10, 18 ÷ 3 = 6, 42 ÷ 3 = 14, 24 ÷ 3 = 8, dan 36 ÷ 3 = 12. Dari 15 paket pada hari ketujuh, 5 peti diperkirakan kembali pada hari kedelapan dan tertunda sampai hari kesembilan. Tidak ada paket keluar pada hari kedelapan. Tambahkan 12 peti yang tercatat pada hari ketujuh, sehingga totalnya 12 + 5 = 17.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Peta taman memuat delapan jalan dua arah, yaitu AB, BC, CD, DE, EA, AC, BD, dan CE. Panitia akan menutup satu jalan agar pawai dapat berangkat dari A, melewati setiap jalan yang masih terbuka tepat satu kali, dan berakhir di E. Persimpangan boleh dikunjungi berulang. Jalan mana yang harus ditutup?",
+      "options": [
+        "BC",
+        "AC",
+        "EA",
+        "BD",
+        "CE"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Di setiap simpang selain awal dan akhir, jalan masuk harus berpasangan dengan jalan keluar. Semula A, B, D, dan E masing-masing memiliki tiga jalan, sedangkan C memiliki empat. Agar hanya A dan E berjumlah ganjil, hilangkan BD. Rute A–B–C–A–E–D–C–E membuktikan pilihan itu dapat dilaksanakan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Empat orang hendak menyeberang dari sisi yang sama dengan satu lampu. Waktu mereka untuk sekali menyeberang masing-masing 1, 3, 8, dan 12 menit. Lampu harus dibawa oleh penyeberang, termasuk saat kembali, dan tidak dapat dilempar. Paling banyak dua orang dapat menyeberang sekaligus dalam satu arah dan waktu pasangan mengikuti orang yang lebih lambat. Berapa waktu minimum sampai semua tiba di seberang?",
+      "options": [
+        "19 menit",
+        "25 menit",
+        "22 menit",
+        "23 menit",
+        "20 menit"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Gunakan waktu tempuh sebagai nama tiap orang. Pasangan 1 dan 3 menyeberang, 1 kembali, pasangan 8 dan 12 menyeberang, 3 kembali, lalu 1 dan 3 menyeberang. Total 3 + 1 + 12 + 3 + 3 = 22 menit. Jika 8 dan 12 pergi terpisah, perjalanan maju membutuhkan sedikitnya 8 + 12 + 3 menit ditambah dua kali kembali, minimal 25 menit. Jika salah satu orang lambat kembali, perjalanan maju minimal 12 + 1 + 1 menit dan perjalanan balik minimal 8 + 1 menit, sudah melebihi 22. Jika 8 dan 12 pergi bersama tanpa kembali, 1 dan 3 perlu bergantian membawa lampu pulang. Dua perjalanan pasangan cepat, dua perjalanan pulang, dan satu perjalanan pasangan lambat itu memerlukan 22 menit.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Berat empat benda dalam kilogram merupakan empat bilangan bulat positif yang berbeda. Masing-masing pasangan ditimbang sekali. Keenam hasil yang tercatat adalah 11, 13, 16, 17, 20, dan 22 kg. Berapa berat benda terberat?",
+      "options": [
+        "13 kg",
+        "11 kg",
+        "14 kg",
+        "12 kg",
+        "15 kg"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Urutkan berat a < b < c < d. Dua jumlah terkecil memberi a + b = 11 dan a + c = 13. Pasangan b + c dan a + d menghasilkan 16 dan 17 dalam urutan yang belum diketahui. Karena 2a = 24 − (b + c) harus genap, b + c = 16. Maka a = 4 dan a + d = 17 memberi d = 13. Berat 4, 7, 9, dan 13 cocok dengan keenam catatan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Sembilan pemilih mengurutkan tiga usul dari yang paling disukai. Empat orang memilih A–B–C, tiga memilih B–C–A, dan dua memilih C–A–B. Dua usul diadu lebih dahulu. Pemenangnya diadu dengan usul tersisa. Setiap orang selalu memilih yang lebih ia sukai di antara dua usul yang sedang diadu. Agar B menjadi pemenang akhir, apa yang harus dilakukan?",
+      "options": [
+        "Adu B dengan C dahulu, lalu adu pemenangnya dengan A.",
+        "Adu A dengan C dahulu, lalu adu pemenangnya dengan B.",
+        "Pasangkan B dengan usul mana saja pada putaran pertama.",
+        "Adu A dengan B dahulu, lalu adu pemenangnya dengan C.",
+        "Tidak ada urutan yang dapat membuat B menang."
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dalam duel A melawan C, tiga pemilih B–C–A dan dua pemilih C–A–B memenangkan C dengan 5 suara. B kemudian mengalahkan C dengan 7 suara. Jika B bertemu A, B kalah karena A dipilih 6 orang. Jadi A harus tersingkir oleh C sebelum B bertanding.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    },
+    {
+      "category": "TIU",
+      "topic": "Berhitung",
+      "source": "2026",
+      "prompt": "Bilangan positif x memenuhi x + 1/x = 4. Tanpa perlu memilih salah satu nilai x, hitung x³ + 1/x³.",
+      "options": [
+        "64",
+        "52",
+        "40",
+        "48",
+        "58"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jika a = x dan b = 1/x, maka ab = 1. Saat (a + b)³ dijabarkan, dua suku silangnya berjumlah 3ab(a + b) = 12. Maka a³ + b³ = 4³ − 12 = 52. Jawaban 64 masih memuat kedua suku silang. Kedua kemungkinan nilai x memberikan hasil yang sama.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Berhitung",
+      "source": "2026",
+      "prompt": "Sebuah bilangan tiga digit berkurang 198 jika urutan digitnya dibalik. Digit puluhannya dua kali digit satuan dan jumlah ketiga digitnya 18. Berapa bilangan semula?",
+      "options": [
+        "684",
+        "783",
+        "648",
+        "486",
+        "864"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Misalkan digit ratusan, puluhan, dan satuan adalah a, b, dan c. Selisih bilangan asli dan kebalikannya ialah 99(a − c) karena puluhan saling menghapus. Jadi a = c + 2. Dengan b = 2c, jumlah digit menjadi 4c + 2 = 18. Diperoleh c = 4, b = 8, dan a = 6. Periksa kembali bahwa 684 − 486 = 198.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Deret angka",
+      "source": "2026",
+      "prompt": "Perhatikan deret 4, 5, 11, 14, 22, 27, 37, …, …. Jumlah setiap pasangan suku yang bersebelahan, mulai dari suku pertama dan kedua, membentuk kuadrat bilangan bulat positif berurutan yang makin besar. Berapa hasil pengurangan suku kesembilan dengan suku kedelapan?",
+      "options": [
+        "9",
+        "44",
+        "19",
+        "12",
+        "7"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Jumlah pasangan berurutan ialah 9, 16, 25, 36, 49, dan 64. Pasangan berikutnya harus berjumlah 81, sehingga suku kedelapan 81 − 37 = 44. Berikutnya 44 ditambah suku kesembilan harus menghasilkan 100, jadi suku kesembilan 56. Yang diminta selisihnya, yaitu 56 − 44 = 12.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Perbandingan kuantitatif",
+      "source": "2026",
+      "prompt": "Dua skema komisi tersedia. Skema P memberi Rp30.000 ditambah 12% dari bagian penjualan yang melebihi Rp500.000. Skema Q memberi 8% dari seluruh penjualan. Penjualan hari itu lebih dari Rp500.000 dan merupakan kelipatan Rp10.000. Pada nilai penjualan terendah berapa komisi P lebih besar daripada Q?",
+      "options": [
+        "Rp740.000",
+        "Rp510.000",
+        "Rp760.000",
+        "Rp800.000",
+        "Rp750.000"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Dalam ribuan rupiah, untuk penjualan x di atas 500, komisi P = 30 + 0,12(x − 500) dan Q = 0,08x. Selisih P − Q = 0,04x − 30. Nilainya positif jika x > 750. Pada Rp750.000 keduanya masih sama, sehingga kelipatan Rp10.000 pertama yang memenuhi adalah Rp760.000.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Perbandingan kuantitatif",
+      "source": "2026",
+      "prompt": "Tiga karton berukuran 20 cm × 14 cm masing-masing dibuat menjadi kotak tanpa tutup. Dari setiap sudut digunting persegi yang sama besar lalu keempat sisi dilipat tegak. Panjang sisi persegi yang digunting untuk kotak P, Q, dan R berturut-turut 2 cm, 3 cm, dan 4 cm. Berapa selisih volume kotak terbesar dan terkecil jika tebal karton diabaikan?",
+      "options": [
+        "32 cm³",
+        "48 cm³",
+        "16 cm³",
+        "96 cm³",
+        "64 cm³"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Potongan sisi x mengurangi panjang dan lebar alas masing-masing sebesar 2x, sedangkan tinggi kotak menjadi x. Volume P = 16 × 10 × 2 = 320 cm³, Q = 14 × 8 × 3 = 336 cm³, dan R = 12 × 6 × 4 = 288 cm³. Jadi Q terbesar dan R terkecil. Selisihnya 336 − 288 = 48 cm³. Kotak tertinggi justru memiliki alas paling kecil.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Dari 2.000 komponen yang diproduksi dua pabrik, 80% berasal dari pabrik A dan sisanya dari B. Pemeriksaan menemukan cacat pada 3% produksi A dan 8% produksi B. Jika satu komponen dipilih acak dari seluruh komponen cacat dengan peluang sama, berapa peluang komponen itu berasal dari B?",
+      "options": [
+        "2/25",
+        "3/5",
+        "8/11",
+        "2/5",
+        "1/5"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pabrik A memasok 1.600 komponen, dengan 48 cacat. Dari 400 komponen B, ada 32 yang cacat. Pemilihan dibatasi pada 80 komponen cacat sehingga peluang asal B adalah 32/80 = 2/5. Menggunakan 8/11 mengabaikan perbedaan jumlah produksi, sedangkan 8% adalah peluang cacat jika asalnya sudah diketahui B.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Dua jam analog dengan tampilan 12 jam disetel tepat pada pukul 08.00. Setiap satu jam sebenarnya, jam A maju 65 menit dan jam B maju 57 menit. Keduanya bergerak seragam tanpa berhenti. Saat keduanya pertama kali kembali menunjukkan waktu yang sama, pukul berapa yang terbaca pada kedua jam itu?",
+      "options": [
+        "02.00",
+        "06.30",
+        "10.30",
+        "08.00",
+        "09.30"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "A mendapat keunggulan 8 menit per jam sebenarnya. Kedua tampilan berimpit lagi saat selisihnya 720 menit, setelah 720 ÷ 8 = 90 jam sebenarnya. Saat itu waktu sebenarnya pada tampilan 12 jam ialah 02.00, tetapi A lebih cepat 90 × 5 = 450 menit atau 7 jam 30 menit. Jadi A menunjukkan 09.30. B tertinggal 4 jam 30 menit dari 02.00 dan juga menunjukkan 09.30.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Di satu jalan lurus, lima desa berada pada kilometer 0, 4, 7, 13, dan 20. Setiap minggu, jumlah perjalanan dari tiap desa ke satu pusat layanan berturut-turut 2, 6, 3, 5, dan 3. Pusat hanya boleh dibangun di salah satu desa. Berapa jumlah jarak sekali jalan terendah untuk seluruh perjalanan dalam satu minggu?",
+      "options": [
+        "98 km",
+        "97 km",
+        "110 km",
+        "107 km",
+        "101 km"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Urutkan asal 19 perjalanan menurut letaknya. Perjalanan ke-10 berada di km 7. Itulah median posisi perjalanan yang meminimalkan jumlah jarak. Jika pusat di km 7, jarak totalnya 2 × 7 + 6 × 3 + 3 × 0 + 5 × 6 + 3 × 13 = 101 km. Di km 4, desa dengan perjalanan terbanyak, totalnya 110 km. Memilih desa tersibuk saja mengabaikan jarak dari desa lain.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Alas bagian dalam akuarium berukuran 40 cm × 30 cm dan tinggi air awal 15 cm. Sebuah balok padat beralas 20 cm × 15 cm dan tinggi 24 cm dimasukkan tegak sampai menempel rata pada dasar. Air tidak tumpah dan tidak masuk ke bawah balok. Berapa kenaikan tinggi air?",
+      "options": [
+        "3,75 cm",
+        "5 cm",
+        "20 cm",
+        "4 cm",
+        "6 cm"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Volume air tetap 40 × 30 × 15 = 18.000 cm³. Selama air belum mencapai puncak balok, luas ruang air pada setiap ketinggian adalah 1.200 − 300 = 900 cm². Tinggi akhirnya 18.000 ÷ 900 = 20 cm, masih di bawah puncak balok 24 cm. Maka kenaikannya 20 − 15 = 5 cm. Hasil 6 cm mengandaikan seluruh balok terendam.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Saat perahu melaju ke hulu melewati dermaga, sebuah pelampung jatuh dan langsung hanyut mengikuti arus. Dua puluh menit kemudian pengemudi menyadarinya dan seketika berbalik. Perahu menyusul pelampung 2 km di hilir dermaga. Jika arus seragam dan kelajuan perahu terhadap air tetap sama dalam kedua arah, berapa kelajuan arus?",
+      "options": [
+        "3 km/jam",
+        "1,5 km/jam",
+        "6 km/jam",
+        "4 km/jam",
+        "2 km/jam"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dilihat dari air yang mengalir, pelampung diam. Perahu menjauh selama 20 menit dan kembali menutup jarak yang sama dengan kelajuan relatif yang sama, sehingga perlu 20 menit lagi. Pelampung hanyut 2 km selama 40 menit atau 2/3 jam. Kelajuan arus adalah 2 ÷ (2/3) = 3 km/jam. Menghitung hanya waktu sebelum berbalik akan menggandakan hasil.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Sebuah kios hanya menjual pita dalam gulungan utuh sepanjang 5 m dan 8 m. Kedua jenis tersedia tanpa batas. Satu pesanan harus dipenuhi dengan jumlah panjang tepat, tanpa memotong gulungan. Berapa panjang pesanan dalam meter bulat positif terbesar yang tidak dapat dipenuhi?",
+      "options": [
+        "29 m",
+        "31 m",
+        "32 m",
+        "23 m",
+        "27 m"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Untuk mencapai 27 m, pemakaian 0, 1, 2, atau 3 gulungan 8 m menyisakan 27, 19, 11, atau 3 m. Tidak satu pun habis dibagi 5. Selanjutnya 28 = 8 + 4 × 5, 29 = 3 × 8 + 5, 30 = 6 × 5, 31 = 2 × 8 + 3 × 5, dan 32 = 4 × 8. Lima nilai berurutan itu dapat ditambah 5 berulang kali, jadi semua panjang setelah 27 dapat dipenuhi.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Enam kartu bertuliskan A, A, A, B, B, dan C disusun berjajar. Kartu dengan huruf yang sama tidak dibedakan. Berapa banyak susunan berbeda jika tidak boleh ada dua kartu A yang berdampingan dan kedua kartu B juga tidak boleh berdampingan?",
+      "options": [
+        "20 susunan",
+        "6 susunan",
+        "12 susunan",
+        "8 susunan",
+        "10 susunan"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Susun B, B, C dahulu. Ada tiga urutan berbeda, yaitu BBC, BCB, dan CBB. Setiap urutan menyediakan empat celah termasuk kedua ujung. Pilih tiga celah untuk masing-masing satu A. Pada BCB, keempat pilihan sah. Pada BBC dan CBB, celah di antara kedua B wajib diisi, sehingga tersisa tiga cara pada masing-masing urutan. Total 4 + 3 + 3 = 10. Jawaban 12 hanya menerapkan larangan A berdampingan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
+    }
+  ]
+}
