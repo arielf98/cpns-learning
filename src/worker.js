@@ -126,10 +126,11 @@ function parsedQuestion(row) {
 }
 
 function snapshot(row) {
-  const { id, category, topic, source, prompt, options, weights, explanation, reference_url } = parsedQuestion(row);
-  const order = shuffled([0, 1, 2, 3, 4]);
+  const { id, category, topic, source, prompt, options, weights, explanation, reference_url, image_path } = parsedQuestion(row);
+  const indices = [0, 1, 2, 3, 4];
+  const order = image_path ? indices : shuffled(indices);
   return {
-    id, category, topic, source, prompt, explanation, referenceUrl: reference_url,
+    id, category, topic, source, prompt, explanation, referenceUrl: reference_url, imagePath: image_path,
     options: order.map(index => options[index]), weights: order.map(index => weights[index]),
   };
 }
@@ -202,7 +203,7 @@ function publicAttempt(row) {
   const items = questions.map((question, index) => {
     if (study && !row.finished && index > activeIndex && activeIndex !== -1) return { category: question.category };
     const { id, category, topic, source, prompt, options, weights, explanation } = question;
-    const item = { id, category, topic, source, prompt, options, opened: opened[index] };
+    const item = { id, category, topic, source, prompt, options, imagePath: question.imagePath, opened: opened[index] };
     if (row.finished || (study && answers[index])) {
       return { ...item, weights, explanation, referenceUrl: question.referenceUrl, answer: answers[index] };
     }
@@ -328,7 +329,11 @@ function validateQuestion(input) {
     }
     referenceUrl = url.href;
   }
-  return [category, topic, source, prompt, JSON.stringify(options), JSON.stringify(weights), explanation, referenceUrl];
+  const imagePath = input.imagePath || null;
+  if (imagePath !== null && (typeof imagePath !== 'string' || !/^\/figural\/[a-z0-9-]{1,80}\.png$/.test(imagePath))) {
+    throw new ApiError(400, 'Gunakan path gambar PNG dari folder /figural/.');
+  }
+  return [category, topic, source, prompt, JSON.stringify(options), JSON.stringify(weights), explanation, referenceUrl, imagePath];
 }
 
 async function importQuestions(db, request) {
@@ -356,8 +361,8 @@ async function importQuestions(db, request) {
       }
       const values = validateQuestion(question);
       const [category, , , prompt] = values;
-      return prepare(db, `INSERT INTO questions(id, category, topic, source, prompt, options, weights, explanation, reference_url, created)
-        SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+      return prepare(db, `INSERT INTO questions(id, category, topic, source, prompt, options, weights, explanation, reference_url, image_path, created)
+        SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
         WHERE NOT EXISTS (SELECT 1 FROM questions WHERE category = ? AND prompt = ? COLLATE NOCASE)`,
       crypto.randomUUID(), ...values, created, category, prompt);
     } catch (error) {
@@ -392,18 +397,21 @@ async function adminRoute(db, path, method, request) {
     return json({ maxStudyQuestions });
   }
   if (path === '/api/admin/questions' && method === 'POST') {
-    await run(db, `INSERT INTO questions(id, category, topic, source, prompt, options, weights, explanation, reference_url, created)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, crypto.randomUUID(), ...validateQuestion(await payload(request)), Date.now());
+    await run(db, `INSERT INTO questions(id, category, topic, source, prompt, options, weights, explanation, reference_url, image_path, created)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, crypto.randomUUID(), ...validateQuestion(await payload(request)), Date.now());
     return json({ ok: true }, 201);
   }
   if (path === '/api/admin/questions/import' && method === 'POST') return importQuestions(db, request);
   const item = path.match(/^\/api\/admin\/questions\/([\w-]+)$/);
   if (item && method === 'PATCH') {
     const input = await payload(request);
-    const result = typeof input.active === 'boolean'
+    const toggleActive = typeof input.active === 'boolean';
+    const values = toggleActive ? null : validateQuestion(input);
+    const result = toggleActive
       ? await run(db, 'UPDATE questions SET active = ? WHERE id = ?', Number(input.active), item[1])
       : await run(db, `UPDATE questions SET category = ?, topic = ?, source = ?, prompt = ?, options = ?, weights = ?,
-        explanation = ?, reference_url = ? WHERE id = ?`, ...validateQuestion(input), item[1]);
+        explanation = ?, reference_url = ?, image_path = CASE WHEN ? THEN image_path ELSE ? END WHERE id = ?`,
+      ...values.slice(0, -1), Number(!Object.hasOwn(input, 'imagePath')), values.at(-1), item[1]);
     if (!result.meta.changes) throw new ApiError(404, 'Soal tidak ditemukan.');
     return json({ ok: true });
   }

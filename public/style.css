@@ -225,6 +225,7 @@ a.history-row:hover .history-label strong { color: var(--blue-deep); text-decora
 .mark-button.is-marked { color: #8b5412; }
 .mark-button.is-marked svg { fill: #ffe0aa; }
 .panel .question-prompt { font-size: clamp(1.06rem, 1.9vw, 1.36rem); line-height: 1.48; margin: 12px 0 16px; white-space: pre-line; overflow-wrap: anywhere; }
+.question-image { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto 14px; border: 1px solid var(--line); border-radius: 10px; }
 .options { display: grid; gap: 8px; }
 .option {
   min-width: 0; display: flex; align-items: center; text-align: left; gap: 9px; border: 1px solid var(--line);

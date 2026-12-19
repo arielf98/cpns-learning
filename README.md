@@ -49,5 +49,8 @@ Aplikasi menyediakan satu akun per peran, tanpa pendaftaran publik. Gunakan lang
 Di akun admin, buka **Bank soal → Impor soal** dan unggah satu file JSON UTF-8. Gunakan [contoh JSON](public/contoh-impor-soal.json) sebagai template saat meminta AI membuat soal. Satu file dapat memuat 1–500 soal dengan ukuran maksimal 512 KB.
 
 - Isi `questions` dengan daftar soal. Setiap soal berisi `category` (`TWK`, `TIU`, atau `TKP`), `topic`, `source` (`Mandiri`, `2024`, `2026`, atau `Tryout`), `prompt`, `options`, `weights`, dan `explanation`. Gunakan `referenceUrl` untuk menambahkan tautan HTTPS opsional.
+- Untuk soal bergambar, `imagePath` dapat menunjuk ke PNG yang sudah diterbitkan di `public/figural`, misalnya `/figural/skd400-01.png`. Jika gambar menampilkan pilihan A–E, isi `options` dan `weights` dalam urutan yang sama. Aplikasi mempertahankan urutan tersebut di sesi latihan dan CAT.
 - Tulis lima pilihan berbeda dalam urutan A–E. Untuk TWK dan TIU, beri bobot 5 pada jawaban benar dan 0 pada yang lain. Untuk TKP, gunakan setiap angka 1–5 tepat sekali, dengan 5 untuk respons terbaik.
 - Impor melewati pertanyaan dengan teks dan kategori yang sama, termasuk soal yang diarsipkan. Jika ada isian yang tidak valid, dialog menampilkan nomor soal yang harus diperbaiki dan seluruh unggahan batal disimpan.
+
+[Paket tambahan SKD 400](bank-soal/skd-400.json) berisi 100 TWK, 150 TIU, dan 150 TKP, termasuk 30 soal TIU figural dengan diagram PNG. Butir dan diagram disusun sebagai latihan orisinal dengan rujukan kisi-kisi 2026, pola 2024, dan materi pembahasan publik. Tautan rujukan pada setiap soal dapat dibuka pada pembahasan.

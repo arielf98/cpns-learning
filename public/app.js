@@ -88,6 +88,7 @@ const sectionChip = category => `<span class="chip ${info[category].color}">${ca
 const sourceLabel = (source, url) => url?.startsWith('https://')
   ? `<a class="source-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${sourceNames[source]}</a>`
   : sourceNames[source];
+const questionImage = path => path ? `<img class="question-image" src="${esc(path)}" alt="Diagram soal dan lima gambar pilihan A sampai E" decoding="async" loading="lazy">` : '';
 const logo = `<span class="brand-mark">${icon('logo', 22)}</span><span>Ruang<span class="brand-accent">SKD</span><small>LATIHAN CPNS</small></span>`;
 const shortName = name => (name || 'Peserta').trim().split(/\s+/)[0];
 const avatar = name => esc((name || 'P').trim().split(/\s+/).slice(0, 2).map(piece => piece[0]).join('').toUpperCase());
@@ -337,6 +338,7 @@ function attemptPage() {
           : `${sectionChip(item.category)} <span>${esc(item.topic)}</span>`}
       </div>
       <h2 class="question-prompt" id="question-title" tabindex="-1">${esc(item.prompt)}</h2>
+      ${questionImage(item.imagePath)}
       ${optionsFor(item, isCat || reveal ? item.answer?.choice : state.choice, reveal, reveal)}
       ${reveal ? `<div class="explanation ${item.answer.points === 5 ? 'correct' : ''}" tabindex="-1">
         <div><strong>${item.category === 'TKP' ? 'Bobot jawaban' : item.answer.points === 5 ? 'Jawaban tepat' : 'Pembahasan'}</strong><span>${item.answer.points}/5 poin · ${duration(item.answer.elapsed)}</span></div>
@@ -375,7 +377,7 @@ function resultsPage(session) {
       ${categoryFilter ? route('sesi/' + session.id, 'Semua soal', { variant: 'text', trailing: 'arrow' }) : ''}</div>
       <div class="topics-list panel review-list">${session.items.map((item, index) => (!categoryFilter || categoryFilter === item.category) ? `<details class="topic-detail">
         <summary><span>${index + 1}. ${item.category} · ${esc(item.topic)}</span><small>${item.answer ? item.answer.points + '/5 poin' : 'Kosong'}</small>${icon('down', 17)}</summary>
-        <div><p class="review-prompt">${esc(item.prompt)}</p>${optionsFor(item, item.answer?.choice, true, true)}
+        <div><p class="review-prompt">${esc(item.prompt)}</p>${questionImage(item.imagePath)}${optionsFor(item, item.answer?.choice, true, true)}
         <div class="explanation"><p>${esc(item.explanation)}</p><small>${sourceLabel(item.source, item.referenceUrl)}${item.answer?.elapsed != null ? ' · ' + duration(item.answer.elapsed) : ''}</small></div></div>
       </details>` : '').join('')}</div>
     </section>`;
@@ -583,6 +585,7 @@ function questionEditor(item) {
     <label>Topik<input name="topic" list="topic-suggestions" value="${esc(item?.topic)}" required maxlength="80" placeholder="Contoh: Nasionalisme"></label>
     <datalist id="topic-suggestions"></datalist>
     <div class="form-field"><label for="editor-prompt">Pertanyaan</label><textarea id="editor-prompt" name="prompt" rows="3" required maxlength="2200">${esc(item?.prompt)}</textarea></div>
+    ${questionImage(item?.image_path)}
     <fieldset class="form-options"><legend>Pilihan jawaban</legend>
       ${Array.from(letters, (letter, index) => `<label><span>${letter}</span><input name="option${index}" aria-label="Pilihan ${letter}" value="${esc(item?.options[index])}" required maxlength="850">
         <select class="tkp-weight" name="weight${index}" aria-label="Bobot pilihan ${letter}">${[1, 2, 3, 4, 5].map(weight =>
