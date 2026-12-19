@@ -170,6 +170,15 @@ a.topic-card:hover { border-color: #b6c1f0; box-shadow: 0 6px 15px #4356a312; tr
 .metric div span { font-size: .78rem; color: var(--muted); margin-top: 3px; }
 
 .panel { padding: 18px; }
+.practice-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.practice-mode h3 { margin-top: 10px; font-size: 1.12rem; }
+.practice-mode p { margin-top: 4px; color: var(--muted); font-size: .86rem; }
+.practice-options { list-style: none; margin: 12px 0 0; padding: 0; }
+.practice-options li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); }
+.practice-options li:last-child { padding-bottom: 0; }
+.practice-options small { margin-inline-start: 4px; color: var(--muted); }
+.practice-options .btn { min-height: 36px; }
+.practice-resume { margin-top: 16px; }
 .material-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 315px); align-items: start; gap: 15px; }
 .material-side .icon-tile { margin-bottom: 14px; }
 .material-side p, .guide li, .bank-control p, .learner-panel p { color: var(--muted); font-size: .9rem; margin-top: 7px; }
@@ -394,6 +403,7 @@ dialog .dialog-error { color: #a51c3b; background: #fdecef; padding: 9px; border
   .notice { bottom: calc(67px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 650px) {
+  .practice-modes { grid-template-columns: minmax(0, 1fr); }
   .topic-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
   .topic-card { padding: 13px; }
   .topic-top { margin-bottom: 7px; align-items: center; }

@@ -3,6 +3,7 @@ const limits = { TWK: 65, TIU: 80, TKP: 166 };
 const categories = Object.keys(format);
 const sessionMs = 7 * 24 * 60 * 60 * 1000;
 const catMs = 100 * 60 * 1000;
+const subtestMinutes = { TWK: 27, TIU: 32, TKP: 41 };
 const importMaxBytes = 512 * 1024;
 const importMaxQuestions = 500;
 
@@ -214,18 +215,19 @@ function publicAttempt(row) {
   const answers = JSON.parse(row.answers);
   const opened = JSON.parse(row.opened);
   const study = row.mode === 'study';
+  const immediateFeedback = study || row.mode === 'free';
   const activeIndex = questions.findIndex((_, index) => !answers[index]);
   const items = questions.map((question, index) => {
     if (study && !row.finished && index > activeIndex && activeIndex !== -1) return { category: question.category };
     const { id, category, topic, source, prompt, options, weights, explanation } = question;
     const item = { id, category, topic, source, prompt, options, imagePath: question.imagePath, opened: opened[index] };
-    if (row.finished || (study && answers[index])) {
+    if (row.finished || (immediateFeedback && answers[index])) {
       return { ...item, weights, explanation, referenceUrl: question.referenceUrl, answer: answers[index] };
     }
     if (answers[index]) item.answer = { choice: answers[index].choice };
     return item;
   });
-  if (!study && !row.finished) {
+  if (!immediateFeedback && !row.finished) {
     const { scores, total, meetsThreshold, ...progress } = summary;
     return { ...progress, items, now: Date.now() };
   }
@@ -249,24 +251,34 @@ async function studyTopics(db) {
     ({ category, topic, count: keys.size, categoryCount: categoryCounts.get(category).size }));
 }
 
-async function startStudy(db, user, input) {
-  const { category } = input;
+async function startPractice(db, user, input) {
+  const { category, mode } = input;
   if (!categories.includes(category)) throw new ApiError(400, 'Pilih materi latihan.');
-  const topic = typeof input.topic === 'string' && input.topic ? input.topic : null;
+  const timed = mode === 'subtest';
+  const topic = !timed && typeof input.topic === 'string' && input.topic ? input.topic : null;
+  const activeSubtest = "SELECT * FROM attempts WHERE role = ? AND mode = 'subtest' AND category = ? AND finished IS NULL";
+  if (timed) {
+    await expire(db, user.role);
+    const active = await one(db, activeSubtest, user.role, category);
+    if (active) return publicAttempt(active);
+  }
   const [rows, settings] = await Promise.all([
     all(db, 'SELECT * FROM questions WHERE active = 1 AND category = ? AND (? IS NULL OR topic = ?)', category, topic, topic),
-    studySettings(db),
+    timed ? null : studySettings(db),
   ]);
-  if (!rows.length) throw new ApiError(409, 'Belum ada soal aktif untuk materi ini.');
-
   const pool = uniqueQuestions(shuffled(rows));
-  const size = Math.min(settings.maxStudyQuestions, pool.length);
-  const historyFilter = "role = ? AND mode = 'study' AND category = ?";
+  if (timed && pool.length < format[category]) {
+    throw new ApiError(409, `Perlu ${format[category]} soal aktif ${category}. Saat ini tersedia ${pool.length}.`);
+  }
+  if (!pool.length) throw new ApiError(409, 'Belum ada soal aktif untuk materi ini.');
+
+  const size = timed ? format[category] : Math.min(settings.maxStudyQuestions, pool.length);
+  const historyFilter = 'role = ? AND mode = ? AND category = ?';
   for (let attempt = 0; attempt < 3; attempt++) {
     const history = await all(db, `SELECT j.value ->> '$.prompt' AS prompt,
       j.value ->> '$.imagePath' AS image_path, COUNT(*) AS appearances, MAX(a.rowid) AS last_used
       FROM attempts a, json_each(a.questions) j WHERE ${historyFilter}
-      GROUP BY prompt, image_path`, user.role, category);
+      GROUP BY prompt, image_path`, user.role, mode, category);
     const usage = new Map();
     let latest = 0;
     for (const item of history) {
@@ -284,20 +296,32 @@ async function startStudy(db, user, input) {
     const selected = fewest === 0
       ? mix(round.map(item => item.row), Math.min(size, round.length))
       : shuffled(round.sort((a, b) => a.lastUsed - b.lastUsed).slice(0, size).map(item => item.row));
+    if (timed && selected.length < size) {
+      const remaining = ranked.filter(item => item.appearances > fewest)
+        .sort((a, b) => a.appearances - b.appearances || a.lastUsed - b.lastUsed);
+      selected.push(...remaining.slice(0, size - selected.length).map(item => item.row));
+    }
     const id = crypto.randomUUID();
+    const now = Date.now();
     // If another request created a session in this category, reselect with its questions in history.
-    const result = await run(db, `INSERT INTO attempts(id, role, mode, category, topic, show_total, questions, started)
-      SELECT ?, ?, 'study', ?, ?, ?, ?, ?
-      WHERE COALESCE((SELECT MAX(rowid) FROM attempts WHERE ${historyFilter}), 0) = ?`,
-    id, user.role, category, topic, Number(input.showTotal === true), JSON.stringify(selected.map(snapshot)), Date.now(),
-    user.role, category, latest);
+    const result = await run(db, `INSERT INTO attempts(id, role, mode, category, topic, show_total, questions, started, deadline)
+      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?
+      WHERE COALESCE((SELECT MAX(rowid) FROM attempts WHERE ${historyFilter}), 0) = ?
+      ON CONFLICT DO NOTHING`,
+    id, user.role, mode, category, topic, Number(mode === 'study' && input.showTotal === true),
+    JSON.stringify((timed ? shuffled(selected) : selected).map(snapshot)), now, timed ? now + subtestMinutes[category] * 60_000 : null,
+    user.role, mode, category, latest);
     if (result.meta.changes) return publicAttempt(await getAttempt(db, user, id));
+    if (timed) {
+      const active = await one(db, activeSubtest, user.role, category);
+      if (active) return publicAttempt(active);
+    }
   }
   throw new ApiError(409, 'Latihan baru saja dimulai. Coba lagi.');
 }
 
 async function startAttempt(db, user, input) {
-  if (input.mode === 'study') return startStudy(db, user, input);
+  if (['study', 'subtest', 'free'].includes(input.mode)) return startPractice(db, user, input);
   if (input.mode !== 'cat') throw new ApiError(400, 'Pilih mode latihan.');
   await expire(db, user.role);
   const activeCat = "SELECT * FROM attempts WHERE role = ? AND mode = 'cat' AND finished IS NULL";
@@ -328,9 +352,10 @@ async function changeAttempt(db, user, id, action, input) {
   const questions = JSON.parse(row.questions);
   const answers = JSON.parse(row.answers);
   const study = row.mode === 'study';
+  const immediateFeedback = study || row.mode === 'free';
   if (!Number.isInteger(index) || !questions[index]) throw new ApiError(400, 'Nomor soal tidak valid.');
   const path = '$."' + index + '"';
-  if (study && answers[index]) return publicAttempt(row);
+  if (immediateFeedback && answers[index]) return publicAttempt(row);
   if (study && index !== questions.findIndex((_, position) => !answers[position])) {
     throw new ApiError(409, 'Selesaikan soal sebelumnya dahulu.');
   }
@@ -344,7 +369,7 @@ async function changeAttempt(db, user, id, action, input) {
     const opened = JSON.parse(row.opened)[index];
     if (study && opened == null) throw new ApiError(409, 'Buka soal sebelum menjawab.');
     const answer = { choice, points: questions[index].weights[choice], elapsed: study ? Math.max(0, now - opened) : null };
-    await run(db, `UPDATE attempts SET answers = CASE WHEN mode = 'study'
+    await run(db, `UPDATE attempts SET answers = CASE WHEN mode IN ('study', 'free')
       THEN json_insert(answers, ?, json(?)) ELSE json_set(answers, ?, json(?)) END
       WHERE id = ? AND finished IS NULL AND (deadline IS NULL OR deadline > ?)`,
       path, JSON.stringify(answer), path, JSON.stringify(answer), id, now);
@@ -358,18 +383,22 @@ async function activity(db, forHistory = false) {
     ? Promise.all(['cat', 'study'].map(mode => all(db,
       `SELECT * FROM attempts WHERE role = ? AND mode = ? AND finished IS NOT NULL
         ORDER BY finished DESC, id DESC LIMIT 30`, 'user', mode))).then(groups => groups.flat())
-    : all(db, 'SELECT * FROM attempts WHERE role = ? AND finished IS NOT NULL ORDER BY finished DESC LIMIT 30', 'user');
-  const [recent, active, stats] = await Promise.all([
+    : all(db, "SELECT * FROM attempts WHERE role = ? AND mode IN ('cat', 'study') AND finished IS NOT NULL ORDER BY finished DESC LIMIT 30", 'user');
+  const [recent, active, stats, practiceActive, practiceRecent] = await Promise.all([
     history,
-    all(db, 'SELECT * FROM attempts WHERE role = ? AND finished IS NULL ORDER BY started DESC LIMIT 30', 'user'),
+    all(db, "SELECT * FROM attempts WHERE role = ? AND mode IN ('cat', 'study') AND finished IS NULL ORDER BY started DESC LIMIT 30", 'user'),
     one(db, `SELECT COALESCE(SUM(CASE WHEN mode = 'cat' AND finished IS NOT NULL THEN 1 ELSE 0 END), 0) AS cats,
       COALESCE(SUM(CASE WHEN mode = 'study' AND finished IS NOT NULL THEN 1 ELSE 0 END), 0) AS studies,
       COALESCE(SUM(CASE WHEN mode = 'study' THEN (SELECT COUNT(*) FROM json_each(answers)) ELSE 0 END), 0) AS answers,
       (SELECT COALESCE(AVG(json_extract(j.value, '$.elapsed')), 0)
         FROM attempts a, json_each(a.answers) j WHERE a.role = 'user' AND a.mode = 'study') AS average
       FROM attempts WHERE role = 'user'`),
+    all(db, "SELECT * FROM attempts WHERE role = ? AND mode IN ('subtest', 'free') AND finished IS NULL ORDER BY started DESC LIMIT 30", 'user'),
+    forHistory ? all(db, `SELECT * FROM attempts WHERE role = ? AND mode IN ('subtest', 'free') AND finished IS NOT NULL
+      ORDER BY finished DESC, id DESC LIMIT 30`, 'user') : [],
   ]);
-  return { recent: recent.map(attemptSummary), active: active.map(attemptSummary), stats };
+  return { recent: recent.map(attemptSummary), active: active.map(attemptSummary), stats,
+    practiceActive: practiceActive.map(attemptSummary), practiceRecent: practiceRecent.map(attemptSummary) };
 }
 
 function validateQuestion(input) {
@@ -524,7 +553,7 @@ async function api(request, env, url) {
   if (user.role !== 'user') throw new ApiError(403, 'Gunakan akun peserta untuk mengerjakan latihan.');
   if (path === '/api/activity' && method === 'GET') {
     const [progress, settings] = await Promise.all([activity(db, url.searchParams.get('view') === 'history'), studySettings(db)]);
-    return json({ ...progress, ...settings });
+    return json({ ...progress, ...settings, subtestMinutes });
   }
   if (path === '/api/topics' && method === 'GET') return json(await studyTopics(db));
   if (path === '/api/attempts' && method === 'POST') return json(await startAttempt(db, user, await payload(request)), 201);

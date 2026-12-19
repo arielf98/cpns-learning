@@ -33,11 +33,12 @@ async function fixture(t, { seed = false, limit = 10, role = 'user' } = {}) {
   assert.equal(login.status, 200);
   const headers = { Origin: origin, Cookie: login.headers.get('Set-Cookie').split(';')[0] };
 
-  async function request(path, input) {
+  async function request(path, input, status) {
     const response = await worker.fetch(new Request(`${origin}/api${path}`, {
       headers, ...(input && { method: 'POST', body: JSON.stringify(input) }),
     }), env);
-    assert.ok(response.ok, `${response.status} ${await response.clone().text()}`);
+    if (status) assert.equal(response.status, status, await response.clone().text());
+    else assert.ok(response.ok, `${response.status} ${await response.clone().text()}`);
     return response.json();
   }
   return {
@@ -116,6 +117,84 @@ test('the curated built-in bank still starts a full CAT with 110 distinct items'
   assert.equal(ids(attempt).size, 110);
   assert.deepEqual(['TWK', 'TIU', 'TKP'].map(category =>
     attempt.items.filter(item => item.category === category).length), [30, 35, 45]);
+});
+
+test('subtests use the selected category, full quota and their own deadline', async t => {
+  const { request, finish } = await fixture(t, { seed: true, limit: 1 });
+  let firstTwk;
+  for (const [category, size, minutes] of [['TWK', 30, 27], ['TIU', 35, 32], ['TKP', 45, 41]]) {
+    const input = { mode: 'subtest', category };
+    const attempt = await request('/attempts', input);
+    assert.equal(attempt.size, size);
+    assert.equal(attempt.deadline - attempt.started, minutes * 60_000);
+    assert.equal(ids(attempt).size, size);
+    assert.ok(attempt.items.every(item => item.category === category && !('weights' in item)));
+    assert.equal((await request('/attempts', input)).id, attempt.id);
+    const index = size - 1;
+    await request(`/attempts/${attempt.id}/answer`, { index, choice: 0 });
+    const changed = await request(`/attempts/${attempt.id}/answer`, { index, choice: 1 });
+    assert.deepEqual(changed.items[index].answer, { choice: 1 });
+    assert.equal(changed.total, undefined);
+    const result = await finish(attempt);
+    assert.equal(result.total, result.items[index].weights[1]);
+    assert.equal(typeof result.items[index].explanation, 'string');
+    if (category === 'TWK') firstTwk = ids(result);
+  }
+  const [secondTwk, topics] = await Promise.all([
+    request('/attempts', { mode: 'subtest', category: 'TWK' }),
+    request('/topics'),
+  ]);
+  assert.equal(secondTwk.size, 30);
+  const twkCount = topics.find(topic => topic.category === 'TWK').categoryCount;
+  assert.equal(new Set([...firstTwk, ...ids(secondTwk)]).size, Math.min(twkCount, 60));
+  const activity = await request('/activity?view=history');
+  assert.equal(activity.practiceRecent.filter(item => item.mode === 'subtest').length, 3);
+  assert.equal(activity.stats.cats, 0);
+  assert.equal(activity.stats.studies, 0);
+});
+
+test('an expired subtest rejects late answers and distinct active questions determine its minimum', async t => {
+  const { sql, request } = await fixture(t, { seed: true });
+  const input = { mode: 'subtest', category: 'TIU' };
+  const attempt = await request('/attempts', input);
+  const deadline = Date.now() - 1;
+  sql.prepare('UPDATE attempts SET deadline = ? WHERE id = ?').run(deadline, attempt.id);
+  const result = await request(`/attempts/${attempt.id}/answer`, { index: 0, choice: 0 });
+  assert.equal(result.finished, deadline);
+  assert.equal(result.answered, 0);
+
+  sql.exec("UPDATE questions SET active = 0 WHERE category = 'TIU' AND id <> 'tiu-001'");
+  sql.exec("INSERT INTO questions SELECT 'copied', category, topic, source, prompt, options, weights, explanation, active, created, reference_url, image_path FROM questions WHERE id = 'tiu-001'");
+  const error = await request('/attempts', input, 409);
+  assert.match(error.error, /35 soal aktif TIU.*tersedia 1\./);
+});
+
+test('free practice opens every number and shows feedback only after that question is checked', async t => {
+  const { add, request, start, finish } = await fixture(t, { limit: 3 });
+  add('a', 'Soal pertama.');
+  add('b', 'Soal kedua.');
+  add('c', 'Soal ketiga.');
+  add('d', 'Soal kategori campuran.', { topic: 'Analitis' });
+  const attempt = await request('/attempts', { mode: 'free', category: 'TIU', topic: 'Berhitung' });
+  assert.equal(attempt.deadline, null);
+  assert.deepEqual(ids(attempt), new Set(['a', 'b', 'c']));
+  assert.ok(attempt.items.every(item => item.options.length === 5 && !('weights' in item)));
+
+  const first = await request(`/attempts/${attempt.id}/answer`, { index: 2, choice: 1 });
+  assert.equal(first.items[2].answer.choice, 1);
+  assert.equal(first.items[2].explanation, 'Pembahasan.');
+  assert.equal(first.items[0].explanation, undefined);
+  const retry = await request(`/attempts/${attempt.id}/answer`, { index: 2, choice: 2 });
+  assert.equal(retry.items[2].answer.choice, 1);
+  await finish(attempt);
+
+  const old = await start('Berhitung');
+  assert.equal(old.items[2].prompt, undefined);
+  const error = await request(`/attempts/${old.id}/answer`, { index: 2, choice: 1 }, 409);
+  assert.equal(error.error, 'Selesaikan soal sebelumnya dahulu.');
+  const activity = await request('/activity?view=history');
+  assert.equal(activity.practiceRecent[0].id, attempt.id);
+  assert.equal(activity.stats.answers, 0);
 });
 
 test('the corrected TKP rubric gives a second payment the lowest score after choices are shuffled', async t => {

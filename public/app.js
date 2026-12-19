@@ -5,7 +5,7 @@ const notice = document.querySelector('#notice');
 const dialog = document.querySelector('#dialog');
 const letters = 'ABCDE';
 const sections = Object.keys(info);
-const emptyActivity = () => ({ stats: { cats: 0, studies: 0, answers: 0, average: 0 }, recent: [], active: [] });
+const emptyActivity = () => ({ stats: { cats: 0, studies: 0, answers: 0, average: 0 }, recent: [], active: [], practiceActive: [], practiceRecent: [] });
 const state = {
   user: null, demo: false, loading: true, page: '', activity: emptyActivity(), topics: [],
   attempt: null, index: 0, choice: null, flags: [], palette: false, skew: 0,
@@ -124,11 +124,14 @@ const userNav = [
   ['home', 'Beranda', 'home'], ['belajar', 'Belajar', 'book'], ['simulasi', 'Simulasi CAT', 'screen'], ['riwayat', 'Riwayat', 'history'],
 ];
 const adminNav = [['admin', 'Statistik peserta', 'stats'], ['bank', 'Bank soal', 'book']];
+const isTimed = session => session.mode === 'cat' || session.mode === 'subtest';
+const sessionLabel = session => session.mode === 'cat' ? 'Simulasi CAT'
+  : `${{ subtest: 'Latihan Subtes', free: 'Latihan Bebas' }[session.mode] ?? 'Latihan'} ${session.category}`;
 
 function activeNav(key) {
   if (state.page === key) return true;
   if (state.page.startsWith('materi/')) return key === 'belajar';
-  if (state.page.startsWith('sesi/')) return key === (state.attempt?.mode === 'study' ? 'belajar' : 'simulasi');
+  if (state.page.startsWith('sesi/')) return key === (state.attempt?.mode === 'cat' ? 'simulasi' : 'belajar');
   return false;
 }
 
@@ -208,7 +211,38 @@ function studyPage() {
   const ongoing = state.activity.active.filter(item => item.mode === 'study');
   return `${heading('Belajar per materi', 'Pahami topik, jawab soal, dan lihat pembahasan segera setelah memilih jawaban.')}
     ${topicCards()}
-    ${ongoing.length ? `<section class="section-block"><div class="section-heading"><div><h2>Lanjutkan latihan</h2></div></div>${historyList(ongoing)}</section>` : ''}`;
+    ${ongoing.length ? `<section class="section-block"><div class="section-heading"><div><h2>Lanjutkan latihan</h2></div></div>${historyList(ongoing)}</section>` : ''}
+    ${practiceModes()}`;
+}
+
+function practiceModes() {
+  const { practiceActive, subtestMinutes } = state.activity;
+  const ongoingFree = practiceActive.filter(item => item.mode === 'free');
+  return `<section class="section-block" aria-labelledby="practice-modes-title">
+    <div class="section-heading"><h2 id="practice-modes-title">Mode latihan</h2></div>
+    <div class="practice-modes">
+      <article class="panel practice-mode">
+        <span class="icon-tile violet">${icon('clock', 20)}</span>
+        <h3>Latihan Subtes</h3><p>Kerjakan satu subtes dengan batas waktu. Pembahasan tersedia setelah selesai.</p>
+        <ul class="practice-options">${sections.map(category => {
+          const { count } = info[category];
+          const available = studyQuestionCount(category);
+          const active = practiceActive.find(item => item.mode === 'subtest' && item.category === category);
+          return `<li><span>${sectionChip(category)} <small>${count} soal · ${subtestMinutes[category]} menit</small>
+            ${!active && available < count ? `<small class="muted">Tersedia ${available} soal</small>` : ''}</span>
+            ${active ? route('sesi/' + active.id, `Lanjutkan ${category}`, { variant: 'secondary' })
+              : button('subtest-setup', `Mulai ${category}`, { value: category, variant: 'secondary', disabled: available < count })}</li>`;
+        }).join('')}</ul>
+      </article>
+      <article class="panel practice-mode">
+        <span class="icon-tile teal">${icon('list', 20)}</span>
+        <h3>Latihan Bebas</h3><p>Pilih nomor soal dalam urutan apa saja dan periksa jawaban tanpa batas waktu.</p>
+        <ul class="practice-options">${sections.map(category => `<li>${sectionChip(category)}
+          ${button('free-setup', `Latihan Bebas ${category}`, { value: category, variant: 'secondary', disabled: !studyQuestionCount(category) })}</li>`).join('')}</ul>
+      </article>
+    </div>
+    ${ongoingFree.length ? `<div class="practice-resume"><div class="section-heading"><h3>Lanjutkan Latihan Bebas</h3></div>${historyList(ongoingFree)}</div>` : ''}
+  </section>`;
 }
 
 function material(category) {
@@ -261,7 +295,7 @@ const categoryQuery = category => category ? '?kategori=' + category : '';
 function historyList(items, { links = true, catCategory = '' } = {}) {
   if (!items.length) return `<div class="panel empty"><span class="icon-tile violet">${icon('history', 24)}</span><h3>Belum ada sesi di sini</h3><p>Sesi yang sudah dikerjakan akan muncul di bagian ini.</p></div>`;
   return `<div class="history-list panel">${items.map(item => {
-    const label = item.mode === 'cat' ? 'Simulasi CAT' : `Latihan ${item.category}${item.topic ? ' · ' + esc(item.topic) : ''}`;
+    const label = `${sessionLabel(item)}${item.topic ? ' · ' + esc(item.topic) : ''}`;
     let status = `${item.answered}/${item.size} soal`;
     if (item.finished && item.mode === 'cat') {
       status = catCategory ? `${item.scores[catCategory]}/${info[catCategory].count * 5} poin` : `${item.total}/550 poin`;
@@ -277,6 +311,7 @@ function catHistoryList() {
 
 function historyPage() {
   const study = state.activity.recent.filter(item => item.mode === 'study');
+  const { practiceActive, practiceRecent } = state.activity;
   return `${heading('Riwayat latihan', 'Buka kembali sesi dan pembahasanmu.')}
     ${state.activity.active.length ? `<section class="section-block first"><div class="section-heading"><h2>Dalam pengerjaan</h2></div>${historyList(state.activity.active)}</section>` : ''}
     <section class="section-block first" aria-labelledby="cat-history-title">
@@ -288,14 +323,16 @@ function historyPage() {
       </div>
       <div id="cat-history-list">${catHistoryList()}</div>
     </section>
-    ${study.length ? `<section class="section-block first"><div class="section-heading"><h2>Riwayat belajar</h2></div>${historyList(study)}</section>` : ''}`;
+    ${study.length ? `<section class="section-block first"><div class="section-heading"><h2>Riwayat belajar</h2></div>${historyList(study)}</section>` : ''}
+    ${practiceActive.length ? `<section class="section-block first"><div class="section-heading"><h2>Subtes dan latihan bebas dalam pengerjaan</h2></div>${historyList(practiceActive)}</section>` : ''}
+    ${practiceRecent.length ? `<section class="section-block first"><div class="section-heading"><h2>Riwayat subtes dan latihan bebas</h2></div>${historyList(practiceRecent)}</section>` : ''}`;
 }
 
-function catPalette(attempt) {
+function questionPalette(attempt, marking) {
   return `<aside class="panel palette ${state.palette ? 'expanded' : ''}" id="palette">
     <button class="plain palette-heading" data-action="toggle-palette" type="button" aria-expanded="${state.palette}"><span>${icon('list', 19)} Navigasi soal</span><span>${attempt.answered}/${attempt.size} ${icon('down', 17)}</span></button>
     <div class="palette-body">
-      <div class="palette-legend"><span><i class="legend answered"></i>Dijawab</span><span><i class="legend marked"></i>Ditandai</span></div>
+      <div class="palette-legend"><span><i class="legend answered"></i>Dijawab</span>${marking ? '<span><i class="legend marked"></i>Ditandai</span>' : ''}</div>
       <div class="number-grid">${attempt.items.map((item, i) =>
         `<button type="button" class="number ${item.answer ? 'answered' : ''} ${state.flags.includes(i) ? 'marked' : ''} ${i === state.index ? 'current' : ''}" data-action="jump" data-value="${i}" aria-label="Soal ${i + 1}${item.answer ? ', dijawab' : ''}${state.flags.includes(i) ? ', ditandai' : ''}" ${i === state.index ? 'aria-current="step"' : ''}>${i + 1}</button>`).join('')}</div>
     </div>
@@ -323,43 +360,46 @@ function optionsFor(item, choice, reveal, locked = false) {
 function attemptPage() {
   const session = state.attempt;
   if (session.finished) return resultsPage(session);
-  const isCat = session.mode === 'cat';
+  const timed = isTimed(session);
+  const sequential = session.mode === 'study';
   const item = session.items[state.index];
   const answered = Boolean(item.answer);
-  const reveal = !isCat && answered;
+  const reveal = !timed && answered;
   const marked = state.flags.includes(state.index);
   const isLast = state.index === session.size - 1;
-  const setup = isCat ? 'Simulasi CAT' : 'Latihan ' + session.category;
+  const previous = button('jump', 'Sebelumnya', { value: state.index - 1, variant: 'secondary', leading: 'back', disabled: state.index === 0 });
+  const next = button('jump', 'Selanjutnya', { value: state.index + 1, trailing: 'arrow', disabled: isLast });
+  const checkAnswer = button('study-answer', 'Periksa jawaban', { trailing: 'check', disabled: state.choice === null });
   return `<div class="session-header">
-    <div class="session-head-text">${route('riwayat', 'Simpan dan kembali', { variant: 'text back-link', leading: 'back' })}<h1>${setup}</h1>
+    <div class="session-head-text">${route('riwayat', 'Simpan dan kembali', { variant: 'text back-link', leading: 'back' })}<h1>${sessionLabel(session)}</h1>
     <span>Soal ${state.index + 1} dari ${session.size} · ${session.answered} dijawab</span></div>
-    ${isCat ? `<div class="timer" title="Waktu tersisa">${icon('clock', 20)} <span id="cat-clock">${timeLeft()}</span></div>`
-      : `<div class="timer relaxed" title="Durasi soal">${icon('clock', 20)} <span id="study-clock">${answered ? duration(item.answer.elapsed) : '0 dtk'}</span></div>`}
+    ${timed ? `<div class="timer" title="Waktu tersisa">${icon('clock', 20)} <span id="cat-clock">${timeLeft()}</span></div>`
+      : sequential ? `<div class="timer relaxed" title="Durasi soal">${icon('clock', 20)} <span id="study-clock">${answered ? duration(item.answer.elapsed) : '0 dtk'}</span></div>` : ''}
   </div>
   ${progress(session.answered, session.size, 'Jumlah soal dijawab')}
-  <div class="session-grid ${isCat ? '' : 'study-grid'}">
+  <div class="session-grid ${sequential ? 'study-grid' : ''}">
     <section class="panel question-panel">
       <div class="question-meta">
-        ${isCat ? `<button type="button" class="plain mark-button ${marked ? 'is-marked' : ''}" data-action="mark" aria-pressed="${marked}" aria-label="${marked ? 'Soal ditandai' : 'Tandai soal'}">${icon('bookmark', 18)} <span>${marked ? 'Ditandai' : 'Tandai'}</span></button>`
+        ${timed ? `<button type="button" class="plain mark-button ${marked ? 'is-marked' : ''}" data-action="mark" aria-pressed="${marked}" aria-label="${marked ? 'Soal ditandai' : 'Tandai soal'}">${icon('bookmark', 18)} <span>${marked ? 'Ditandai' : 'Tandai'}</span></button>`
           : `${sectionChip(item.category)} <span>${esc(item.topic)}</span>`}
       </div>
       <h2 class="question-prompt" id="question-title" tabindex="-1">${esc(item.prompt)}</h2>
       ${questionImage(item.imagePath)}
-      ${optionsFor(item, isCat || reveal ? item.answer?.choice : state.choice, reveal, reveal)}
+      ${optionsFor(item, timed || reveal ? item.answer?.choice : state.choice, reveal, reveal)}
       ${reveal ? `<div class="explanation ${item.answer.points === 5 ? 'correct' : ''}" tabindex="-1">
-        <div><strong>${item.category === 'TKP' ? 'Bobot jawaban' : item.answer.points === 5 ? 'Jawaban tepat' : 'Pembahasan'}</strong><span>${item.answer.points}/5 poin · ${duration(item.answer.elapsed)}</span></div>
+        <div><strong>${item.category === 'TKP' ? 'Bobot jawaban' : item.answer.points === 5 ? 'Jawaban tepat' : 'Pembahasan'}</strong><span>${item.answer.points}/5 poin${sequential ? ' · ' + duration(item.answer.elapsed) : ''}</span></div>
         <p>${esc(item.explanation)}</p><small>${sourceLabel(item.source, item.referenceUrl)}</small>
       </div>` : ''}
       <div class="question-actions">
-        ${isCat ? `${button('jump', 'Sebelumnya', { value: state.index - 1, variant: 'secondary', leading: 'back', disabled: state.index === 0 })}
-          ${isLast ? button('finish-setup', 'Selesai', { trailing: 'check' }) : button('jump', 'Selanjutnya', { value: state.index + 1, trailing: 'arrow' })}`
-          : `${button('finish-setup', 'Akhiri sesi', { variant: 'text' })}
+        ${timed ? `${previous}${isLast ? button('finish-setup', 'Selesai', { trailing: 'check' }) : next}`
+          : sequential ? `${button('finish-setup', 'Akhiri sesi', { variant: 'text' })}
           ${reveal ? button(isLast ? 'finish' : 'study-next', isLast ? 'Lihat hasil' : 'Soal berikutnya', { trailing: 'arrow' })
-            : button('study-answer', 'Periksa jawaban', { trailing: 'check', disabled: state.choice === null })}`}
+            : checkAnswer}` : `${previous}${reveal ? '' : checkAnswer}${next}`}
       </div>
-      ${!isCat && session.showTotal ? `<p class="study-total">${icon('clock', 16)} Total durasi jawaban · ${duration(session.totalMs)}</p>` : ''}
+      ${sequential && session.showTotal ? `<p class="study-total">${icon('clock', 16)} Total durasi jawaban · ${duration(session.totalMs)}</p>` : ''}
     </section>
-    ${isCat ? `<div class="session-aside">${catPalette(session)}${button('finish-setup', 'Akhiri simulasi', { variant: 'secondary wide', leading: 'check' })}</div>` : ''}
+    ${!sequential ? `<div class="session-aside">${questionPalette(session, timed)}
+      ${button('finish-setup', session.mode === 'cat' ? 'Akhiri simulasi' : 'Akhiri sesi', { variant: 'secondary wide', leading: 'check' })}</div>` : ''}
   </div>`;
 }
 
@@ -367,12 +407,13 @@ function resultsPage(session) {
   const isCat = session.mode === 'cat';
   const categoryFilter = isCat ? state.catCategory : '';
   const scoreCategories = categoryFilter ? [categoryFilter] : sections;
-  return `${heading(isCat ? 'Hasil simulasi' : 'Hasil latihan', showDate(session.finished) + ' WIB', route('riwayat' + categoryQuery(categoryFilter), 'Kembali ke riwayat', { variant: 'text back-link', leading: 'back' }))}
+  const title = { cat: 'Hasil simulasi', subtest: 'Hasil subtes ' + session.category, free: 'Hasil latihan bebas' }[session.mode] ?? 'Hasil latihan';
+  return `${heading(title, showDate(session.finished) + ' WIB', route('riwayat' + categoryQuery(categoryFilter), 'Kembali ke riwayat', { variant: 'text back-link', leading: 'back' }))}
     <section class="panel result-hero">
       <span class="icon-tile violet">${icon(isCat ? 'trophy' : 'target', 27)}</span>
       <div><span>${isCat ? 'Skor simulasi' : 'Poin latihan ' + session.category}</span><strong>${session.total}<small> / ${session.size * 5}</small></strong></div>
       <div class="result-state">${isCat ? `<span class="chip ${session.meetsThreshold ? 'teal' : 'rose'}">${session.meetsThreshold ? 'Memenuhi' : 'Belum memenuhi'} ambang batas</span>` : ''}
-        <p>${session.answered}/${session.size} soal dijawab${isCat ? ' · ' + duration(session.finished - session.started) : ''}</p>
+        <p>${session.answered}/${session.size} soal dijawab${isTimed(session) ? ' · ' + duration(session.finished - session.started) : ''}</p>
         ${!isCat && session.showTotal ? `<p>Total durasi jawaban · ${duration(session.totalMs)}</p>` : ''}</div>
     </section>
     ${isCat ? `<div class="metrics score-metrics">${scoreCategories.map(category => {
@@ -484,7 +525,7 @@ function setAttempt(attempt, options = {}) {
   state.skew = attempt.now - Date.now();
   const cursorKey = 'cat-index-' + attempt.id;
   const nonanswer = attempt.items.findIndex(item => !item.answer);
-  state.index = options.index ?? (attempt.mode === 'cat' ? readLocal(cursorKey, nonanswer < 0 ? 0 : nonanswer)
+  state.index = options.index ?? (attempt.mode !== 'study' ? readLocal(cursorKey, nonanswer < 0 ? 0 : nonanswer)
     : nonanswer < 0 ? attempt.size - 1 : nonanswer);
   state.index = Math.max(0, Math.min(attempt.size - 1, state.index));
   const flags = readLocal('cat-flags-' + attempt.id, []);
@@ -580,6 +621,19 @@ function studySetup(config) {
     </form>`);
 }
 
+function freeSetup(category) {
+  const topics = state.topics.filter(item => item.category === category);
+  const size = Math.min(state.activity.maxStudyQuestions, studyQuestionCount(category));
+  openDialog(`Latihan Bebas ${category}`, `
+    <p>Hingga ${size} soal. Pilih nomor mana saja saat mengerjakan. Jawaban tersimpan setelah diperiksa.</p>
+    <form id="free-form" data-category="${category}">
+      <label>Topik<select name="topic"><option value="">Campuran ${category}</option>
+        ${topics.map(({ topic, count }) => `<option value="${esc(topic)}">${esc(topic)} (${count} soal)</option>`).join('')}
+      </select></label>
+      <div class="dialog-actions">${button('close', 'Batal', { variant: 'secondary' })}<button class="btn primary" type="submit">Mulai latihan ${icon('arrow', 18)}</button></div>
+    </form>`);
+}
+
 function questionEditor(item) {
   const weights = item?.weights || [5, 4, 3, 2, 1];
   openDialog(item ? 'Edit soal' : 'Tambah soal', `<form id="question-form" data-id="${esc(item?.id)}">
@@ -651,7 +705,7 @@ function paintClocks() {
 setInterval(async () => {
   paintClocks();
   const attempt = state.attempt;
-  if (!attempt || attempt.finished || attempt.mode !== 'cat' || expiryRequested || busy
+  if (!attempt || attempt.finished || !isTimed(attempt) || expiryRequested || busy
       || Date.now() + state.skew < attempt.deadline) return;
   expiryRequested = true;
   try {
@@ -735,6 +789,13 @@ const actions = {
     </form>`),
   'cat-setup': () => confirmDialog('Mulai simulasi CAT?', 'Hitung mundur 100 menit dimulai segera. Kamu dapat kembali ke sesi ini kapan saja sebelum waktunya habis.', 'cat-start', 'Mulai sekarang'),
   'cat-start': () => start({ mode: 'cat' }),
+  'subtest-setup'(category) {
+    const minutes = state.activity.subtestMinutes[category];
+    confirmDialog(`Mulai subtes ${category}?`, `${info[category].count} soal dalam ${minutes} menit. Waktu mulai berjalan setelah subtes dibuka dan tetap berjalan saat halaman ditutup.`,
+      'subtest-start', 'Mulai subtes', category);
+  },
+  'subtest-start': category => start({ mode: 'subtest', category }),
+  'free-setup': category => freeSetup(category),
   'cat-history-filter'(category) {
     state.catCategory = category;
     history.replaceState(null, '', '#riwayat' + categoryQuery(category));
@@ -753,6 +814,7 @@ const actions = {
     const index = Number(value);
     if (index < 0 || index >= state.attempt.size) return;
     state.index = index;
+    if (state.attempt.mode === 'free') state.choice = null;
     state.palette = false;
     storeLocal('cat-index-' + state.attempt.id, index);
     render();
@@ -767,7 +829,7 @@ const actions = {
   },
   async choice(value) {
     const choice = Number(value);
-    if (state.attempt.mode === 'cat') return mutateSession('answer', { index: state.index, choice }, `[data-action="choice"][data-value="${choice}"]`);
+    if (isTimed(state.attempt)) return mutateSession('answer', { index: state.index, choice }, `[data-action="choice"][data-value="${choice}"]`);
     state.choice = choice;
     document.querySelectorAll('[data-action="choice"]').forEach(option => {
       const selected = Number(option.dataset.value) === choice;
@@ -848,12 +910,13 @@ document.addEventListener('click', event => {
 
 document.addEventListener('submit', event => {
   const form = event.target;
-  if (!['login-form', 'study-form', 'study-settings-form', 'question-form', 'import-form'].includes(form.id)) return;
+  if (!['login-form', 'study-form', 'free-form', 'study-settings-form', 'question-form', 'import-form'].includes(form.id)) return;
   event.preventDefault();
   const data = new FormData(form);
   perform(event.submitter, async () => {
     if (form.id === 'login-form') return handleAuth(api('/login', Object.fromEntries(data)));
     if (form.id === 'study-form') return start({ ...JSON.parse(form.dataset.config), mode: 'study', showTotal: data.has('showTotal') });
+    if (form.id === 'free-form') return start({ mode: 'free', category: form.dataset.category, topic: data.get('topic') });
     if (form.id === 'study-settings-form') {
       const { maxStudyQuestions } = await api('/admin/study-settings', { maxStudyQuestions: Number(data.get('maxStudyQuestions')) }, 'PATCH');
       state.maxStudyQuestions = maxStudyQuestions;
