@@ -1,0 +1,687 @@
+{
+  "questions": [
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Dalam hal kegentingan yang memaksa, peraturan pemerintah pengganti undang-undang ditetapkan oleh siapa?",
+      "options": [
+        "Presiden",
+        "Menteri yang membidangi persoalannya",
+        "Mahkamah Agung",
+        "Majelis Permusyawaratan Rakyat",
+        "Dewan Perwakilan Rakyat"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 22 ayat 1 memberi kewenangan penetapan Perppu kepada Presiden.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Bagaimana ketua serta wakil ketua Mahkamah Konstitusi dipilih menurut Pasal 24C ayat 4?",
+      "options": [
+        "Oleh Presiden tanpa pemilihan internal",
+        "Dari dan oleh hakim konstitusi",
+        "Bergilir otomatis mengikuti usia hakim",
+        "Oleh MPR dari calon yang diajukan MA",
+        "Oleh DPR dari calon yang diajukan Presiden"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pemilihan pimpinan dilakukan oleh dan dari anggota hakim konstitusi.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Penentuan tanggung jawab negara atas penyediaan fasilitas kesehatan dan fasilitas pelayanan umum yang layak diatur dalam …",
+      "options": [
+        "Pasal 22B",
+        "Pasal 30 ayat 3",
+        "Pasal 34 ayat 3",
+        "Pasal 35",
+        "Pasal 36C"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 34 ayat 3 memuat tanggung jawab fasilitas tersebut.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Bahasa Indonesia",
+      "source": "2026",
+      "prompt": "Pilih kalimat yang efektif untuk notulensi rapat.",
+      "options": [
+        "Kelengkapan itu diperlukan baik untuk pegawai tetap tetapi untuk tenaga kontrak.",
+        "Kelengkapan itu diperlukan baik untuk pegawai tetap maupun untuk tenaga kontrak.",
+        "Kelengkapan itu diperlukan baik untuk pegawai tetap atau untuk tenaga kontrak.",
+        "Kelengkapan itu diperlukan baik pegawai tetap lalu tenaga kontrak.",
+        "Kelengkapan itu diperlukan untuk baik pegawai tetap melainkan tenaga kontrak."
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata penghubung korelatif baik berpasangan dengan maupun.",
+      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/"
+    },
+    {
+      "category": "TWK",
+      "topic": "Bela negara",
+      "source": "2026",
+      "prompt": "Di lereng yang rawan longsor, kebutuhan bantuan sedang dihitung setelah jalanan licin setelah hujan. Apa yang paling tepat dinilai lebih dahulu?",
+      "options": [
+        "Kemampuan komunitas mengambil foto kegiatan",
+        "Luas wilayah yang paling mudah didatangi",
+        "Kebutuhan dan risiko nyata, khususnya warga yang rumahnya dekat lereng, sebelum menentukan alokasi",
+        "Urutan penyumbang terbesar",
+        "Jumlah dukungan pada unggahan panitia"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Prioritas berbasis risiko membantu melindungi pihak yang paling memerlukan bantuan.",
+      "referenceUrl": "https://peraturan.bpk.go.id/Details/123685/uu-no-23-tahun-2019"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Pada pemberian amnesti, dari siapa Presiden harus memperhatikan pertimbangan menurut Pasal 14 ayat 2?",
+      "options": [
+        "Mahkamah Agung",
+        "Dewan Perwakilan Rakyat",
+        "Mahkamah Konstitusi",
+        "Majelis Permusyawaratan Rakyat",
+        "Dewan Perwakilan Daerah"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Untuk amnesti dan abolisi, pertimbangannya berasal dari DPR.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "UU di sektor pelayanan hendak memuat hak memperoleh jaminan dan kepastian hukum yang adil. Pasal 28D menyediakan dasar itu pada ayat …",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "Tidak ada ayat yang relevan",
+        "4"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 28D ayat 1 mengatur pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Usul perubahan naskah UUD telah dijadwalkan. Ambang kehadiran untuk sidang perubahan menurut Pasal 37 ayat 3 ialah …",
+      "options": [
+        "Tepat setengah dari anggota MPR",
+        "Dua pertiga dari anggota DPR saja",
+        "Sepertiga dari anggota yang hadir di gedung",
+        "Seluruh anggota DPD tanpa DPR",
+        "Sekurang-kurangnya dua pertiga dari jumlah anggota MPR"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Kuorum sidang perubahan dihitung dari jumlah anggota MPR.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Nasionalisme",
+      "source": "2026",
+      "prompt": "Apa bukti keberhasilan yang paling mencerminkan nasionalisme dalam evaluasi akhir pameran kerajinan sungai?",
+      "options": [
+        "Angka unggahan promosi melampaui tahun lalu",
+        "Dokumen program memakai nama nasional lebih sering",
+        "Peserta mengikuti acara pembukaan sangat tertib",
+        "Daerah yang berpartisipasi membuat kerja sama lanjutan dan dapat menjelaskan sumbangan satu sama lain",
+        "Jumlah spanduk yang dipasang meningkat"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Nasionalisme dalam konteks ini tampak dari hubungan nyata dan pengakuan terhadap kerja lintas daerah.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Pemerintah hendak menerima penempatan duta negara lain. Dalam penerimaan itu Presiden memperhatikan pertimbangan siapa?",
+      "options": [
+        "Ketua Mahkamah Agung",
+        "Badan Pemeriksa Keuangan",
+        "Dewan Perwakilan Rakyat",
+        "Komisi Pemilihan Umum",
+        "Dewan Perwakilan Daerah"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 13 ayat 3 mengatur pertimbangan DPR pada penerimaan penempatan duta negara lain.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Menurut UUD, siapa menetapkan hakim agung setelah calon disetujui DPR?",
+      "options": [
+        "Ketua Mahkamah Agung",
+        "Ketua Mahkamah Konstitusi",
+        "Presiden",
+        "Ketua DPR",
+        "Ketua Komisi Yudisial"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 24A ayat 3 membedakan pengusulan KY, persetujuan DPR, dan penetapan Presiden.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Cabang produksi yang penting bagi negara dan menguasai hajat hidup orang banyak diatur pada Pasal 33 ayat 2. Siapa yang menguasainya menurut rumusan pasal?",
+      "options": [
+        "Pemegang lisensi pertama",
+        "Pemegang saham terbesar",
+        "Pemerintah kota tempat usaha berdiri",
+        "Perusahaan asing mitra pemerintah",
+        "Negara"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Pasal 33 ayat 2 menggunakan konsep penguasaan oleh negara bagi cabang produksi tersebut.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Apa lambang yang berada pada perisai Garuda untuk sila Persatuan Indonesia?",
+      "options": [
+        "Pohon beringin",
+        "Bintang",
+        "Kepala banteng",
+        "Rantai",
+        "Padi dan kapas"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pohon beringin melambangkan sila Persatuan Indonesia.",
+      "referenceUrl": "https://peraturan.bpk.go.id/Details/38661/uu-no-24-tahun-2009"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Dalam proses pemakzulan, lembaga mana yang memutuskan usul DPR setelah tahapan konstitusionalnya dipenuhi?",
+      "options": [
+        "Komisi Yudisial",
+        "Mahkamah Agung",
+        "Majelis Permusyawaratan Rakyat",
+        "Mahkamah Konstitusi",
+        "Dewan Perwakilan Daerah"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 3 dan Pasal 7B membedakan putusan MPR tentang usul pemberhentian dari pemeriksaan pendapat DPR oleh MK.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Lembaga yang bebas dan mandiri untuk memeriksa pengelolaan serta tanggung jawab keuangan negara adalah …",
+      "options": [
+        "Dewan Pertimbangan Presiden",
+        "Badan Pemeriksa Keuangan",
+        "Mahkamah Konstitusi",
+        "Komisi Yudisial",
+        "Komisi Pemilihan Umum"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kedudukan tersebut ditetapkan dalam Pasal 23E ayat 1.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Menurut Pasal 34 ayat 2, negara mengembangkan sistem apa bagi seluruh rakyat?",
+      "options": [
+        "Pengangkatan jabatan politik",
+        "Kompetisi antarprovinsi",
+        "Audit sukarela",
+        "Jaminan sosial",
+        "Hak veto pemilu"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pasal 34 ayat 2 menyebut pengembangan jaminan sosial untuk seluruh rakyat serta pemberdayaan yang lemah.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Nasionalisme",
+      "source": "2026",
+      "prompt": "Laporan program cerita pasar tua menampilkan perubahan berdasarkan prasasti bangunan dan cerita para pedagang. Daerah yang kontribusinya kecil ingin tetap diakui. Apa pilihan yang paling tepat?",
+      "options": [
+        "Gunakan ukuran yang dapat dibandingkan dan beri pengakuan atas sumbangan yang terverifikasi",
+        "Tampilkan hanya wilayah dengan hasil terbesar",
+        "Simpan kontribusi kecil pada dokumen internal saja",
+        "Samakan angka kontribusi agar terlihat setara",
+        "Ganti ukuran keberhasilan dengan jumlah unggahan"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pengakuan yang berbasis bukti menghormati peran berbagai daerah dengan adil.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Lantai ruang di posko Muncar berbentuk persegi panjang 10 m × 8 m. Berapa ubin persegi sisi 50 cm yang diperlukan bila tidak ada celah dan ubin tidak dipotong?",
+      "options": [
+        "320",
+        "400",
+        "80",
+        "4.000",
+        "240"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Luas lantai 80 m² = 800.000 cm². Luas ubin 2500 cm²; hasil bagi 320.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Dari 65 responden gedung latihan Tarakan, 29 memakai meja A dan 22 memakai meja B. 10 responden memakai keduanya. Berapa responden tidak memakai A maupun B?",
+      "options": [
+        "41",
+        "36",
+        "24",
+        "10",
+        "14"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlah yang memakai paling sedikit satu meja 29+22−10=41. Sisanya 24.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Pada peta fasilitas gudang Ambarawa, panjang lintasan adalah 8 cm pada skala 1:4000. Berapa panjang sebenarnya dalam meter?",
+      "options": [
+        "280",
+        "32.000",
+        "360",
+        "320",
+        "32"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Satu sentimeter mewakili 4000 cm atau 40 meter. Untuk 8 cm, panjangnya 320 meter.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Kendaraan terminal Wates melaju 4 jam pada 56 km/jam dan 8 jam pada 68 km/jam. Berapa laju rata-rata seluruh perjalanan dalam km/jam?",
+      "options": [
+        "62",
+        "68",
+        "64",
+        "56",
+        "65"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Total jarak 768 km dibagi total waktu 12 jam memberikan 64 km/jam.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Resensi : buku :: ulasan kinerja : …",
+      "options": [
+        "teks undangan",
+        "hasil pekerjaan",
+        "harga produk",
+        "ruang kantor",
+        "daftar jam makan"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keduanya merupakan telaah atas objek yang sesuai dengan tujuan ulasannya.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Serial figural",
+      "source": "2026",
+      "prompt": "Pola 3 × 3 memakai dua operasi secara bergiliran. Di mana bulatan dan belah ketupat berada sesudah panel keempat?",
+      "options": [
+        "Bulat di 2.2, 2.3, 3.1; belah ketupat di 3.3 (baris.kolom)",
+        "Bulat di 1.3, 2.1, 2.2; belah ketupat di 1.1 (baris.kolom)",
+        "Bulat di 1.2, 2.2, 3.1; belah ketupat di 1.1 (baris.kolom)",
+        "Bulat di 1.1, 2.2, 2.3; belah ketupat di 1.3 (baris.kolom)",
+        "Bulat di 1.2, 2.2, 3.3; belah ketupat di 1.3 (baris.kolom)"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Dua perubahan bergantian: rotasi 180°, lalu pencerminan terhadap garis tegak. Langkah keempat memakai aturan kedua. Jawabannya E.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf",
+      "imagePath": "/figural/skd2000-024.png"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Narasumber : keterangan :: saksi : …",
+      "options": [
+        "kesaksian",
+        "vonis",
+        "putusan",
+        "sanksi",
+        "dakwaan"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kedua orang memberikan jenis informasi yang sesuai perannya.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Renovasi : memperbaiki bangunan :: restorasi arsip : …",
+      "options": [
+        "memindahkan koleksi tanpa perawatan",
+        "membandingkan isi dua peta",
+        "mengembalikan kondisi dokumen yang rusak",
+        "menebak penulis naskah",
+        "mengganti arsip dengan laporan baru"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasangan mengaitkan jenis tindakan perawatan dengan objek dan tujuannya.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Pohon keputusan : cabang :: garis waktu : …",
+      "options": [
+        "pengukuran massa",
+        "hasanah istilah",
+        "ruang tampung",
+        "tonggak peristiwa",
+        "data tanpa urutan"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Bagian yang digunakan untuk menyusun representasi tersebut adalah cabang dan tonggak waktu.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Seruling : tiupan :: biola : …",
+      "options": [
+        "tekanan tombol tanpa gesek",
+        "guncangan",
+        "gesekan",
+        "aliran udara",
+        "ketukan"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Relasinya alat musik dan cara menghasilkan bunyi dalam permainan lazim.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Oksigen : respirasi :: cahaya : …",
+      "options": [
+        "fotosintesis",
+        "pembusukan",
+        "penguapan",
+        "transpirasi",
+        "fermentasi"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keduanya berhubungan dengan kebutuhan utama proses biologis yang disebut.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TKP",
+      "topic": "Sosial budaya",
+      "source": "2026",
+      "prompt": "Seorang anggota moderator dan perwakilan peserta menawarkan menafsirkan seluruh pandangan peserta dari wilayah dengan gaya bicara berbeda seorang diri. Apa yang Anda lakukan?",
+      "options": [
+        "Pilih bagian pandangan yang paling sesuai asumsi panitia",
+        "Gunakan keterangannya sebagai awal dan tawarkan kesempatan koreksi",
+        "Tambahkan catatan bahwa informasinya berasal dari satu pihak",
+        "Mintakan suara dari lebih dari satu pihak dan tandai perbedaan yang belum terwakili",
+        "Anggap satu wakil cukup tanpa pemeriksaan"
+      ],
+      "weights": [
+        1,
+        4,
+        3,
+        5,
+        2
+      ],
+      "explanation": "Melibatkan beberapa suara menghindari anggapan bahwa kelompok memiliki satu pandangan yang seragam. Dalam kasus kegiatan dialog bangsa, respons berbobot 5 adalah: mintakan suara dari lebih dari satu pihak dan tandai perbedaan yang belum terwakili.",
+      "referenceUrl": "https://www.bkn.go.id/storage/2022/10/SURAT-EDARAN-KEPALA-BKN-NOMOR-14-TAHUN-2022-TENTANG-NILAI-NILAI-CORE-VALUES-ASN-BERAKHLAK-DAN-PERWUJUDAN-PERILAKU-INSAN-BKN-DI-LINGKUNGAN-BADAN-KEPEGAWAIAN-NEGARA.pdf"
+    },
+    {
+      "category": "TKP",
+      "topic": "Anti radikalisme",
+      "source": "2026",
+      "prompt": "Program diskusi grup alumni daring hendak mengevaluasi pencegahan prasangka. Indikator mana yang tepat?",
+      "options": [
+        "Daftar peserta yang diduga dari kelompok berisiko",
+        "Jumlah latihan dialog yang terlaksana dan tanggapan umum peserta",
+        "Banyaknya poster tentang toleransi yang tersebar",
+        "Persentase peserta yang menyatakan pandangan seragam",
+        "Peserta makin mampu memeriksa klaim dan menangani perbedaan dengan damai dalam evaluasi sukarela"
+      ],
+      "weights": [
+        2,
+        4,
+        3,
+        1,
+        5
+      ],
+      "explanation": "Evaluasi menilai keterampilan dan perilaku, dengan tetap menghormati privasi serta kebebasan pandangan. Dalam kasus grup alumni daring, respons berbobot 5 adalah: peserta makin mampu memeriksa klaim dan menangani perbedaan dengan damai dalam evaluasi sukarela.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TKP",
+      "topic": "Teknologi informasi",
+      "source": "2026",
+      "prompt": "Sebelum merilis perubahan aplikasi pencocokan jadwal hakim, diketahui bahwa jadwal diubah oleh beberapa satuan kerja. Tindakan pengujian terbaik?",
+      "options": [
+        "Uji kondisi itu pada alur nyata, siapkan rencana pemulihan, dan rilis bertahap jika pemeriksaan lulus",
+        "Rilis saat sepi dan siapkan kanal laporan",
+        "Rilis bersamaan tanpa memeriksa variasi penggunaan",
+        "Uji fungsi utama serta pertahankan versi stabil sebagai cadangan",
+        "Hapus versi lama sebelum uji penggantinya"
+      ],
+      "weights": [
+        5,
+        3,
+        2,
+        4,
+        1
+      ],
+      "explanation": "Rilis bertahap dan rencana pemulihan membatasi dampak kegagalan. Dalam kasus aplikasi pencocokan jadwal hakim, respons berbobot 5 adalah: uji kondisi itu pada alur nyata, siapkan rencana pemulihan, dan rilis bertahap jika pemeriksaan lulus.",
+      "referenceUrl": "https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022"
+    }
+  ]
+}

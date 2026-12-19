@@ -1,0 +1,753 @@
+{
+  "questions": [
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Setelah DPR menyetujui rancangan biasa bersama Presiden, pihak mana yang mengesahkan rancangan tersebut sebagai undang-undang pada tahap normal?",
+      "options": [
+        "Presiden",
+        "Ketua DPD",
+        "Ketua Mahkamah Agung",
+        "Ketua DPR",
+        "Menteri Sekretaris Negara"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 20 ayat 4 menempatkan pengesahan pada Presiden.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Untuk RUU yang berkaitan dengan pajak, pendidikan, dan agama, apa salah satu peran DPD yang diatur Pasal 22D ayat 2?",
+      "options": [
+        "Mengundangkan RUU dalam lembaran negara",
+        "Mengesahkan RUU menggantikan Presiden",
+        "Memberi pertimbangan kepada DPR",
+        "Menentukan sendiri penerimaan negara",
+        "Menyatakan RUU bertentangan dengan UUD"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "DPD memiliki fungsi pertimbangan dalam kategori RUU yang disebutkan.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Kelompok mahasiswa menyusun materi mengenai kebebasan berserikat, berkumpul, dan mengeluarkan pendapat. Ketentuan paling langsung adalah …",
+      "options": [
+        "Pasal 29 ayat 1",
+        "Pasal 31 ayat 5",
+        "Pasal 23A",
+        "Pasal 27 ayat 3",
+        "Pasal 28E ayat 3"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Pasal 28E ayat 3 mencakup tiga kebebasan tersebut.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Apakah fungsi Bahasa Indonesia sebagai bahasa resmi negara yang dicontohkan dalam UU Nomor 24 Tahun 2009?",
+      "options": [
+        "Pengganti semua komunikasi antarnegara",
+        "Pengganti nama tempat berbahasa daerah tanpa pengecualian",
+        "Bahasa wajib bagi seluruh lagu daerah",
+        "Bahasa tunggal untuk semua obrolan keluarga",
+        "Bahasa pengantar pendidikan nasional"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "UU mengatur fungsi bahasa pengantar pendidikan dalam ranah resmi.",
+      "referenceUrl": "https://peraturan.bpk.go.id/Details/38661/uu-no-24-tahun-2009"
+    },
+    {
+      "category": "TWK",
+      "topic": "Bahasa Indonesia",
+      "source": "2026",
+      "prompt": "Aminah dan Sita membahas majalah kesehatan bernama Kabar Gizi. Dalam naskah cetak, unsur mana yang semestinya dicetak miring karena menjadi nama publikasi?",
+      "options": [
+        "majalah kesehatan",
+        "Sita",
+        "membahas",
+        "Kabar Gizi",
+        "Aminah"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Nama media yang dikutip dalam tulisan, seperti majalah, surat kabar, atau jurnal, ditulis dengan huruf miring.",
+      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-huruf/huruf-miring/"
+    },
+    {
+      "category": "TWK",
+      "topic": "Bela negara",
+      "source": "2026",
+      "prompt": "Seorang warga menawarkan pendataan sukarela untuk membantu penumpang yang perlu bantuan mobilitas. Bentuk partisipasi mana yang sesuai asas perlindungan?",
+      "options": [
+        "Publikasikan nama lengkap agar bantuan cepat datang",
+        "Gunakan daftar sementara dan minta persetujuan sebelum membagi",
+        "Catat kebutuhan umum tanpa membuat daftar individu",
+        "Pakai ulang data penghuni untuk pesan promosi",
+        "Koordinasikan tujuan dengan otoritas pelabuhan dan catat hanya kebutuhan yang relevan melalui kanal terbatas"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Pendataan yang tepat membantu pelayanan sambil menjaga hak warga.",
+      "referenceUrl": "https://peraturan.bpk.go.id/Details/123685/uu-no-23-tahun-2019"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Apa nasib Perppu yang tidak mendapat persetujuan DPR menurut Pasal 22 ayat 3?",
+      "options": [
+        "Langsung berstatus undang-undang",
+        "Harus dicabut",
+        "Menjadi keputusan menteri",
+        "Berlaku untuk satu periode berikutnya",
+        "Disahkan oleh DPD"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perppu yang tidak mendapat persetujuan DPR harus dicabut.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Hak mencari dan menyampaikan informasi melalui saluran yang tersedia paling langsung tercantum dalam …",
+      "options": [
+        "Pasal 23C",
+        "Pasal 35",
+        "Pasal 28F",
+        "Pasal 25A",
+        "Pasal 28D ayat 2"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 28F mengatur komunikasi dan hak atas informasi.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Apa makna kalimat awal alinea pertama Pembukaan UUD bagi penilaian terhadap kolonialisme?",
+      "options": [
+        "Hak kemerdekaan tidak berkaitan dengan keadilan",
+        "Kemerdekaan hanya hak negara dengan wilayah luas",
+        "Penjajahan dapat dibenarkan bila menguntungkan ekonomi",
+        "Kemerdekaan merupakan hak bangsa-bangsa sehingga penjajahan harus dihapuskan",
+        "Pembebasan hanya dapat didasarkan keputusan negara lain"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Alinea pertama menilai penjajahan bertentangan dengan perikemanusiaan dan perikeadilan.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Integritas",
+      "source": "2026",
+      "prompt": "Mitra pemasok suku cadang mengirim bukti tambahan setelah batas penilaian. Apa penerapan integritas yang tepat?",
+      "options": [
+        "Konfirmasi aturan pengecualian kepada pengawas sebelum menindaklanjuti",
+        "Tambahkan penilaian khusus karena mitra sudah lama bekerja sama",
+        "Gunakan ketentuan yang sama untuk semua, catat waktu penerimaan, dan jelaskan keputusan",
+        "Simpan bukti sebagai catatan tanpa memberi tahu pengirim",
+        "Ubah waktu penerimaan agar penilaian bisa lanjut"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ketentuan tenggat dan perlakuan setara mencegah pemberian keuntungan sepihak.",
+      "referenceUrl": "https://bpsdm.kemenkum.go.id/artikel-bpsdm/kode-etik-dan-kode-perilaku-pegawai-asn-kemenkum"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "DPR diminta memeriksa program pemerintah. Dalam Pasal 20A, fungsi mana yang digunakan untuk menilai pelaksanaan program?",
+      "options": [
+        "Yudisial",
+        "Legislasi",
+        "Audit eksternal",
+        "Pengawasan",
+        "Anggaran"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pengawasan berfokus pada pelaksanaan, sedangkan legislasi dan anggaran memiliki fungsi lain.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Perlakuan layak serta imbalan yang adil di dalam hubungan kerja paling langsung diatur dalam …",
+      "options": [
+        "Pasal 28D ayat 4",
+        "Pasal 28D ayat 2",
+        "Pasal 36C",
+        "Pasal 31 ayat 2",
+        "Pasal 23F ayat 2"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 28D ayat 2 memberi hak bekerja dan memperoleh imbalan serta perlakuan yang adil dan layak.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Satu perubahan pasal dibahas melalui sidang yang memenuhi kuorum. Ambang persetujuan putusannya menurut Pasal 37 ayat 4 adalah …",
+      "options": [
+        "Dua puluh persen dari jumlah anggota DPR",
+        "Tiga perempat anggota DPD saja",
+        "Sekurang-kurangnya 50 persen ditambah satu anggota dari seluruh anggota MPR",
+        "Sepertiga anggota dari seluruh MPR",
+        "Tepat setengah anggota yang hadir"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ambang suara dihitung terhadap seluruh anggota MPR.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Bahasa Indonesia",
+      "source": "2026",
+      "prompt": "Pada laporan klinik, penyunting memilih bentuk baku untuk kata yang selama ini ditulis “praktek”. Mana pilihannya?",
+      "options": [
+        "praktek",
+        "praktikh",
+        "praktiek",
+        "prakti",
+        "praktik"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Dalam ragam baku, bentuk yang digunakan adalah praktik.",
+      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Seorang kepala negara ingin membekukan DPR. Ketentuan yang secara khusus menjawab usulan ini adalah …",
+      "options": [
+        "Keputusan cukup mendapat dukungan separuh menteri",
+        "Presiden tidak dapat membekukan atau membubarkan DPR",
+        "Presiden dapat membekukan DPR saat rapat dianggap tidak efektif",
+        "DPR dibekukan sewaktu-waktu atas permintaan DPD",
+        "DPR dapat dibubarkan oleh Mahkamah Agung"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Larangan ini tertuang dalam Pasal 7C.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Dalam komposisi pengajuan sembilan hakim konstitusi, pembagian tiga usulan berasal dari kombinasi mana?",
+      "options": [
+        "Mahkamah Agung, DPR, dan Presiden",
+        "DPR, DPD, dan Komisi Yudisial",
+        "Mahkamah Agung, DPD, dan Presiden",
+        "Presiden, BPK, dan Komisi Yudisial",
+        "Majelis Permusyawaratan Rakyat, DPR, dan KPU"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 24C ayat 3 menentukan masing-masing tiga usulan dari MA, DPR, dan Presiden.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Bentuk negara manakah yang secara khusus tidak dapat diubah menurut Pasal 37 ayat 5?",
+      "options": [
+        "Desentralisasi keuangan melalui APBD",
+        "Jumlah provinsi yang berlaku saat ini",
+        "Sistem administrasi kota dan kabupaten",
+        "Susunan kementerian tertentu",
+        "Negara Kesatuan Republik Indonesia"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Pasal 37 ayat 5 melindungi bentuk NKRI dari perubahan melalui mekanisme itu.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Integritas",
+      "source": "2026",
+      "prompt": "Kesalahan pada konfirmasi penggunaan ruang menguntungkan pihak tertentu. Apa prinsip yang perlu dijalankan saat menjelaskan koreksi?",
+      "options": [
+        "Sisakan kesalahan bagi pihak yang telanjur diuntungkan",
+        "Perbaiki hanya selisih yang terbesar",
+        "Samarkan akibat koreksi dari peserta lain yang terdampak",
+        "Prioritaskan koreksi pihak yang sudah memprotes",
+        "Terapkan metode dan standar bukti yang sama kepada semua pihak terdampak"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Koreksi yang konsisten memastikan pihak terdampak diperlakukan setara.",
+      "referenceUrl": "https://bpsdm.kemenkum.go.id/artikel-bpsdm/kode-etik-dan-kode-perilaku-pegawai-asn-kemenkum"
+    },
+    {
+      "category": "TIU",
+      "topic": "Berhitung",
+      "source": "2026",
+      "prompt": "Setelah potongan 25%, harga satu bundel formulir untuk balai belajar Narmada adalah Rp240.000. Berapa harga sebelum potongan, dalam ribu rupiah?",
+      "options": [
+        "295",
+        "265",
+        "320",
+        "240",
+        "345"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Harga setelah potongan adalah 75% dari harga awal. Harga awal 240 × 100 ÷ 75 = 320 ribu.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Berhitung",
+      "source": "2026",
+      "prompt": "Pengingat posko Muncar dibuat pada Rabu. Tepat 73 hari sesudahnya, hari apakah pengingat berikutnya?",
+      "options": [
+        "Sabtu",
+        "Minggu",
+        "Rabu",
+        "Senin",
+        "Selasa"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "73 = 7 × 10 + 3. Geser 3 hari dari Rabu menjadi Sabtu.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Deret angka",
+      "source": "2026",
+      "prompt": "Suatu tabel memakai kuadrat nomor urut, dikalikan dengan bilangan tetap, lalu ditambah bilangan tetap. Suku pertama sampai keempat adalah 19, 37, 67, 109. Berapa suku ke-12?",
+      "options": [
+        "85",
+        "877",
+        "883",
+        "739",
+        "864"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Selisih suku kedua terhadap pertama adalah tiga kali koefisien, sehingga koefisien 6. Konstanta 13. Suku ke-12 = 6 × 12² + 13 = 877.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Berhitung",
+      "source": "2026",
+      "prompt": "Kode tempat penyimpanan di sekolah laut Labuan menggunakan 5 bilangan bulat berurutan yang jumlahnya 165. Apa kode terbesar dalam kelompok itu?",
+      "options": [
+        "35",
+        "38",
+        "33",
+        "31",
+        "34"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bilangan tengah 165/5=33; kode terbesar 2 lebih besar dari bilangan tengah.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Koleksi : katalog :: buku ilmiah : …",
+      "options": [
+        "ilustrasi sampul",
+        "lembar kosong",
+        "indeks",
+        "tanda tangan penulis",
+        "nomor telepon"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Katalog membantu pencarian dalam koleksi, indeks membantu pencarian topik di dalam buku.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Silogisme",
+      "source": "2026",
+      "prompt": "Catatan kebun riset Lombok menunjukkan tidak semua tumbuhan kebun termasuk tanaman bersertifikat. Apa pernyataan yang setara secara logis?",
+      "options": [
+        "Seluruh tumbuhan kebun tidak termasuk tanaman bersertifikat.",
+        "Tidak ada tumbuhan kebun di kebun riset Lombok.",
+        "Sedikitnya satu tumbuhan kebun tidak termasuk tanaman bersertifikat.",
+        "Setiap tanaman bersertifikat termasuk tumbuhan kebun.",
+        "Tidak ada tanaman bersertifikat di kebun riset Lombok."
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Negasi dari “semua tumbuhan kebun termasuk tanaman bersertifikat” berarti ada sedikitnya satu pengecualian, bukan berarti semuanya dikecualikan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Ketidaksamaan figural",
+      "source": "2026",
+      "prompt": "Empat pilihan mengikuti satu aturan. Mana pilihan yang tidak mendukung aturan itu? Amati simetri pada kisi.",
+      "options": [
+        "Bulat di 1.1, 2.3, 3.1; belah ketupat di 2.2 (baris.kolom)",
+        "Bulat di 1.2, 2.2, 2.3; belah ketupat di 3.2 (baris.kolom)",
+        "Bulat di 1.1, 2.3, 3.1; belah ketupat di 2.1 (baris.kolom)",
+        "Bulat di 1.2, 2.1, 3.2; belah ketupat di 2.2 (baris.kolom)",
+        "Bulat di 1.1, 2.2, 3.1; belah ketupat di 2.1 (baris.kolom)"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Empat kartu tetap sama bila dilipat pada sumbu mendatar melalui tengah, dengan belah ketupat berada di sumbu dan bulatan saling bercermin. Kartu pengecualian tidak memiliki simetri itu. Jawabannya B.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf",
+      "imagePath": "/figural/skd2000-068.png"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Wajan : kompor :: periuk : …",
+      "options": [
+        "rak bumbu",
+        "nampan saji",
+        "serbet",
+        "alas piring",
+        "sumber panas"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Hubungan wadah memasak dan komponen yang memberikan panas.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Bendung : mengatur aliran air :: pintu putar : …",
+      "options": [
+        "mengatur aliran orang",
+        "mencatat arah angin",
+        "memperkuat arus listrik",
+        "mempercepat cahaya",
+        "mengubah bentuk air"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keduanya membantu mengatur arus yang melewati suatu jalur.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Impor : arus masuk :: ekspor : …",
+      "options": [
+        "jual beli lokal",
+        "penyimpanan internal",
+        "arus ganda",
+        "pembagian stok",
+        "arus keluar"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Hubungannya kegiatan perdagangan dan arah perpindahan barang.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Arkeolog : artefak :: paleontolog : …",
+      "options": [
+        "fosil",
+        "karya drama",
+        "uang logam baru",
+        "naskah notula",
+        "data suhu harian"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keduanya profesi ilmiah dan objek yang lazim dipelajari.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Termos : mempertahankan suhu :: pelindung layar : …",
+      "options": [
+        "mengurangi risiko goresan",
+        "menambah suara perangkat",
+        "mempercepat pengisian baterai",
+        "mereset aplikasi",
+        "memperkuat sinyal ponsel"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kedua benda memberikan jenis perlindungan tertentu terhadap kondisi yang dipertahankan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TKP",
+      "topic": "Pelayanan publik",
+      "source": "2026",
+      "prompt": "Pengumuman loket kartu perjalanan dipahami berbeda oleh beberapa pekerja giliran malam. Umpan balik mana yang perlu diutamakan?",
+      "options": [
+        "Minta pengguna menjelaskan bagian yang membingungkan dan uji ulang petunjuk setelah diperbaiki",
+        "Buang keluhan karena dianggap tidak mewakili pemohon lain",
+        "Tambahkan petunjuk panjang tanpa menguji pemahaman",
+        "Minta warga membaca ulang dokumen lama sampai mengerti",
+        "Tawarkan ringkasan petunjuk dan kumpulkan pertanyaan umum"
+      ],
+      "weights": [
+        5,
+        1,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Uji pemahaman menunjukkan apakah perubahan informasi benar-benar membantu. Dalam kasus loket kartu perjalanan, respons berbobot 5 adalah: minta pengguna menjelaskan bagian yang membingungkan dan uji ulang petunjuk setelah diperbaiki.",
+      "referenceUrl": "https://jdih.komdigi.go.id/index.php/produk_hukum/view/id/147/t/undangundang%20nomor%2025%20tahun%202009%20tanggal%2018%20juli%202009"
+    },
+    {
+      "category": "TKP",
+      "topic": "Teknologi informasi",
+      "source": "2026",
+      "prompt": "Sistem aplikasi pencocokan jadwal hakim meminta semua petugas masuk dengan satu akun bersama. Alternatif administrasi yang lebih tepat?",
+      "options": [
+        "Putar sandi bulanan tetapi selalu bagikan ke semua petugas",
+        "Catat pemakaian akun bersama secara sementara",
+        "Taruh sandi di dokumen umum agar mudah diingat",
+        "Gunakan akun per petugas dengan tingkat akses sesuai tugas dan proses pemberhentian akses",
+        "Ajukan pemisahan akun untuk peran yang paling sensitif terlebih dahulu"
+      ],
+      "weights": [
+        2,
+        3,
+        1,
+        5,
+        4
+      ],
+      "explanation": "Akun individual mendukung jejak aktivitas dan akses berdasarkan tanggung jawab. Dalam kasus aplikasi pencocokan jadwal hakim, respons berbobot 5 adalah: gunakan akun per petugas dengan tingkat akses sesuai tugas dan proses pemberhentian akses.",
+      "referenceUrl": "https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022"
+    },
+    {
+      "category": "TKP",
+      "topic": "Jejaring kerja",
+      "source": "2026",
+      "prompt": "Ketika jalur masuk dan keluar tidak boleh saling silang, pekerjaan pembuatan denah kunjungan tidak dapat lanjut sesuai jadwal. Apa tindakan koordinasi terbaik?",
+      "options": [
+        "Ajukan jadwal pengganti dan cek kapasitas kedua tim",
+        "Laporkan hambatan kepada koordinator dan tunggu penugasan",
+        "Tunda seluruh kegiatan tanpa memeriksa bagian yang masih mungkin",
+        "Pindahkan pekerjaan ke pihak lain tanpa diskusi",
+        "Bahas dampak dengan pengelola gedung dan pemandu acara, pilih keluaran minimum, dan susun ulang langkah yang masih bisa berjalan"
+      ],
+      "weights": [
+        4,
+        3,
+        2,
+        1,
+        5
+      ],
+      "explanation": "Koordinasi berbasis ketergantungan mengurangi dampak penundaan. Dalam kasus pembuatan denah kunjungan, respons berbobot 5 adalah: bahas dampak dengan pengelola gedung dan pemandu acara, pilih keluaran minimum, dan susun ulang langkah yang masih bisa berjalan.",
+      "referenceUrl": "https://apps-denpasar.bkn.go.id/kms/law:uu_nomor_20_tahun_2023"
+    },
+    {
+      "category": "TKP",
+      "topic": "Teknologi informasi",
+      "source": "2026",
+      "prompt": "Pembaruan sistem pelabelan inventaris museum berpotensi mengubah berkas yang terhubung ke kode benda. Persiapan pemulihan yang paling tepat?",
+      "options": [
+        "Ubah data terlebih dahulu dan baru cari salinan",
+        "Cadangkan data dan catat versi yang ingin dipulihkan",
+        "Simpan salinan di perangkat pribadi tanpa kendali akses",
+        "Ekspor data penting walaupun belum diuji",
+        "Uji salinan cadangan dan langkah pengembalian pada contoh terpisah sebelum perubahan"
+      ],
+      "weights": [
+        1,
+        4,
+        2,
+        3,
+        5
+      ],
+      "explanation": "Cadangan berguna ketika prosedur pemulihannya benar-benar dapat dijalankan. Dalam kasus sistem pelabelan inventaris museum, respons berbobot 5 adalah: uji salinan cadangan dan langkah pengembalian pada contoh terpisah sebelum perubahan.",
+      "referenceUrl": "https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022"
+    }
+  ]
+}

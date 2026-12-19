@@ -125,6 +125,21 @@ function parsedQuestion(row) {
   return { ...row, options: JSON.parse(row.options), weights: JSON.parse(row.weights) };
 }
 
+function questionKey({ category, prompt, image_path }) {
+  if (image_path) return `${category}:image:${image_path}`;
+  const text = prompt.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ').trim().replace(/[.!?]+$/u, '').trim();
+  return `${category}:text:${text}`;
+}
+
+function uniqueQuestions(rows) {
+  const unique = new Map();
+  for (const row of rows) {
+    const key = questionKey(row);
+    if (!unique.has(key)) unique.set(key, row);
+  }
+  return [...unique.values()];
+}
+
 function snapshot(row) {
   const { id, category, topic, source, prompt, options, weights, explanation, reference_url, image_path } = parsedQuestion(row);
   const indices = [0, 1, 2, 3, 4];
@@ -145,8 +160,8 @@ function mix(rows, size) {
 
 function chooseCat(rows, pack, rotating) {
   const ids = new Set(pack ? JSON.parse(pack.ids) : []);
-  const pool = shuffled(rows).sort((a, b) =>
-    (Number(ids.has(b.id)) - Number(ids.has(a.id))) * (rotating ? -1 : 1));
+  const pool = uniqueQuestions(shuffled(rows).sort((a, b) =>
+    (Number(ids.has(b.id)) - Number(ids.has(a.id))) * (rotating ? -1 : 1)));
   return categories.flatMap(category => {
     const available = pool.filter(row => row.category === category);
     if (available.length < format[category]) {
@@ -217,32 +232,86 @@ function publicAttempt(row) {
   return { ...summary, items, now: Date.now() };
 }
 
-async function startAttempt(db, user, input) {
-  if (input.mode !== 'cat' && input.mode !== 'study') throw new ApiError(400, 'Pilih mode latihan.');
-  const isCat = input.mode === 'cat';
-  const category = isCat ? null : input.category;
-  const topic = !isCat && typeof input.topic === 'string' && input.topic ? input.topic : null;
-  if (!isCat && !categories.includes(category)) throw new ApiError(400, 'Pilih materi latihan.');
-  if (isCat) {
-    await expire(db, user.role);
-    const active = await one(db, "SELECT * FROM attempts WHERE role = ? AND mode = 'cat' AND finished IS NULL", user.role);
-    if (active) return publicAttempt(active);
+async function studyTopics(db) {
+  const rows = await all(db, 'SELECT category, topic, prompt, image_path FROM questions WHERE active = 1 ORDER BY topic');
+  const topics = new Map();
+  const categoryCounts = new Map();
+  for (const row of rows) {
+    const { category, topic } = row;
+    const group = `${category}:${topic}`;
+    if (!topics.has(group)) topics.set(group, { category, topic, keys: new Set() });
+    if (!categoryCounts.has(category)) categoryCounts.set(category, new Set());
+    const key = questionKey(row);
+    topics.get(group).keys.add(key);
+    categoryCounts.get(category).add(key);
   }
-  const rows = isCat ? await all(db, 'SELECT * FROM questions WHERE active = 1')
-    : await all(db, 'SELECT * FROM questions WHERE active = 1 AND category = ? AND (? IS NULL OR topic = ?)', category, topic, topic);
+  return [...topics.values()].map(({ category, topic, keys }) =>
+    ({ category, topic, count: keys.size, categoryCount: categoryCounts.get(category).size }));
+}
+
+async function startStudy(db, user, input) {
+  const { category } = input;
+  if (!categories.includes(category)) throw new ApiError(400, 'Pilih materi latihan.');
+  const topic = typeof input.topic === 'string' && input.topic ? input.topic : null;
+  const [rows, settings] = await Promise.all([
+    all(db, 'SELECT * FROM questions WHERE active = 1 AND category = ? AND (? IS NULL OR topic = ?)', category, topic, topic),
+    studySettings(db),
+  ]);
   if (!rows.length) throw new ApiError(409, 'Belum ada soal aktif untuk materi ini.');
-  const selected = isCat ? chooseCat(rows, await one(db, 'SELECT * FROM cat_pack WHERE id = 1'), false)
-    : mix(shuffled(rows), Math.min((await studySettings(db)).maxStudyQuestions, rows.length));
-  const id = crypto.randomUUID();
+
+  const pool = uniqueQuestions(shuffled(rows));
+  const size = Math.min(settings.maxStudyQuestions, pool.length);
+  const historyFilter = "role = ? AND mode = 'study' AND category = ?";
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const history = await all(db, `SELECT j.value ->> '$.prompt' AS prompt,
+      j.value ->> '$.imagePath' AS image_path, COUNT(*) AS appearances, MAX(a.rowid) AS last_used
+      FROM attempts a, json_each(a.questions) j WHERE ${historyFilter}
+      GROUP BY prompt, image_path`, user.role, category);
+    const usage = new Map();
+    let latest = 0;
+    for (const item of history) {
+      const key = questionKey({ category, ...item });
+      const previous = usage.get(key);
+      usage.set(key, {
+        appearances: (previous?.appearances ?? 0) + item.appearances,
+        lastUsed: Math.max(previous?.lastUsed ?? 0, item.last_used),
+      });
+      latest = Math.max(latest, item.last_used);
+    }
+    const ranked = pool.map(row => ({ ...usage.get(questionKey(row)), row }));
+    const fewest = ranked.reduce((min, item) => Math.min(min, item.appearances ?? 0), Infinity);
+    const round = ranked.filter(item => (item.appearances ?? 0) === fewest);
+    const selected = fewest === 0
+      ? mix(round.map(item => item.row), Math.min(size, round.length))
+      : shuffled(round.sort((a, b) => a.lastUsed - b.lastUsed).slice(0, size).map(item => item.row));
+    const id = crypto.randomUUID();
+    // If another request created a session in this category, reselect with its questions in history.
+    const result = await run(db, `INSERT INTO attempts(id, role, mode, category, topic, show_total, questions, started)
+      SELECT ?, ?, 'study', ?, ?, ?, ?, ?
+      WHERE COALESCE((SELECT MAX(rowid) FROM attempts WHERE ${historyFilter}), 0) = ?`,
+    id, user.role, category, topic, Number(input.showTotal === true), JSON.stringify(selected.map(snapshot)), Date.now(),
+    user.role, category, latest);
+    if (result.meta.changes) return publicAttempt(await getAttempt(db, user, id));
+  }
+  throw new ApiError(409, 'Latihan baru saja dimulai. Coba lagi.');
+}
+
+async function startAttempt(db, user, input) {
+  if (input.mode === 'study') return startStudy(db, user, input);
+  if (input.mode !== 'cat') throw new ApiError(400, 'Pilih mode latihan.');
+  await expire(db, user.role);
+  const activeCat = "SELECT * FROM attempts WHERE role = ? AND mode = 'cat' AND finished IS NULL";
+  const active = await one(db, activeCat, user.role);
+  if (active) return publicAttempt(active);
+  const rows = await all(db, 'SELECT * FROM questions WHERE active = 1');
+  if (!rows.length) throw new ApiError(409, 'Belum ada soal aktif untuk materi ini.');
+  const selected = chooseCat(rows, await one(db, 'SELECT * FROM cat_pack WHERE id = 1'), false);
   const now = Date.now();
-  await run(db, `INSERT INTO attempts(id, role, mode, category, topic, show_total, questions, started, deadline)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+  await run(db, `INSERT INTO attempts(id, role, mode, questions, started, deadline)
+    VALUES (?, ?, 'cat', ?, ?, ?)
     ON CONFLICT(role) WHERE mode = 'cat' AND finished IS NULL DO NOTHING`,
-    id, user.role, input.mode, category, topic, Number(!isCat && input.showTotal === true),
-    JSON.stringify(selected.map(snapshot)), now, isCat ? now + catMs : null);
-  const row = isCat
-    ? await one(db, "SELECT * FROM attempts WHERE role = ? AND mode = 'cat' AND finished IS NULL", user.role)
-    : await getAttempt(db, user, id);
+  crypto.randomUUID(), user.role, JSON.stringify(selected.map(snapshot)), now, now + catMs);
+  const row = await one(db, activeCat, user.role);
   if (!row) throw new ApiError(409, 'Sesi sudah diselesaikan. Silakan mulai lagi.');
   return publicAttempt(row);
 }
@@ -360,11 +429,14 @@ async function importQuestions(db, request) {
         throw new ApiError(400, 'Gunakan objek soal seperti di file contoh.');
       }
       const values = validateQuestion(question);
-      const [category, , , prompt] = values;
+      const [category, , , prompt, , , , , imagePath] = values;
       return prepare(db, `INSERT INTO questions(id, category, topic, source, prompt, options, weights, explanation, reference_url, image_path, created)
         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
-        WHERE NOT EXISTS (SELECT 1 FROM questions WHERE category = ? AND prompt = ? COLLATE NOCASE)`,
-      crypto.randomUUID(), ...values, created, category, prompt);
+        WHERE NOT EXISTS (SELECT 1 FROM questions WHERE category = ?
+          AND (image_path = ? OR (? IS NULL AND image_path IS NULL AND prompt = ? COLLATE NOCASE)))
+        AND NOT EXISTS (SELECT 1 FROM retired_questions WHERE category = ? AND is_image = ? AND content = ?)`,
+      crypto.randomUUID(), ...values, created, category, imagePath, imagePath, prompt,
+      category, Number(imagePath !== null), imagePath ?? prompt);
     } catch (error) {
       if (!(error instanceof ApiError)) throw error;
       throw new ApiError(error.status, `Soal ke-${index + 1}. ${error.message}`);
@@ -454,8 +526,7 @@ async function api(request, env, url) {
     const [progress, settings] = await Promise.all([activity(db, url.searchParams.get('view') === 'history'), studySettings(db)]);
     return json({ ...progress, ...settings });
   }
-  if (path === '/api/topics' && method === 'GET') return json(await all(db,
-    'SELECT category, topic, COUNT(*) AS count FROM questions WHERE active = 1 GROUP BY category, topic ORDER BY topic'));
+  if (path === '/api/topics' && method === 'GET') return json(await studyTopics(db));
   if (path === '/api/attempts' && method === 'POST') return json(await startAttempt(db, user, await payload(request)), 201);
   const attempt = path.match(/^\/api\/attempts\/([a-f\d-]{36})(?:\/(open|answer|finish))?$/);
   if (attempt) {

@@ -160,10 +160,16 @@ function heading(title, description, before = '') {
   return `<div class="page-heading">${before}<h1>${title}</h1>${description ? `<p>${description}</p>` : ''}</div>`;
 }
 
+function studyQuestionCount(category, topic) {
+  const topics = state.topics.filter(item => item.category === category);
+  if (topic) return topics.find(item => item.topic === topic)?.count ?? 0;
+  return topics[0]?.categoryCount ?? topics.reduce((sum, item) => sum + item.count, 0);
+}
+
 function topicCards() {
   return `<div class="topic-grid">${sections.map(category => {
     const item = info[category];
-    const count = state.topics.filter(topic => topic.category === category).reduce((sum, topic) => sum + topic.count, 0);
+    const count = studyQuestionCount(category);
     return `<a class="topic-card ${item.color}" href="#materi/${category}">
       <div class="topic-top"><span class="icon-tile ${item.color}">${icon(item.icon, 23)}</span><span class="topic-count">${count} soal</span></div>
       <strong>${category}</strong><h3>${item.name}</h3>
@@ -564,9 +570,7 @@ function confirmDialog(title, message, action, label, value, final = false) {
 }
 
 function studySetup(config) {
-  const available = state.topics
-    .filter(({ category, topic }) => category === config.category && (!config.topic || topic === config.topic))
-    .reduce((sum, { count }) => sum + count, 0);
+  const available = studyQuestionCount(config.category, config.topic);
   const size = Math.min(state.activity.maxStudyQuestions, available);
   openDialog(`Mulai latihan ${config.category}`, `
     <p>${config.topic ? esc(config.topic) + ' · ' : ''}Hingga ${size} soal dengan pembahasan langsung. Waktu per soal dicatat tanpa batas pengerjaan.</p>

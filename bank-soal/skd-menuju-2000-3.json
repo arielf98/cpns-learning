@@ -1,0 +1,709 @@
+{
+  "questions": [
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Menurut UUD, untuk memberikan grasi Presiden memperhatikan pertimbangan lembaga mana?",
+      "options": [
+        "Badan Pemeriksa Keuangan",
+        "Komisi Yudisial",
+        "Dewan Perwakilan Daerah",
+        "Dewan Perwakilan Rakyat",
+        "Mahkamah Agung"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Pasal 14 ayat 1 menetapkan peran pertimbangan Mahkamah Agung pada grasi dan rehabilitasi.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Ketika memilih anggota BPK, DPR memperhatikan pertimbangan lembaga apa?",
+      "options": [
+        "DPD",
+        "Majelis Permusyawaratan Rakyat",
+        "KPU",
+        "Komisi Yudisial",
+        "Mahkamah Agung"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 23F ayat 1 menetapkan pertimbangan DPD dan peresmian oleh Presiden.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Persentase minimum anggaran pendidikan dalam APBN dan APBD yang diprioritaskan menurut Pasal 31 ayat 4 adalah …",
+      "options": [
+        "5 persen",
+        "10 persen",
+        "30 persen",
+        "20 persen",
+        "15 persen"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "UUD menyebut sekurang-kurangnya dua puluh persen untuk kebutuhan penyelenggaraan pendidikan nasional.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Bahasa Indonesia",
+      "source": "2026",
+      "prompt": "Dalam dokumen karcis pameran, nilai 12.500 rupiah ditulis menggunakan lambang mata uang dan dua digit pecahan. Mana penulisan tepat?",
+      "options": [
+        "Rp12,500.00",
+        "Rp. 12.500,00",
+        "Rp12.500,00",
+        "Rp12.500.00",
+        "Rp 12.500,00"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rp dirangkaikan dengan angka. Titik memisahkan ribuan, sedangkan koma memisahkan pecahan.",
+      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/eyd/penulisan-kata/angka-dan-bilangan/"
+    },
+    {
+      "category": "TWK",
+      "topic": "Integritas",
+      "source": "2026",
+      "prompt": "Apa ukuran yang paling menunjukkan akuntabilitas penata alat bantu disabilitas ketika mempertanggungjawabkan daftar alat siap digunakan?",
+      "options": [
+        "Setiap keputusan penting terhubung ke bukti, persetujuan, dan alasan yang mudah ditelusuri",
+        "Berkas memiliki format dan warna seragam",
+        "Rekap hanya ditandatangani oleh satu orang",
+        "Semua berkas dipublikasikan sekalipun isinya bersifat terbatas",
+        "Jumlah halaman memakai target yang sama setiap bulan"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Akuntabilitas ditunjukkan melalui dasar yang dapat diperiksa, dengan tetap menjaga aturan akses.",
+      "referenceUrl": "https://bpsdm.kemenkum.go.id/artikel-bpsdm/kode-etik-dan-kode-perilaku-pegawai-asn-kemenkum"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Jabatan Wakil Presiden kosong, tetapi Presiden tetap menjabat. Dari siapa dua calon pengganti seharusnya berasal pada proses Pasal 8 ayat 2?",
+      "options": [
+        "Usul Presiden kepada MPR",
+        "Usul Komisi Yudisial kepada DPR",
+        "Usul Mahkamah Agung kepada MPR",
+        "Usul KPU kepada Presiden",
+        "Usul DPD kepada DPR"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "MPR memilih dari dua calon yang diusulkan Presiden.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Apa ciri kelembagaan penyelenggara pemilu dalam Pasal 22E ayat 5?",
+      "options": [
+        "Provinsi, tetap, dan dipilih oleh peserta pemilu",
+        "Kabupaten, bergilir, dan terikat koalisi",
+        "Daerah, sementara, dan berada di bawah partai",
+        "Nasional, tetap, dan mandiri",
+        "Pusat, ad hoc, dan bertanggung jawab kepada peserta"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "KPU berkarakter nasional, tetap, dan mandiri menurut UUD.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Apa bentuk organisasi perekonomian yang dinyatakan dalam Pasal 33 ayat 1?",
+      "options": [
+        "Usaha yang dikelola swasta tanpa peran masyarakat",
+        "Usaha bersama berdasarkan asas kekeluargaan",
+        "Kegiatan usaha tanpa tanggung jawab hukum",
+        "Usaha yang hanya bertumpu pada perdagangan luar negeri",
+        "Kegiatan yang sepenuhnya dibatasi pada sektor pertanian"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Asas kekeluargaan menempatkan perekonomian sebagai usaha bersama.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Bahasa Indonesia",
+      "source": "2026",
+      "prompt": "Tim mengusulkan judul buku “dari desa ke kota”. Pilih kapitalisasi yang cocok jika kata tugas berada di awal judul.",
+      "options": [
+        "Dari Desa ke kota?",
+        "dari Desa ke Kota.",
+        "Dari desa ke Kota!",
+        "Dari Desa Ke Kota:",
+        "Dari Desa ke Kota"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Dari memakai kapital karena berada di awal judul. Ke adalah kata tugas di tengah judul, sedangkan Desa dan Kota berhuruf awal kapital.",
+      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-huruf/huruf-kapital/"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Presiden dan Wakil Presiden sama-sama tidak dapat menjalankan kewajibannya secara tetap. Siapa menjalankan tugas kepresidenan bersama-sama untuk sementara?",
+      "options": [
+        "Ketua MA, Ketua MK, dan Ketua KY",
+        "Menteri Keuangan, Menteri Luar Negeri, dan Menteri Sekretaris Negara",
+        "Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan",
+        "Panglima TNI, Kapolri, dan Jaksa Agung",
+        "Ketua MPR, Ketua DPR, dan Ketua DPD"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 8 ayat 3 memberi peran pelaksana kepada tiga menteri tersebut secara bersama-sama.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Mahasiswa memeriksa pembebanan pungutan negara yang bersifat memaksa. Berdasarkan Pasal 23A, dasar pengaturannya harus berupa …",
+      "options": [
+        "Undang-undang",
+        "Keputusan rapat warga",
+        "Pernyataan kepala unit",
+        "Surat edaran pejabat",
+        "Kesepakatan pelaksana internal"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pajak dan pungutan lain yang bersifat memaksa untuk keperluan negara diatur dengan undang-undang.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Peran yang secara langsung disebut untuk TNI pada Pasal 30 ayat 3 adalah …",
+      "options": [
+        "Mengawasi anggaran pendapatan daerah",
+        "Mengadili perkara pengujian konstitusi",
+        "Menerbitkan ketentuan perpajakan tahunan",
+        "Menyelenggarakan pemilu di semua provinsi",
+        "Mempertahankan, melindungi, dan memelihara keutuhan serta kedaulatan negara"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Pasal 30 ayat 3 menempatkan TNI sebagai alat negara di bidang pertahanan.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Lambang negara menghadap ke arah mana menurut deskripsi UU Nomor 24 Tahun 2009?",
+      "options": [
+        "Lurus ke sebelah kanan",
+        "Lurus ke sebelah kiri",
+        "Menunduk ke bawah",
+        "Menghadap lurus ke depan",
+        "Mendongak ke atas"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Undang-undang menggambarkan kepala Garuda menghadap lurus ke sebelah kanan.",
+      "referenceUrl": "https://peraturan.bpk.go.id/Details/38661/uu-no-24-tahun-2009"
+    },
+    {
+      "category": "TWK",
+      "topic": "Integritas",
+      "source": "2026",
+      "prompt": "Atasan meminta petugas museum menyetujui transaksi padahal ada hubungan keluarga dengan pengelola pemilik galeri mitra. Apa langkah yang menjaga perlakuan adil?",
+      "options": [
+        "Selesaikan pemeriksaan dahulu baru ungkapkan hubungan",
+        "Ungkapkan hubungan dan ikuti prosedur pengalihan penilaian bila diperlukan",
+        "Berikan nilai yang lebih rendah agar tampak netral",
+        "Tanya atasan bagaimana mencatat hubungan sebelum melanjutkan",
+        "Abaikan hubungan karena Anda merasa tetap objektif"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Deklarasi dan penanganan formal mengelola konflik, baik nyata maupun yang tampak.",
+      "referenceUrl": "https://bpsdm.kemenkum.go.id/artikel-bpsdm/kode-etik-dan-kode-perilaku-pegawai-asn-kemenkum"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "RUU berkaitan dengan hubungan pusat dan daerah. Lembaga yang dapat mengajukan RUU tersebut kepada DPR berdasarkan Pasal 22D ayat 1 adalah …",
+      "options": [
+        "BPK",
+        "KPU",
+        "MK",
+        "KY",
+        "DPD"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "DPD dapat mengajukan RUU dalam bidang tertentu yang berkaitan dengan daerah.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Empat konsensus",
+      "source": "2026",
+      "prompt": "Ketika pemerintah menyusun skema pendidikan dasar, kewajiban pembiayaan yang disebut Pasal 31 ayat 2 ada pada …",
+      "options": [
+        "BPK",
+        "Setiap komite sekolah secara individual",
+        "Peserta didik sepenuhnya",
+        "Pemerintah",
+        "Seluruh perusahaan swasta"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pasal 31 ayat 2 memuat kewajiban warga mengikuti pendidikan dasar dan pemerintah membiayainya.",
+      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+    },
+    {
+      "category": "TWK",
+      "topic": "Bahasa Indonesia",
+      "source": "2026",
+      "prompt": "Manakah kalimat dalam naskah Label Status yang memperlakukan bentuk terikat menurut EYD?",
+      "options": [
+        "Berkas non--Indonesia memerlukan terjemahan.",
+        "Berkas non -Indonesia memerlukan terjemahan.",
+        "Berkas non-Indonesia memerlukan terjemahan.",
+        "Berkas non Indonesia memerlukan terjemahan.",
+        "Berkas nonIndonesia memerlukan terjemahan."
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Bentuk terikat yang diikuti kata berhuruf awal kapital dihubungkan dengan tanda hubung.",
+      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/eyd/penulisan-kata/kata-turunan/"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Sebuah tangki di galeri Lemba berisi 140 liter larutan dengan kadar zat terlarut 25%. Petugas menambahkan 25 liter larutan dengan kadar zat yang sama sebesar 60%. Berapa liter zat terlarut dalam campuran akhir?",
+      "options": [
+        "35",
+        "190",
+        "25",
+        "50",
+        "60"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Larutan pertama mengandung 140 × 25% = 35 liter zat tersebut. Larutan kedua menyumbang 25 × 60% = 15 liter, sehingga total zat terlarut 50 liter.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Riska hendak membagi 80 barang jenis A dan 96 barang jenis B dari gedung latihan Tarakan ke sejumlah kit identik tanpa sisa. Berapa kit terbanyak yang dapat dibuat?",
+      "options": [
+        "19",
+        "16",
+        "5",
+        "32",
+        "6"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlah kit harus membagi habis 80 dan 96. FPB-nya 16, sehingga setiap kit berisi 5 dari jenis A dan 6 dari jenis B.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Deret angka",
+      "source": "2026",
+      "prompt": "Pola selisih deret berulang dari awal. Cari suku berikutnya: 13, 16, 22, 25, 31, 34, …",
+      "options": [
+        "43",
+        "31",
+        "41",
+        "40",
+        "37"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Selisihnya bergantian +3 dan +6; perubahan keenam menambah 6, sehingga 40.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Soal cerita",
+      "source": "2026",
+      "prompt": "Gema berangkat pada 14.49 di lokasi UTC+6. Perjalanan berlangsung 162 menit ke lokasi UTC+6. Pukul berapa menurut jam setempat saat tiba?",
+      "options": [
+        "18.31",
+        "14.49",
+        "18.01",
+        "17.31",
+        "16.31"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Ubah jam berangkat ke zona tujuan dengan selisih +0 jam, lalu tambah 162 menit. Hasilnya 17.31.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Penjilidan : lembaran :: mosaik : …",
+      "options": [
+        "saluran air",
+        "kepingan",
+        "gulungan kain",
+        "tiang pancang",
+        "urutan naskah"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keduanya menyatukan unsur yang terpisah menjadi satu susunan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Serial figural",
+      "source": "2026",
+      "prompt": "Amati pertukaran bangun berarsir dan kosong serta perubahan sudut penanda. Isi kartu kelima. Banyak sisi berputar dalam rentang 3–7, dan banyak titik dalam rentang 1–7.",
+      "options": [
+        "Segi 3 kosong, 1 titik, kotak kecil di kiri bawah",
+        "Segi 3 berarsir, 1 titik, kotak kecil di kiri atas",
+        "Segi 3 berarsir, 1 titik, kotak kecil di kiri bawah",
+        "Segi 4 berarsir, 1 titik, kotak kecil di kiri bawah",
+        "Segi 3 berarsir, 2 titik, kotak kecil di kiri bawah"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Banyak sisi berubah -1 dalam siklus 3–7, jumlah titik berubah +1 dalam siklus 1–7, arsiran berganti, dan kotak penanda tetap. Jawabannya C.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf",
+      "imagePath": "/figural/skd2000-012.png"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Pilot : kokpit :: masinis : …",
+      "options": [
+        "depo perawatan",
+        "kabin lokomotif",
+        "peron keberangkatan",
+        "gerbong bagasi",
+        "stasiun ujung"
+      ],
+      "weights": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya pengendali kendaraan dengan ruang kendali di kendaraan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Survei : tanggapan responden :: observasi langsung : …",
+      "options": [
+        "hasil pengamatan",
+        "promosi sponsor",
+        "data yang direka",
+        "prediksi acak",
+        "pendapat editor"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Relasi metode pemerolehan informasi dengan ragam data awal yang dikumpulkan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Ramp : akses kursi roda :: ubin pemandu : …",
+      "options": [
+        "akses navigasi pejalan tunanetra",
+        "akses listrik gedung",
+        "akses parkir mobil",
+        "akses pintu dari jauh",
+        "akses proyektor"
+      ],
+      "weights": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasangan menghubungkan sarana akses dengan kebutuhan yang dilayani.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Analitis",
+      "source": "2026",
+      "prompt": "Pada susunan kerja audit gudang, boks peta di posisi 2; peti kabel sebelum map foto; laci kertas langsung sesudah paket buku. Apa himpunan semua posisi yang mungkin untuk map foto?",
+      "options": [
+        "posisi 2 atau 3",
+        "posisi 2 atau 5",
+        "posisi 3 atau 4",
+        "posisi 2, 3, 4, atau 5",
+        "posisi 3 atau 5"
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Cari susunan yang memenuhi ketiga batasan. Posisi map foto yang muncul adalah 3, 5; susunan valid seluruhnya berjumlah 2.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TIU",
+      "topic": "Padanan kata",
+      "source": "2026",
+      "prompt": "Sinkron : waktu :: koheren : …",
+      "options": [
+        "ukuran tulisan",
+        "warna latar",
+        "hubungan gagasan",
+        "jumlah kalimat",
+        "kemiripan huruf"
+      ],
+      "weights": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sinkron berkaitan dengan keselarasan waktu, koheren dengan keterkaitan gagasan yang masuk akal.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TKP",
+      "topic": "Sosial budaya",
+      "source": "2026",
+      "prompt": "Pada kegiatan bersama di rumah susun, ada aturan tidak tertulis tentang jadwal kegiatan di area bersama yang belum dikenal penghuni lanjut usia. Bagaimana meresponsnya?",
+      "options": [
+        "Dengarkan pengurus dan perwakilan penghuni, jelaskan konteks dengan bahasa sederhana, dan sepakati penerapan yang adil",
+        "Wajibkan semua pihak meniru praktik kelompok terbesar",
+        "Carikan pendamping yang menerangkan praktik setempat",
+        "Bagikan aturan umum dan buka kesempatan bertanya",
+        "Keluarkan peserta yang belum mengikuti kebiasaan"
+      ],
+      "weights": [
+        5,
+        1,
+        3,
+        4,
+        2
+      ],
+      "explanation": "Pengenalan aturan bekerja lebih baik jika kedua pihak memahami alasan dan tetap dapat berpartisipasi. Dalam kasus kegiatan bersama di rumah susun, respons berbobot 5 adalah: dengarkan pengurus dan perwakilan penghuni, jelaskan konteks dengan bahasa sederhana, dan sepakati penerapan yang adil.",
+      "referenceUrl": "https://www.bkn.go.id/storage/2022/10/SURAT-EDARAN-KEPALA-BKN-NOMOR-14-TAHUN-2022-TENTANG-NILAI-NILAI-CORE-VALUES-ASN-BERAKHLAK-DAN-PERWUJUDAN-PERILAKU-INSAN-BKN-DI-LINGKUNGAN-BADAN-KEPEGAWAIAN-NEGARA.pdf"
+    },
+    {
+      "category": "TKP",
+      "topic": "Profesionalisme",
+      "source": "2026",
+      "prompt": "Pemeriksaan mutu rekap penggunaan dana memperlihatkan keluhan bertambah ketika volume naik. Tindakan profesional yang tepat?",
+      "options": [
+        "Tambah peninjauan pada bagian yang paling sering gagal",
+        "Naikkan target volume lagi agar keluhan tertutupi",
+        "Minta petugas lebih teliti dalam pertemuan berikutnya",
+        "Kurangi jumlah keluhan yang dicatat",
+        "Bandingkan sumber kesalahan, pilih perbaikan terukur, dan evaluasi hasil bersama penanggung jawab anggaran dan petugas survei"
+      ],
+      "weights": [
+        4,
+        1,
+        3,
+        2,
+        5
+      ],
+      "explanation": "Perbaikan berbasis data menyeimbangkan tuntutan volume dan akurasi. Dalam kasus penyajian laporan biaya survei, respons berbobot 5 adalah: bandingkan sumber kesalahan, pilih perbaikan terukur, dan evaluasi hasil bersama penanggung jawab anggaran dan petugas survei.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    },
+    {
+      "category": "TKP",
+      "topic": "Sosial budaya",
+      "source": "2026",
+      "prompt": "Perdebatan di kegiatan bersama di rumah susun membuat dua kelompok jarang menggunakan kesempatan bicara. Pilihan fasilitasi terbaik?",
+      "options": [
+        "Undang kedua pihak memberi penjelasan pada akhir diskusi",
+        "Hilangkan ruang tanggapan untuk menjaga tempo rapat",
+        "Bagikan ringkasan dan minta tanggapan setelah rapat",
+        "Atur giliran dan sediakan tanggapan tertulis lalu masukkan keduanya sebelum keputusan",
+        "Minta mereka mengikuti kelompok yang lebih aktif"
+      ],
+      "weights": [
+        4,
+        1,
+        3,
+        5,
+        2
+      ],
+      "explanation": "Kesetaraan partisipasi berarti menyediakan cara yang efektif sebelum keputusan ditetapkan. Dalam kasus kegiatan bersama di rumah susun, respons berbobot 5 adalah: atur giliran dan sediakan tanggapan tertulis lalu masukkan keduanya sebelum keputusan.",
+      "referenceUrl": "https://www.bkn.go.id/storage/2022/10/SURAT-EDARAN-KEPALA-BKN-NOMOR-14-TAHUN-2022-TENTANG-NILAI-NILAI-CORE-VALUES-ASN-BERAKHLAK-DAN-PERWUJUDAN-PERILAKU-INSAN-BKN-DI-LINGKUNGAN-BADAN-KEPEGAWAIAN-NEGARA.pdf"
+    },
+    {
+      "category": "TKP",
+      "topic": "Profesionalisme",
+      "source": "2026",
+      "prompt": "Apa cara menunjukkan pembelajaran dari insiden berulang dalam penyajian laporan biaya survei?",
+      "options": [
+        "Catat frekuensi insiden dan jadwalkan evaluasi",
+        "Bagikan pengingat tentang cara lama menanganinya",
+        "Rekap pola, uji perbaikan pada penyebabnya, dan perbarui prosedur bila hasilnya membaik",
+        "Biarkan tiap petugas mencari jalan keluar sendiri",
+        "Turunkan jumlah kasus tercatat agar laporan terlihat membaik"
+      ],
+      "weights": [
+        4,
+        3,
+        5,
+        2,
+        1
+      ],
+      "explanation": "Evaluasi dan pembaruan berbasis temuan mengurangi kejadian berulang. Dalam kasus penyajian laporan biaya survei, respons berbobot 5 adalah: rekap pola, uji perbaikan pada penyebabnya, dan perbarui prosedur bila hasilnya membaik.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+    }
+  ]
+}
