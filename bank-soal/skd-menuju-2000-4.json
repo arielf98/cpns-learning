@@ -20,7 +20,7 @@
         0
       ],
       "explanation": "Pasal 22 ayat 1 memberi kewenangan penetapan Perppu kepada Presiden.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -42,7 +42,7 @@
         0
       ],
       "explanation": "Pemilihan pimpinan dilakukan oleh dan dari anggota hakim konstitusi.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -64,7 +64,7 @@
         0
       ],
       "explanation": "Pasal 34 ayat 3 memuat tanggung jawab fasilitas tersebut.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -92,7 +92,7 @@
       "category": "TWK",
       "topic": "Bela negara",
       "source": "2026",
-      "prompt": "Di lereng yang rawan longsor, kebutuhan bantuan sedang dihitung setelah jalanan licin setelah hujan. Apa yang paling tepat dinilai lebih dahulu?",
+      "prompt": "Di lereng yang rawan longsor, kebutuhan bantuan sedang dihitung setelah jalanan menjadi licin akibat hujan. Apa yang paling tepat dinilai lebih dahulu?",
       "options": [
         "Kemampuan komunitas mengambil foto kegiatan",
         "Luas wilayah yang paling mudah didatangi",
@@ -130,7 +130,7 @@
         0
       ],
       "explanation": "Untuk amnesti dan abolisi, pertimbangannya berasal dari DPR.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -152,7 +152,7 @@
         0
       ],
       "explanation": "Pasal 28D ayat 1 mengatur pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -174,7 +174,7 @@
         5
       ],
       "explanation": "Kuorum sidang perubahan dihitung dari jumlah anggota MPR.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -202,23 +202,23 @@
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Pemerintah hendak menerima penempatan duta negara lain. Dalam penerimaan itu Presiden memperhatikan pertimbangan siapa?",
+      "prompt": "Pernyataan yang tepat mengenai peran DPR dalam urusan duta menurut Pasal 13 UUD 1945 adalah …",
       "options": [
-        "Ketua Mahkamah Agung",
-        "Badan Pemeriksa Keuangan",
-        "Dewan Perwakilan Rakyat",
-        "Komisi Pemilihan Umum",
-        "Dewan Perwakilan Daerah"
+        "DPR memberi pertimbangan saat Presiden mengangkat duta, tetapi tidak saat menerima penempatan duta negara lain",
+        "DPR memberi pertimbangan saat Presiden mengangkat duta dan saat menerima penempatan duta negara lain",
+        "DPR mengangkat duta dan Presiden hanya mengumumkan penempatannya",
+        "DPR menerima penempatan duta negara lain tanpa keterlibatan Presiden",
+        "DPR menyerahkan seluruh pertimbangan duta kepada DPD"
       ],
       "weights": [
         0,
-        0,
         5,
+        0,
         0,
         0
       ],
-      "explanation": "Pasal 13 ayat 3 mengatur pertimbangan DPR pada penerimaan penempatan duta negara lain.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "explanation": "Pasal 13 ayat (2) dan ayat (3) sama-sama mensyaratkan Presiden memperhatikan pertimbangan DPR, masing-masing saat mengangkat duta dan menerima penempatan duta negara lain.",
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -240,7 +240,7 @@
         0
       ],
       "explanation": "Pasal 24A ayat 3 membedakan pengusulan KY, persetujuan DPR, dan penetapan Presiden.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -262,7 +262,7 @@
         5
       ],
       "explanation": "Pasal 33 ayat 2 menggunakan konsep penguasaan oleh negara bagi cabang produksi tersebut.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -284,29 +284,7 @@
         0
       ],
       "explanation": "Pohon beringin melambangkan sila Persatuan Indonesia.",
-      "referenceUrl": "https://peraturan.bpk.go.id/Details/38661/uu-no-24-tahun-2009"
-    },
-    {
-      "category": "TWK",
-      "topic": "Empat konsensus",
-      "source": "2026",
-      "prompt": "Dalam proses pemakzulan, lembaga mana yang memutuskan usul DPR setelah tahapan konstitusionalnya dipenuhi?",
-      "options": [
-        "Komisi Yudisial",
-        "Mahkamah Agung",
-        "Majelis Permusyawaratan Rakyat",
-        "Mahkamah Konstitusi",
-        "Dewan Perwakilan Daerah"
-      ],
-      "weights": [
-        0,
-        0,
-        5,
-        0,
-        0
-      ],
-      "explanation": "Pasal 3 dan Pasal 7B membedakan putusan MPR tentang usul pemberhentian dari pemeriksaan pendapat DPR oleh MK.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://peraturan.bpk.go.id/Download/27970/UU%20Nomor%2024%20Tahun%202009.pdf"
     },
     {
       "category": "TWK",
@@ -328,7 +306,7 @@
         0
       ],
       "explanation": "Kedudukan tersebut ditetapkan dalam Pasal 23E ayat 1.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -350,7 +328,7 @@
         0
       ],
       "explanation": "Pasal 34 ayat 2 menyebut pengembangan jaminan sosial untuk seluruh rakyat serta pemberdayaan yang lemah.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -533,28 +511,6 @@
       "category": "TIU",
       "topic": "Padanan kata",
       "source": "2026",
-      "prompt": "Renovasi : memperbaiki bangunan :: restorasi arsip : …",
-      "options": [
-        "memindahkan koleksi tanpa perawatan",
-        "membandingkan isi dua peta",
-        "mengembalikan kondisi dokumen yang rusak",
-        "menebak penulis naskah",
-        "mengganti arsip dengan laporan baru"
-      ],
-      "weights": [
-        0,
-        0,
-        5,
-        0,
-        0
-      ],
-      "explanation": "Pasangan mengaitkan jenis tindakan perawatan dengan objek dan tujuannya.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TIU",
-      "topic": "Padanan kata",
-      "source": "2026",
       "prompt": "Pohon keputusan : cabang :: garis waktu : …",
       "options": [
         "pengukuran massa",
@@ -577,29 +533,7 @@
       "category": "TIU",
       "topic": "Padanan kata",
       "source": "2026",
-      "prompt": "Seruling : tiupan :: biola : …",
-      "options": [
-        "tekanan tombol tanpa gesek",
-        "guncangan",
-        "gesekan",
-        "aliran udara",
-        "ketukan"
-      ],
-      "weights": [
-        0,
-        0,
-        5,
-        0,
-        0
-      ],
-      "explanation": "Relasinya alat musik dan cara menghasilkan bunyi dalam permainan lazim.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TIU",
-      "topic": "Padanan kata",
-      "source": "2026",
-      "prompt": "Oksigen : respirasi :: cahaya : …",
+      "prompt": "Oksigen : respirasi aerob :: cahaya : …",
       "options": [
         "fotosintesis",
         "pembusukan",
@@ -614,30 +548,8 @@
         0,
         0
       ],
-      "explanation": "Keduanya berhubungan dengan kebutuhan utama proses biologis yang disebut.",
+      "explanation": "Oksigen digunakan dalam respirasi aerob, sedangkan cahaya diperlukan dalam fotosintesis.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TKP",
-      "topic": "Sosial budaya",
-      "source": "2026",
-      "prompt": "Seorang anggota moderator dan perwakilan peserta menawarkan menafsirkan seluruh pandangan peserta dari wilayah dengan gaya bicara berbeda seorang diri. Apa yang Anda lakukan?",
-      "options": [
-        "Pilih bagian pandangan yang paling sesuai asumsi panitia",
-        "Gunakan keterangannya sebagai awal dan tawarkan kesempatan koreksi",
-        "Tambahkan catatan bahwa informasinya berasal dari satu pihak",
-        "Mintakan suara dari lebih dari satu pihak dan tandai perbedaan yang belum terwakili",
-        "Anggap satu wakil cukup tanpa pemeriksaan"
-      ],
-      "weights": [
-        1,
-        4,
-        3,
-        5,
-        2
-      ],
-      "explanation": "Melibatkan beberapa suara menghindari anggapan bahwa kelompok memiliki satu pandangan yang seragam. Dalam kasus kegiatan dialog bangsa, respons berbobot 5 adalah: mintakan suara dari lebih dari satu pihak dan tandai perbedaan yang belum terwakili.",
-      "referenceUrl": "https://www.bkn.go.id/storage/2022/10/SURAT-EDARAN-KEPALA-BKN-NOMOR-14-TAHUN-2022-TENTANG-NILAI-NILAI-CORE-VALUES-ASN-BERAKHLAK-DAN-PERWUJUDAN-PERILAKU-INSAN-BKN-DI-LINGKUNGAN-BADAN-KEPEGAWAIAN-NEGARA.pdf"
     },
     {
       "category": "TKP",

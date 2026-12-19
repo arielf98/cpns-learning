@@ -20,7 +20,7 @@
         0
       ],
       "explanation": "Wakil Presiden menggantikan Presiden untuk sisa masa jabatan.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -42,7 +42,7 @@
         5
       ],
       "explanation": "Pasal 22E ayat 4 menetapkan peserta perorangan.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -64,13 +64,13 @@
         5
       ],
       "explanation": "Pembatasan dalam ketentuan itu harus ditetapkan dengan undang-undang dan memenuhi tujuan yang disebutkan.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
       "topic": "Bahasa Indonesia",
       "source": "2026",
-      "prompt": "Manakah kalimat dalam naskah Dokumen Kerja Sama yang memperlakukan bentuk terikat menurut EYD?",
+      "prompt": "Manakah kalimat laporan yang penulisan gabungan kata dan bentuk terikatnya sama-sama sesuai EYD?",
       "options": [
         "Kerja-sama antarsekolah berlangsung satu bulan.",
         "Kerjasama antarsekolah berlangsung satu bulan.",
@@ -85,8 +85,8 @@
         5,
         0
       ],
-      "explanation": "Kerja sama ditulis terpisah dan bentuk terikat antar- dirangkaikan dengan sekolah.",
-      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/eyd/penulisan-kata/kata-turunan/"
+      "explanation": "Kerja sama merupakan gabungan kata yang ditulis terpisah. Bentuk terikat antar- dirangkaikan dengan kata sekolah menjadi antarsekolah.",
+      "referenceUrl": "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/SK_EYD_Edisi_V_16082022.pdf"
     },
     {
       "category": "TWK",
@@ -129,8 +129,8 @@
         0,
         0
       ],
-      "explanation": "Persetujuan bersama merupakan syarat dalam proses pembentukan undang-undang.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "explanation": "Jika DPR dan Presiden tidak mencapai persetujuan bersama, Pasal 20 ayat (3) melarang pengajuan kembali RUU itu dalam persidangan DPR pada masa tersebut.",
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -174,7 +174,7 @@
         0
       ],
       "explanation": "Pasal 30 ayat 4 juga mencantumkan perlindungan, pengayoman, dan pelayanan kepada masyarakat.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -196,7 +196,7 @@
         5
       ],
       "explanation": "Bahasa Indonesia wajib digunakan dalam dokumen resmi negara.",
-      "referenceUrl": "https://peraturan.bpk.go.id/Details/38661/uu-no-24-tahun-2009"
+      "referenceUrl": "https://peraturan.bpk.go.id/Download/27970/UU%20Nomor%2024%20Tahun%202009.pdf"
     },
     {
       "category": "TWK",
@@ -262,29 +262,29 @@
         0
       ],
       "explanation": "Hak untuk tidak disiksa termasuk hak yang tidak dapat dikurangi menurut ketentuan itu.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Bendera negara berbentuk apa menurut UU Nomor 24 Tahun 2009?",
+      "prompt": "Menurut UU Nomor 24 Tahun 2009, bagaimana bentuk dan ukuran dasar Bendera Negara?",
       "options": [
-        "Setengah lingkaran",
-        "Trapesium",
-        "Persegi",
-        "Segitiga",
-        "Persegi panjang"
+        "Persegi panjang dengan lebar dua pertiga panjang",
+        "Persegi panjang dengan panjang dua pertiga lebar",
+        "Persegi dengan empat sisi sama panjang",
+        "Segitiga dengan tinggi dua pertiga alas",
+        "Trapesium dengan lebar yang berubah"
       ],
       "weights": [
+        5,
         0,
         0,
         0,
-        0,
-        5
+        0
       ],
-      "explanation": "Bentuk bendera negara adalah persegi panjang.",
-      "referenceUrl": "https://peraturan.bpk.go.id/Details/38661/uu-no-24-tahun-2009"
+      "explanation": "Pasal 4 ayat (1) UU Nomor 24 Tahun 2009 menetapkan Bendera Negara berbentuk persegi panjang dengan lebar dua pertiga panjang.",
+      "referenceUrl": "https://peraturan.bpk.go.id/Download/27970/UU%20Nomor%2024%20Tahun%202009.pdf"
     },
     {
       "category": "TWK",
@@ -306,7 +306,7 @@
         0
       ],
       "explanation": "Subjek peserta yang telah membayar tidak diperlukan kata depan di awal.",
-      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/"
+      "referenceUrl": "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/SK_EYD_Edisi_V_16082022.pdf"
     },
     {
       "category": "TWK",
@@ -328,7 +328,7 @@
         0
       ],
       "explanation": "Pasal 10 menetapkan kedudukan Presiden untuk ketiga angkatan.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -350,19 +350,19 @@
         0
       ],
       "explanation": "Hak atas status kewarganegaraan ditetapkan pada Pasal 28D ayat 4.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Dalam gambar bendera negara, bagaimana bandingan bagian merah dan putih?",
+      "prompt": "Menurut UU Nomor 24 Tahun 2009, bagaimana susunan dan ukuran relatif bagian merah dan putih pada Bendera Negara?",
       "options": [
-        "Putih dua kali lebar merah",
-        "Sama lebar, merah di atas dan putih di bawah",
-        "Merah terletak di samping kiri putih",
-        "Putih terletak di atas merah",
-        "Merah dua kali lebar putih"
+        "Putih dua kali lebar merah dan berada di atas",
+        "Kedua bagian berukuran sama; merah di atas dan putih di bawah",
+        "Merah berada di samping kiri putih dengan lebar berbeda",
+        "Putih berada di atas merah dengan ukuran sama",
+        "Merah dua kali lebar putih dan berada di atas"
       ],
       "weights": [
         0,
@@ -371,8 +371,8 @@
         0,
         0
       ],
-      "explanation": "Kedua bagian memiliki lebar yang sama; merah berada di atas.",
-      "referenceUrl": "https://peraturan.bpk.go.id/Details/38661/uu-no-24-tahun-2009"
+      "explanation": "Pasal 4 ayat (1) UU Nomor 24 Tahun 2009 menempatkan merah di atas putih dan menyatakan kedua bagiannya berukuran sama.",
+      "referenceUrl": "https://peraturan.bpk.go.id/Download/27970/UU%20Nomor%2024%20Tahun%202009.pdf"
     },
     {
       "category": "TWK",
@@ -659,94 +659,6 @@
       ],
       "explanation": "Relasinya disiplin ilmu dengan objek utama pembahasannya.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TKP",
-      "topic": "Jejaring kerja",
-      "source": "2026",
-      "prompt": "Dua bagian pembuatan denah kunjungan mendefinisikan jam penggunaan ruang secara berbeda. Bagaimana mencapai hasil bersama?",
-      "options": [
-        "Gunakan dua definisi dalam laporan dengan label yang jelas",
-        "Minta setiap pihak mengirimkan dasar definisinya agar dapat ditinjau",
-        "Pakai angka dari unit dengan anggota paling banyak",
-        "Bandingkan contoh, sepakati definisi, dan dokumentasikan cara menyesuaikan data lama",
-        "Satukan data dan abaikan selisih definisi"
-      ],
-      "weights": [
-        3,
-        4,
-        2,
-        5,
-        1
-      ],
-      "explanation": "Satuan dan definisi yang sama dibutuhkan untuk bekerja dan menilai keluaran bersama. Dalam kasus pembuatan denah kunjungan, respons berbobot 5 adalah: bandingkan contoh, sepakati definisi, dan dokumentasikan cara menyesuaikan data lama.",
-      "referenceUrl": "https://apps-denpasar.bkn.go.id/kms/law:uu_nomor_20_tahun_2023"
-    },
-    {
-      "category": "TKP",
-      "topic": "Teknologi informasi",
-      "source": "2026",
-      "prompt": "Di sistem pelabelan inventaris museum ditemukan laporan titik yang merujuk kode benda secara berbeda. Apa yang perlu dilakukan sebelum angka tersebut digunakan?",
-      "options": [
-        "Pilih angka paling kecil untuk berjaga-jaga",
-        "Beri label bahwa angka hanya bersifat sementara",
-        "Ambil sampel dan periksa dengan pemilik data",
-        "Samakan definisi dan periode bersama pengelola inventaris, cocokkan data sumber, dan catat keputusan",
-        "Gabungkan angka tanpa memastikan definisi"
-      ],
-      "weights": [
-        2,
-        3,
-        4,
-        5,
-        1
-      ],
-      "explanation": "Perbedaan definisi dan versi harus diselesaikan sebelum keputusan bergantung pada data. Dalam kasus sistem pelabelan inventaris museum, respons berbobot 5 adalah: samakan definisi dan periode bersama pengelola inventaris, cocokkan data sumber, dan catat keputusan.",
-      "referenceUrl": "https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022"
-    },
-    {
-      "category": "TKP",
-      "topic": "Sosial budaya",
-      "source": "2026",
-      "prompt": "Keluarga dan guru tidak sepakat tentang makna istilah lokal ketika membicarakan cara perkenalan murid. Bagaimana menyusun bahan komunikasi?",
-      "options": [
-        "Hapus bagian yang berbeda agar tidak terlihat konflik",
-        "Tulis istilah yang paling dikenal agar pembaca paham",
-        "Ganti istilah berdasarkan kebiasaan editor tanpa verifikasi",
-        "Gunakan dua istilah dengan catatan singkat dan minta masukan",
-        "Simpan istilah yang penting, jelaskan konteks, dan minta kedua pihak meninjau padanannya"
-      ],
-      "weights": [
-        1,
-        3,
-        2,
-        4,
-        5
-      ],
-      "explanation": "Makna dapat diperjelas tanpa menghapus pengetahuan dari pihak yang menggunakannya. Dalam kasus sekolah sore, respons berbobot 5 adalah: simpan istilah yang penting, jelaskan konteks, dan minta kedua pihak meninjau padanannya.",
-      "referenceUrl": "https://www.bkn.go.id/storage/2022/10/SURAT-EDARAN-KEPALA-BKN-NOMOR-14-TAHUN-2022-TENTANG-NILAI-NILAI-CORE-VALUES-ASN-BERAKHLAK-DAN-PERWUJUDAN-PERILAKU-INSAN-BKN-DI-LINGKUNGAN-BADAN-KEPEGAWAIAN-NEGARA.pdf"
-    },
-    {
-      "category": "TKP",
-      "topic": "Profesionalisme",
-      "source": "2026",
-      "prompt": "Anda harus menyampaikan pendapat teknis tentang penyajian laporan biaya survei, tetapi hal itu di luar keahlian Anda. Bagaimana menjawab?",
-      "options": [
-        "Tunda jawaban dengan alasan perlu memeriksa aturan",
-        "Arahkan penanya ke petugas yang berwenang",
-        "Nyatakan bagian yang pasti dan minta verifikasi pihak yang kompeten dengan waktu tindak lanjut",
-        "Buat jawaban seolah-olah telah disetujui ahli",
-        "Beri asumsi tanpa penanda selain kata mungkin"
-      ],
-      "weights": [
-        3,
-        4,
-        5,
-        1,
-        2
-      ],
-      "explanation": "Mengakui batas kompetensi menjaga akurasi dan tetap memberi jalur penyelesaian. Dalam kasus penyajian laporan biaya survei, respons berbobot 5 adalah: nyatakan bagian yang pasti dan minta verifikasi pihak yang kompeten dengan waktu tindak lanjut.",
-      "referenceUrl": "https://bpsdm.kemenkum.go.id/artikel-bpsdm/kode-etik-dan-kode-perilaku-pegawai-asn-kemenkum"
     }
   ]
 }

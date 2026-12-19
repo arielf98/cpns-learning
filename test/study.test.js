@@ -118,6 +118,20 @@ test('the curated built-in bank still starts a full CAT with 110 distinct items'
     attempt.items.filter(item => item.category === category).length), [30, 35, 45]);
 });
 
+test('the corrected TKP rubric gives a second payment the lowest score after choices are shuffled', async t => {
+  const { sql, request } = await fixture(t, { seed: true, limit: 1 });
+  sql.exec("DELETE FROM questions WHERE id <> 'tkp-076'");
+
+  const attempt = await request('/attempts', { mode: 'study', category: 'TKP' });
+  const choice = attempt.items[0].options.findIndex(option => option.startsWith('Menyarankan pembayaran kedua'));
+  assert.ok(choice >= 0);
+  await request(`/attempts/${attempt.id}/open`, { index: 0 });
+  const result = await request(`/attempts/${attempt.id}/answer`, { index: 0, choice });
+
+  assert.equal(result.items[0].answer.points, 1);
+  assert.match(result.items[0].explanation, /biaya ganda/);
+});
+
 test('import keeps distinct diagrams with the same instructions and rejects a reused diagram', async t => {
   const { request } = await fixture(t, { role: 'admin' });
   const diagram = {

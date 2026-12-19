@@ -20,7 +20,7 @@
         0
       ],
       "explanation": "Pasal 20 ayat 4 menempatkan pengesahan pada Presiden.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -42,7 +42,7 @@
         0
       ],
       "explanation": "DPD memiliki fungsi pertimbangan dalam kategori RUU yang disebutkan.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -64,7 +64,7 @@
         5
       ],
       "explanation": "Pasal 28E ayat 3 mencakup tiga kebebasan tersebut.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -86,7 +86,7 @@
         5
       ],
       "explanation": "UU mengatur fungsi bahasa pengantar pendidikan dalam ranah resmi.",
-      "referenceUrl": "https://peraturan.bpk.go.id/Details/38661/uu-no-24-tahun-2009"
+      "referenceUrl": "https://peraturan.bpk.go.id/Download/27970/UU%20Nomor%2024%20Tahun%202009.pdf"
     },
     {
       "category": "TWK",
@@ -108,7 +108,7 @@
         0
       ],
       "explanation": "Nama media yang dikutip dalam tulisan, seperti majalah, surat kabar, atau jurnal, ditulis dengan huruf miring.",
-      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-huruf/huruf-miring/"
+      "referenceUrl": "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/SK_EYD_Edisi_V_16082022.pdf"
     },
     {
       "category": "TWK",
@@ -152,7 +152,7 @@
         0
       ],
       "explanation": "Perppu yang tidak mendapat persetujuan DPR harus dicabut.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -174,7 +174,7 @@
         0
       ],
       "explanation": "Pasal 28F mengatur komunikasi dan hak atas informasi.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -196,29 +196,7 @@
         0
       ],
       "explanation": "Alinea pertama menilai penjajahan bertentangan dengan perikemanusiaan dan perikeadilan.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
-    },
-    {
-      "category": "TWK",
-      "topic": "Integritas",
-      "source": "2026",
-      "prompt": "Mitra pemasok suku cadang mengirim bukti tambahan setelah batas penilaian. Apa penerapan integritas yang tepat?",
-      "options": [
-        "Konfirmasi aturan pengecualian kepada pengawas sebelum menindaklanjuti",
-        "Tambahkan penilaian khusus karena mitra sudah lama bekerja sama",
-        "Gunakan ketentuan yang sama untuk semua, catat waktu penerimaan, dan jelaskan keputusan",
-        "Simpan bukti sebagai catatan tanpa memberi tahu pengirim",
-        "Ubah waktu penerimaan agar penilaian bisa lanjut"
-      ],
-      "weights": [
-        0,
-        0,
-        5,
-        0,
-        0
-      ],
-      "explanation": "Ketentuan tenggat dan perlakuan setara mencegah pemberian keuntungan sepihak.",
-      "referenceUrl": "https://bpsdm.kemenkum.go.id/artikel-bpsdm/kode-etik-dan-kode-perilaku-pegawai-asn-kemenkum"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -240,7 +218,7 @@
         0
       ],
       "explanation": "Pengawasan berfokus pada pelaksanaan, sedangkan legislasi dan anggaran memiliki fungsi lain.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -262,7 +240,7 @@
         0
       ],
       "explanation": "Pasal 28D ayat 2 memberi hak bekerja dan memperoleh imbalan serta perlakuan yang adil dan layak.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -284,7 +262,7 @@
         0
       ],
       "explanation": "Ambang suara dihitung terhadap seluruh anggota MPR.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -306,7 +284,7 @@
         5
       ],
       "explanation": "Dalam ragam baku, bentuk yang digunakan adalah praktik.",
-      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/"
+      "referenceUrl": "https://kbbi.kemendikdasmen.go.id/entri/praktik"
     },
     {
       "category": "TWK",
@@ -328,7 +306,7 @@
         0
       ],
       "explanation": "Larangan ini tertuang dalam Pasal 7C.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -350,7 +328,7 @@
         0
       ],
       "explanation": "Pasal 24C ayat 3 menentukan masing-masing tiga usulan dari MA, DPR, dan Presiden.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -372,7 +350,7 @@
         5
       ],
       "explanation": "Pasal 37 ayat 5 melindungi bentuk NKRI dari perubahan melalui mekanisme itu.",
-      "referenceUrl": "https://jdih.dpr.go.id/UUD_1945_Perubahan-kompilasi.pdf"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -486,28 +464,6 @@
     },
     {
       "category": "TIU",
-      "topic": "Padanan kata",
-      "source": "2026",
-      "prompt": "Koleksi : katalog :: buku ilmiah : …",
-      "options": [
-        "ilustrasi sampul",
-        "lembar kosong",
-        "indeks",
-        "tanda tangan penulis",
-        "nomor telepon"
-      ],
-      "weights": [
-        0,
-        0,
-        5,
-        0,
-        0
-      ],
-      "explanation": "Katalog membantu pencarian dalam koleksi, indeks membantu pencarian topik di dalam buku.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TIU",
       "topic": "Silogisme",
       "source": "2026",
       "prompt": "Catatan kebun riset Lombok menunjukkan tidak semua tumbuhan kebun termasuk tanaman bersertifikat. Apa pernyataan yang setara secara logis?",
@@ -571,28 +527,6 @@
         5
       ],
       "explanation": "Hubungan wadah memasak dan komponen yang memberikan panas.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TIU",
-      "topic": "Padanan kata",
-      "source": "2026",
-      "prompt": "Bendung : mengatur aliran air :: pintu putar : …",
-      "options": [
-        "mengatur aliran orang",
-        "mencatat arah angin",
-        "memperkuat arus listrik",
-        "mempercepat cahaya",
-        "mengubah bentuk air"
-      ],
-      "weights": [
-        5,
-        0,
-        0,
-        0,
-        0
-      ],
-      "explanation": "Keduanya membantu mengatur arus yang melewati suatu jalur.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
     },
     {
@@ -663,28 +597,6 @@
     },
     {
       "category": "TKP",
-      "topic": "Pelayanan publik",
-      "source": "2026",
-      "prompt": "Pengumuman loket kartu perjalanan dipahami berbeda oleh beberapa pekerja giliran malam. Umpan balik mana yang perlu diutamakan?",
-      "options": [
-        "Minta pengguna menjelaskan bagian yang membingungkan dan uji ulang petunjuk setelah diperbaiki",
-        "Buang keluhan karena dianggap tidak mewakili pemohon lain",
-        "Tambahkan petunjuk panjang tanpa menguji pemahaman",
-        "Minta warga membaca ulang dokumen lama sampai mengerti",
-        "Tawarkan ringkasan petunjuk dan kumpulkan pertanyaan umum"
-      ],
-      "weights": [
-        5,
-        1,
-        3,
-        2,
-        4
-      ],
-      "explanation": "Uji pemahaman menunjukkan apakah perubahan informasi benar-benar membantu. Dalam kasus loket kartu perjalanan, respons berbobot 5 adalah: minta pengguna menjelaskan bagian yang membingungkan dan uji ulang petunjuk setelah diperbaiki.",
-      "referenceUrl": "https://jdih.komdigi.go.id/index.php/produk_hukum/view/id/147/t/undangundang%20nomor%2025%20tahun%202009%20tanggal%2018%20juli%202009"
-    },
-    {
-      "category": "TKP",
       "topic": "Teknologi informasi",
       "source": "2026",
       "prompt": "Sistem aplikasi pencocokan jadwal hakim meminta semua petugas masuk dengan satu akun bersama. Alternatif administrasi yang lebih tepat?",
@@ -703,50 +615,6 @@
         4
       ],
       "explanation": "Akun individual mendukung jejak aktivitas dan akses berdasarkan tanggung jawab. Dalam kasus aplikasi pencocokan jadwal hakim, respons berbobot 5 adalah: gunakan akun per petugas dengan tingkat akses sesuai tugas dan proses pemberhentian akses.",
-      "referenceUrl": "https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022"
-    },
-    {
-      "category": "TKP",
-      "topic": "Jejaring kerja",
-      "source": "2026",
-      "prompt": "Ketika jalur masuk dan keluar tidak boleh saling silang, pekerjaan pembuatan denah kunjungan tidak dapat lanjut sesuai jadwal. Apa tindakan koordinasi terbaik?",
-      "options": [
-        "Ajukan jadwal pengganti dan cek kapasitas kedua tim",
-        "Laporkan hambatan kepada koordinator dan tunggu penugasan",
-        "Tunda seluruh kegiatan tanpa memeriksa bagian yang masih mungkin",
-        "Pindahkan pekerjaan ke pihak lain tanpa diskusi",
-        "Bahas dampak dengan pengelola gedung dan pemandu acara, pilih keluaran minimum, dan susun ulang langkah yang masih bisa berjalan"
-      ],
-      "weights": [
-        4,
-        3,
-        2,
-        1,
-        5
-      ],
-      "explanation": "Koordinasi berbasis ketergantungan mengurangi dampak penundaan. Dalam kasus pembuatan denah kunjungan, respons berbobot 5 adalah: bahas dampak dengan pengelola gedung dan pemandu acara, pilih keluaran minimum, dan susun ulang langkah yang masih bisa berjalan.",
-      "referenceUrl": "https://apps-denpasar.bkn.go.id/kms/law:uu_nomor_20_tahun_2023"
-    },
-    {
-      "category": "TKP",
-      "topic": "Teknologi informasi",
-      "source": "2026",
-      "prompt": "Pembaruan sistem pelabelan inventaris museum berpotensi mengubah berkas yang terhubung ke kode benda. Persiapan pemulihan yang paling tepat?",
-      "options": [
-        "Ubah data terlebih dahulu dan baru cari salinan",
-        "Cadangkan data dan catat versi yang ingin dipulihkan",
-        "Simpan salinan di perangkat pribadi tanpa kendali akses",
-        "Ekspor data penting walaupun belum diuji",
-        "Uji salinan cadangan dan langkah pengembalian pada contoh terpisah sebelum perubahan"
-      ],
-      "weights": [
-        1,
-        4,
-        2,
-        3,
-        5
-      ],
-      "explanation": "Cadangan berguna ketika prosedur pemulihannya benar-benar dapat dijalankan. Dalam kasus sistem pelabelan inventaris museum, respons berbobot 5 adalah: uji salinan cadangan dan langkah pengembalian pada contoh terpisah sebelum perubahan.",
       "referenceUrl": "https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022"
     }
   ]

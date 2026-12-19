@@ -113,28 +113,6 @@
     {
       "category": "TWK",
       "topic": "Nasionalisme",
-      "source": "2026",
-      "prompt": "Majalah sekolah hendak menerbitkan foto arsip komunitas adat. Langkah apa yang menunjukkan penghargaan terhadap warisan budaya?",
-      "options": [
-        "Serahkan penjelasan sejarah kepada sponsor cetak",
-        "Gunakan unggahan ulang yang paling populer",
-        "Cukup beri keterangan bahwa foto bertema kebudayaan Indonesia",
-        "Ubah keterangan foto agar terlihat mewakili semua daerah",
-        "Pastikan izin dan atribusi serta minta komunitas meninjau keterangan sensitif"
-      ],
-      "weights": [
-        0,
-        0,
-        0,
-        0,
-        5
-      ],
-      "explanation": "Pelestarian yang menghormati pemilik pengetahuan menjaga izin, konteks, dan pengakuan asal.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TWK",
-      "topic": "Nasionalisme",
       "source": "Tryout",
       "prompt": "Organisasi diaspora diminta mempromosikan makanan Indonesia pada pertemuan kebudayaan. Pilihan apa yang menjaga kepentingan bersama?",
       "options": [
@@ -329,28 +307,6 @@
       ],
       "explanation": "Penggunaan bahasa asing dapat melayani komunikasi tanpa menghilangkan akses atau identitas bahasa nasional.",
       "referenceUrl": "https://www.detik.com/edu/detikpedia/d-7581288/50-contoh-soal-skd-cpns-2024-lengkap-ada-twk-tiu-dan-tkp/amp"
-    },
-    {
-      "category": "TWK",
-      "topic": "Nasionalisme",
-      "source": "2024",
-      "prompt": "Seorang peserta lomba antardaerah menerima pesan bahwa peserta wilayah lain harus disingkirkan demi gengsi daerah. Tindakan yang paling tepat?",
-      "options": [
-        "Balas dengan propaganda tandingan",
-        "Sebarkan pesan untuk mempermalukan pengirim",
-        "Tolak ajakan dan salurkan dugaan pelanggaran melalui mekanisme lomba",
-        "Ajak panitia membuat peringkat terpisah berdasarkan asal",
-        "Diam dan ikuti permintaan agar konflik tidak terlihat"
-      ],
-      "weights": [
-        0,
-        0,
-        5,
-        0,
-        0
-      ],
-      "explanation": "Kebanggaan daerah selaras dengan kebangsaan apabila persaingan tetap sehat dan setiap peserta diperlakukan adil.",
-      "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
     },
     {
       "category": "TWK",
@@ -1038,22 +994,22 @@
       "category": "TWK",
       "topic": "Bela negara",
       "source": "Tryout",
-      "prompt": "Pusat pelayanan darurat meminta pengumpulan keluhan warga dalam beberapa bahasa. Apa dukungan yang sesuai kemampuan warga bilingual?",
+      "prompt": "Pusat pelayanan darurat menerima terjemahan sukarela dari warga bilingual. Sebelum disebarkan, langkah yang paling tepat adalah …",
       "options": [
-        "Bantu menerjemahkan informasi yang disetujui petugas tanpa menambah janji",
-        "Kirim data pribadi lengkap kepada relawan penerjemah umum",
-        "Ubah isi substantif agar warga lebih tenang",
-        "Gunakan istilah teknis persis tanpa mengecek pemahaman",
-        "Terjemahkan berita dari sumber yang tidak diketahui"
+        "Menyebarkannya segera karena penerjemah menguasai dua bahasa",
+        "Menghapus istilah teknis agar pesan terdengar lebih menenangkan",
+        "Membandingkan terjemahan dengan naskah resmi, mengklarifikasi istilah kepada petugas, dan menyimpan versi yang disetujui",
+        "Mengirim naskah dan seluruh data pribadi kepada grup penerjemah umum",
+        "Mengganti isi substantif agar sesuai dugaan kebutuhan warga"
       ],
       "weights": [
+        0,
+        0,
         5,
-        0,
-        0,
         0,
         0
       ],
-      "explanation": "Terjemahan membantu pelayanan jika akurat dan menghormati informasi yang harus dilindungi.",
+      "explanation": "Pemeriksaan terhadap naskah sumber dan persetujuan petugas mencegah perubahan makna dalam komunikasi darurat.",
       "referenceUrl": "https://tirto.id/contoh-soal-cat-bkn-skd-cpns-dan-jawabannya-gEU6"
     },
     {
@@ -1120,7 +1076,7 @@
         0
       ],
       "explanation": "Pasal 36A menyebut Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1142,7 +1098,7 @@
         0
       ],
       "explanation": "Pasal 1 ayat 3 menempatkan kekuasaan publik dalam kerangka hukum.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1164,7 +1120,7 @@
         0
       ],
       "explanation": "Pasal 24A ayat 1 membedakan pengujian oleh MA dari kewenangan MK atas undang-undang terhadap UUD.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1186,7 +1142,7 @@
         0
       ],
       "explanation": "MK menguji undang-undang terhadap UUD pada tingkat pertama dan terakhir dengan putusan final.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1208,7 +1164,7 @@
         0
       ],
       "explanation": "Pasal 37 ayat 1 menetapkan ambang pengusul sebesar sekurang-kurangnya sepertiga anggota MPR.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1230,7 +1186,7 @@
         0
       ],
       "explanation": "Pasal 35 berkaitan dengan bendera dan Pasal 36B berkaitan dengan lagu kebangsaan.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1252,7 +1208,7 @@
         0
       ],
       "explanation": "Pasal 23 ayat 3 menentukan pemerintah menjalankan APBN tahun lalu.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1274,7 +1230,7 @@
         0
       ],
       "explanation": "Pasal 20 ayat 5 mengatur konsekuensi 30 hari setelah persetujuan bersama.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1296,7 +1252,7 @@
         0
       ],
       "explanation": "Pasal 6A ayat 1 menyatakan pemilihan langsung satu pasangan oleh rakyat.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1318,7 +1274,7 @@
         0
       ],
       "explanation": "Pasal 28D ayat 3 menjamin kesempatan yang sama bagi setiap warga negara dalam pemerintahan.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1340,7 +1296,7 @@
         0
       ],
       "explanation": "Pasal 29 ayat 2 memberikan jaminan kemerdekaan beragama dan beribadat.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1362,7 +1318,7 @@
         5
       ],
       "explanation": "Pasal 18B ayat 2 mengatur pengakuan masyarakat hukum adat dan hak tradisionalnya dengan persyaratan.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1384,7 +1340,7 @@
         0
       ],
       "explanation": "Pasal 31 ayat 1 memuat hak warga negara untuk mendapatkan pendidikan.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1406,7 +1362,7 @@
         0
       ],
       "explanation": "Pasal 32 ayat 2 melindungi posisi bahasa daerah sebagai kekayaan budaya nasional.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1428,7 +1384,7 @@
         0
       ],
       "explanation": "Pasal 33 ayat 3 mengaitkan penguasaan oleh negara dengan kemakmuran rakyat.",
-      "referenceUrl": "https://www.dpr.go.id/dokumen/jdih/undang-undang-dasar"
+      "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
@@ -1472,7 +1428,7 @@
         0
       ],
       "explanation": "Gelar dipisahkan dari nama dengan koma dan unsur singkatan gelar diakhiri tanda titik.",
-      "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
+      "referenceUrl": "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/SK_EYD_Edisi_V_16082022.pdf"
     },
     {
       "category": "TWK",
@@ -1494,7 +1450,7 @@
         0
       ],
       "explanation": "Gabungan tanggung jawab dirangkaikan ketika mendapat awalan dan akhiran sekaligus.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+      "referenceUrl": "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/SK_EYD_Edisi_V_16082022.pdf"
     },
     {
       "category": "TWK",
@@ -1516,19 +1472,19 @@
         0
       ],
       "explanation": "Nama hari memakai huruf kapital, sedangkan kata hari bukan bagian dari nama diri.",
-      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/"
+      "referenceUrl": "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/SK_EYD_Edisi_V_16082022.pdf"
     },
     {
       "category": "TWK",
       "topic": "Bahasa Indonesia",
       "source": "2024",
-      "prompt": "Bentuk kalimat manakah yang paling jelas menempatkan Dini sebagai orang yang selesai memeriksa rekap?",
+      "prompt": "Pada kalimat manakah nama Dini disebut sebagai subjek pada anak kalimat yang menyatakan pemeriksaan rekap?",
       "options": [
-        "Ketua Tim memeriksa rekap setelah Dini menandatangani laporan.",
-        "Selesai memeriksa rekap Ketua Tim, Dini menandatangani laporan.",
-        "Setelah Dini selesai memeriksa rekap, Ketua Tim menandatangani laporan.",
-        "Setelah selesai memeriksa rekap, Ketua Tim menandatangani laporan Dini.",
-        "Rekap Dini diperiksa Ketua Tim sebelum ia selesai memeriksa laporan."
+        "Ketua tim memeriksa rekap setelah Dini menandatangani laporan.",
+        "Selesai memeriksa rekap ketua tim, Dini menandatangani laporan.",
+        "Setelah Dini selesai memeriksa rekap, ketua tim menandatangani laporan.",
+        "Setelah selesai memeriksa rekap, ketua tim menandatangani laporan Dini.",
+        "Rekap Dini diperiksa ketua tim sebelum ia selesai memeriksa laporan."
       ],
       "weights": [
         0,
@@ -1537,14 +1493,14 @@
         0,
         0
       ],
-      "explanation": "Anak kalimat pertama menyatakan Dini sebagai pemeriksa dengan jelas.",
+      "explanation": "Anak kalimat “Setelah Dini selesai memeriksa rekap” menyebut Dini secara eksplisit. Ketua tim menjadi subjek induk kalimat dan melakukan tindakan yang berbeda.",
       "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
     },
     {
       "category": "TWK",
       "topic": "Bahasa Indonesia",
       "source": "2026",
-      "prompt": "Pilih kalimat yang memakai kata sapaan Anda secara tepat.",
+      "prompt": "Pada kalimat yang menggunakan sapaan “Anda”, opsi mana yang tepat dalam semua penggunaan huruf kapital?",
       "options": [
         "apakah Anda sudah menyiapkan kartu peserta?",
         "Apakah Anda sudah membawa bukti pendaftaran?",
@@ -1559,8 +1515,8 @@
         0,
         0
       ],
-      "explanation": "Kata ganti sapaan Anda berhuruf kapital. Kata umum lainnya tetap memakai huruf kecil.",
-      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/"
+      "explanation": "Huruf awal kalimat dan huruf pertama sapaan Anda harus kapital. Opsi yang dimulai dengan “apakah” sudah menulis sapaan dengan benar, tetapi huruf awal kalimatnya masih kecil.",
+      "referenceUrl": "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/SK_EYD_Edisi_V_16082022.pdf"
     },
     {
       "category": "TWK",
@@ -1626,13 +1582,13 @@
         0
       ],
       "explanation": "Koma memisahkan pengantar dari petikan, huruf awal petikan lengkap kapital, dan titik berada di dalam tanda petik.",
-      "referenceUrl": "https://tirto.id/contoh-soal-cat-bkn-skd-cpns-dan-jawabannya-gEU6"
+      "referenceUrl": "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/SK_EYD_Edisi_V_16082022.pdf"
     },
     {
       "category": "TWK",
       "topic": "Bahasa Indonesia",
       "source": "2026",
-      "prompt": "Pilih penulisan unsur rincian yang sesuai untuk kalimat ini.",
+      "prompt": "Persyaratan pendaftaran mencakup formulir serta fotokopi identitas dan bukti pembayaran. Opsi mana yang menuliskan ketiga dokumen itu dengan tanda koma sesuai EYD?",
       "options": [
         "Warga membawa, formulir, fotokopi identitas dan bukti pembayaran.",
         "Warga membawa formulir, fotokopi, identitas dan bukti pembayaran.",
@@ -1647,8 +1603,8 @@
         0,
         5
       ],
-      "explanation": "Tanda koma memisahkan unsur pemerincian, termasuk sebelum dan pada daftar tiga unsur.",
-      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/"
+      "explanation": "Tanda koma memisahkan tiga unsur perincian, termasuk sebelum kata “dan” yang mengantar unsur terakhir. Fotokopi identitas merupakan satu unsur.",
+      "referenceUrl": "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/SK_EYD_Edisi_V_16082022.pdf"
     },
     {
       "category": "TWK",
@@ -1692,7 +1648,7 @@
         0
       ],
       "explanation": "Huruf kapital dipakai pada nama bangsa, yaitu Indonesia. Kata bangsa adalah kata umum.",
-      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/"
+      "referenceUrl": "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/SK_EYD_Edisi_V_16082022.pdf"
     },
     {
       "category": "TWK",
@@ -1736,7 +1692,7 @@
         0
       ],
       "explanation": "Titik dua mengikuti pernyataan lengkap sebelum rincian. Jangan memisahkan predikat dari objek dengan titik dua.",
-      "referenceUrl": "https://tirto.id/contoh-soal-cat-bkn-skd-cpns-dan-jawabannya-gEU6"
+      "referenceUrl": "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/SK_EYD_Edisi_V_16082022.pdf"
     },
     {
       "category": "TWK",
@@ -1852,11 +1808,11 @@
       "category": "TIU",
       "topic": "Padanan kata",
       "source": "2026",
-      "prompt": "Akar : menyerap :: stomata : …",
+      "prompt": "Akar : menyerap air :: stomata : …",
       "options": [
         "menyimpan benih",
         "menambatkan pohon",
-        "pertukaran gas",
+        "memungkinkan pertukaran gas",
         "melindungi buah",
         "menarik penyerbuk"
       ],
@@ -1867,7 +1823,7 @@
         0,
         0
       ],
-      "explanation": "Akar menyerap air dan mineral. Stomata memberi jalur pertukaran gas.",
+      "explanation": "Akar menyerap air. Stomata merupakan pori pada tumbuhan yang memungkinkan pertukaran gas.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
     },
     {
@@ -2269,28 +2225,6 @@
     {
       "category": "TKP",
       "topic": "Pelayanan publik",
-      "source": "Tryout",
-      "prompt": "Kartu antrean digital menampilkan nomor ganda ketika tamu mulai memasuki loket. Apa tindakan Anda?",
-      "options": [
-        "Cocokkan catatan kedatangan, jelaskan masalah, dan terbitkan urutan sementara yang dapat dicek",
-        "Layani orang yang paling dekat dengan petugas",
-        "Panggil nomor berikutnya sambil menunggu perbaikan",
-        "Saat nomor ganda dipanggil, tanyakan urutan kedatangan dan catat pengaduan",
-        "Suruh semua tamu mengambil nomor baru tanpa mempertimbangkan kedatangan"
-      ],
-      "weights": [
-        5,
-        1,
-        3,
-        4,
-        2
-      ],
-      "explanation": "Urutan dapat dipulihkan dengan data dan pemberitahuan yang transparan. Respons terbaik: cocokkan catatan kedatangan, jelaskan masalah, dan terbitkan urutan sementara yang dapat dicek. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://www.detik.com/edu/detikpedia/d-7581288/50-contoh-soal-skd-cpns-2024-lengkap-ada-twk-tiu-dan-tkp/amp"
-    },
-    {
-      "category": "TKP",
-      "topic": "Pelayanan publik",
       "source": "2026",
       "prompt": "Pemohon menanyakan status bantuan saudaranya dan menyatakan sudah diberi izin secara lisan. Apa tindakan Anda?",
       "options": [
@@ -2331,28 +2265,6 @@
       ],
       "explanation": "Konfirmasi yang dilakukan sebelum transaksi mencegah pembayaran keliru. Respons terbaik: tahan permintaan pembayaran, periksa tarif resmi, dan koreksi seluruh kanal yang keliru. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
       "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
-    },
-    {
-      "category": "TKP",
-      "topic": "Pelayanan publik",
-      "source": "Tryout",
-      "prompt": "Seorang pemohon lansia mengikuti tautan lama pada brosur dan tiba setelah loket tutup. Apa tindakan Anda?",
-      "options": [
-        "Minta pemohon mengikuti instruksi yang ada di pintu",
-        "Abaikan karena jam pelayanan telah berakhir",
-        "Periksa kebutuhan, jelaskan jalur alternatif yang tersedia, dan laporkan brosur agar diperbarui",
-        "Sebut jam resmi untuk kedatangan berikutnya",
-        "Bantu menetapkan jadwal terbaru dan beri petunjuk tertulis"
-      ],
-      "weights": [
-        2,
-        1,
-        5,
-        3,
-        4
-      ],
-      "explanation": "Pelayanan responsif menyelesaikan kebutuhan saat ini dan mencegah kesalahan terulang. Respons terbaik: periksa kebutuhan, jelaskan jalur alternatif yang tersedia, dan laporkan brosur agar diperbarui. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://www.youtube.com/watch?v=2MwEC3JasuI"
     },
     {
       "category": "TKP",
@@ -2479,11 +2391,11 @@
       "weights": [
         3,
         5,
-        2,
         1,
+        2,
         4
       ],
-      "explanation": "Pra-verifikasi menghemat perjalanan tanpa menjanjikan hasil tanpa dasar. Respons terbaik: tinjau daftar persyaratan bersama lewat kanal resmi dan jelaskan bagian yang masih perlu pemeriksaan. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
+      "explanation": "Peninjauan awal lewat kanal resmi membantu warga menghindari perjalanan sia-sia. Jelaskan bagian yang masih harus diperiksa. Meminta warga datang tanpa informasi mengurangi manfaat layanan, sedangkan menjamin hasil sebelum penilaian juga memberikan kepastian palsu.",
       "referenceUrl": "https://tirto.id/contoh-soal-cat-bkn-skd-cpns-dan-jawabannya-gEU6"
     },
     {
@@ -2687,28 +2599,6 @@
     {
       "category": "TKP",
       "topic": "Pelayanan publik",
-      "source": "2024",
-      "prompt": "Pemohon meminta surat mendesak karena rumahnya terbakar. Ada prosedur percepatan dengan bukti alternatif. Apa tindakan Anda?",
-      "options": [
-        "Jelaskan bukti alternatif, bantu pengajuan, dan ikuti jalur percepatan yang tercatat",
-        "Tetapkan prioritas tanpa catatan supaya cepat",
-        "Sampaikan prosedur biasa sambil mencatat alasan mendesak",
-        "Abaikan permintaan karena dokumen pokok hilang",
-        "Cek apakah atasan dapat menyetujui percepatan hari itu"
-      ],
-      "weights": [
-        5,
-        2,
-        3,
-        1,
-        4
-      ],
-      "explanation": "Penggunaan pengecualian yang sah menggabungkan empati dan pertanggungjawaban. Respons terbaik: jelaskan bukti alternatif, bantu pengajuan, dan ikuti jalur percepatan yang tercatat. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
-    },
-    {
-      "category": "TKP",
-      "topic": "Pelayanan publik",
       "source": "Tryout",
       "prompt": "Warga menerima dua nomor referensi untuk laporan yang sama. Apa tindakan Anda?",
       "options": [
@@ -2785,13 +2675,13 @@
         "Jelaskan alasan, langkah perbaikan, dan tenggat melalui pesan yang jelas"
       ],
       "weights": [
-        1,
-        3,
         2,
+        3,
+        1,
         4,
         5
       ],
-      "explanation": "Status seharusnya membantu pemohon mengetahui tindakan selanjutnya. Respons terbaik: jelaskan alasan, langkah perbaikan, dan tenggat melalui pesan yang jelas. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
+      "explanation": "Status harus disertai alasan, cara memperbaiki, dan tenggat yang berlaku. Menunggu pertanyaan menunda bantuan. Mengubah status tanpa dasar justru memberi informasi yang keliru tentang keputusan permohonan.",
       "referenceUrl": "https://www.detik.com/edu/detikpedia/d-7581288/50-contoh-soal-skd-cpns-2024-lengkap-ada-twk-tiu-dan-tkp/amp"
     },
     {
@@ -3215,28 +3105,6 @@
     {
       "category": "TKP",
       "topic": "Jejaring kerja",
-      "source": "2024",
-      "prompt": "Mitra menyampaikan bahwa bahasa teknis dalam rapat membuat perwakilan warga kesulitan mengikuti. Apa tindakan Anda?",
-      "options": [
-        "Tutup kesempatan bicara agar jadwal terjaga",
-        "Sederhanakan materi dan sediakan sesi tanya jawab sebelum keputusan penting",
-        "Minta perwakilan mencari sendiri arti istilah",
-        "Bagikan ringkasan dengan istilah yang lebih sederhana",
-        "Tawarkan penjelasan setelah rapat"
-      ],
-      "weights": [
-        1,
-        5,
-        2,
-        4,
-        3
-      ],
-      "explanation": "Menyesuaikan komunikasi memungkinkan partisipasi yang bermakna. Respons terbaik: sederhanakan materi dan sediakan sesi tanya jawab sebelum keputusan penting. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
-    },
-    {
-      "category": "TKP",
-      "topic": "Jejaring kerja",
       "source": "Tryout",
       "prompt": "Satu cabang membutuhkan bantuan tetapi tidak menyebut tugas mana yang harus didahulukan. Apa tindakan Anda?",
       "options": [
@@ -3343,28 +3211,6 @@
       ],
       "explanation": "Koordinasi cepat mencegah risiko sambil menjaga kelanjutan acara. Respons terbaik: pertemukan pihak terkait untuk menilai keselamatan, jadwal, dan rencana tempat pengganti. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TKP",
-      "topic": "Jejaring kerja",
-      "source": "2024",
-      "prompt": "Mitra publikasi menukar jadwal tayang sehingga kampanye bersama mendahului kesiapan layanan. Apa tindakan Anda?",
-      "options": [
-        "Biarkan unggahan tayang agar jangkauan tidak hilang",
-        "Beritakan layanan telah siap meskipun staf belum menerima petunjuk",
-        "Minta publikasi ditahan sampai layanan siap",
-        "Siapkan balasan untuk warga yang menghubungi lebih awal",
-        "Minta penyesuaian jadwal, beri waktu kesiapan yang realistis, dan siapkan pesan alternatif"
-      ],
-      "weights": [
-        2,
-        1,
-        4,
-        3,
-        5
-      ],
-      "explanation": "Kesiapan kanal dan jadwal publikasi perlu diselaraskan agar warga tidak bingung. Respons terbaik: minta penyesuaian jadwal, beri waktu kesiapan yang realistis, dan siapkan pesan alternatif. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
     },
     {
       "category": "TKP",
@@ -3567,28 +3413,6 @@
     {
       "category": "TKP",
       "topic": "Sosial budaya",
-      "source": "2024",
-      "prompt": "Tamu dari daerah baru keliru memahami sapaan akrab sebagai ejekan. Apa tindakan Anda?",
-      "options": [
-        "Jelaskan perbedaan gaya di akhir acara",
-        "Abaikan karena orang setempat sudah terbiasa",
-        "Hentikan penggunaan sapaan tersebut selama rapat",
-        "Tertawakan kesalahpahaman di depan tamu",
-        "Klarifikasi makna dengan tenang dan usulkan sapaan yang disepakati"
-      ],
-      "weights": [
-        4,
-        2,
-        3,
-        1,
-        5
-      ],
-      "explanation": "Klarifikasi dan pilihan sapaan bersama mencegah pengulangan konflik. Respons terbaik: klarifikasi makna dengan tenang dan usulkan sapaan yang disepakati. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
-    },
-    {
-      "category": "TKP",
-      "topic": "Sosial budaya",
       "source": "Tryout",
       "prompt": "Panggung acara hanya dapat dicapai lewat tangga dan salah satu pengisi menggunakan alat mobilitas. Apa tindakan Anda?",
       "options": [
@@ -3673,28 +3497,6 @@
       ],
       "explanation": "Peraturan yang disepakati transparan mengurangi perselisihan tanpa menyingkirkan kelompok. Respons terbaik: ajak perwakilan merancang alokasi waktu dan aturan bersama yang bisa dievaluasi. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
       "referenceUrl": "https://www.detik.com/edu/detikpedia/d-7581288/50-contoh-soal-skd-cpns-2024-lengkap-ada-twk-tiu-dan-tkp/amp"
-    },
-    {
-      "category": "TKP",
-      "topic": "Sosial budaya",
-      "source": "2026",
-      "prompt": "Dalam tur, guru melihat siswa menirukan aksen teman sampai temannya tidak mau bicara. Apa tindakan Anda?",
-      "options": [
-        "Hentikan ejekan, dukung siswa yang terdampak, dan bahas cara hormat terhadap variasi bahasa",
-        "Ingatkan seluruh kelompok untuk menjaga sikap",
-        "Pindahkan siswa yang terdampak untuk mengakhiri gangguan",
-        "Anggap candaan sebagai bagian belajar budaya",
-        "Tegur perilaku dan ajak bicara setelah tur"
-      ],
-      "weights": [
-        5,
-        3,
-        2,
-        1,
-        4
-      ],
-      "explanation": "Intervensi mengutamakan martabat dan pencegahan pengulangan. Respons terbaik: hentikan ejekan, dukung siswa yang terdampak, dan bahas cara hormat terhadap variasi bahasa. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
     },
     {
       "category": "TKP",
@@ -3897,28 +3699,6 @@
     {
       "category": "TKP",
       "topic": "Sosial budaya",
-      "source": "2024",
-      "prompt": "Kelompok memasak ingin menampung beragam pantangan makanan dalam kegiatan bersama. Apa tindakan Anda?",
-      "options": [
-        "Hilangkan tanda bahan agar menu terlihat seragam",
-        "Kumpulkan kebutuhan lewat kanal privat dan beri label bahan serta pilihan yang setara",
-        "Sediakan daftar bahan untuk menu utama",
-        "Tawarkan beberapa menu dan tanyakan kecocokannya",
-        "Minta peserta membawa makanan bila berbeda kebutuhan"
-      ],
-      "weights": [
-        1,
-        5,
-        3,
-        4,
-        2
-      ],
-      "explanation": "Pilihan setara dan informasi bahan mendukung partisipasi serta keamanan. Respons terbaik: kumpulkan kebutuhan lewat kanal privat dan beri label bahan serta pilihan yang setara. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
-    },
-    {
-      "category": "TKP",
-      "topic": "Sosial budaya",
       "source": "Tryout",
       "prompt": "Dalam acara kerja bakti, peserta baru enggan meminta bantuan karena tidak mengenal bahasa yang biasa digunakan. Apa tindakan Anda?",
       "options": [
@@ -3985,28 +3765,6 @@
     {
       "category": "TKP",
       "topic": "Sosial budaya",
-      "source": "Tryout",
-      "prompt": "Pameran membutuhkan relawan dan pendaftaran daring belum menjangkau warga yang literasinya rendah. Apa tindakan Anda?",
-      "options": [
-        "Sebarkan video singkat cara mendaftar",
-        "Sediakan satu meja bantuan pada jam tertentu",
-        "Tawarkan pendaftaran hanya melalui kenalan panitia",
-        "Buka pendaftaran luring dengan bantuan membaca dan gunakan kriteria seleksi yang sama",
-        "Hapus kesempatan warga yang terlambat tahu karena tidak mengakses aplikasi"
-      ],
-      "weights": [
-        3,
-        4,
-        2,
-        5,
-        1
-      ],
-      "explanation": "Saluran alternatif memperluas akses tanpa mengubah keadilan seleksi. Respons terbaik: buka pendaftaran luring dengan bantuan membaca dan gunakan kriteria seleksi yang sama. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://tirto.id/contoh-soal-cat-bkn-skd-cpns-dan-jawabannya-gEU6"
-    },
-    {
-      "category": "TKP",
-      "topic": "Sosial budaya",
       "source": "2026",
       "prompt": "Perpustakaan hendak meminta peserta berbicara tentang budaya keluarga namun beberapa tidak nyaman. Apa tindakan Anda?",
       "options": [
@@ -4029,28 +3787,6 @@
     {
       "category": "TKP",
       "topic": "Teknologi informasi",
-      "source": "2024",
-      "prompt": "Ruang kerja hendak memakai layanan terjemahan daring untuk draf yang memuat identitas pemohon. Apa tindakan Anda?",
-      "options": [
-        "Samarkan identitas lalu minta pemeriksaan penyedia yang boleh digunakan",
-        "Terjemahkan manual bagian sensitif dengan bantuan petugas",
-        "Gunakan layanan yang diizinkan dengan data minimum dan tinjau hasil sebelum diedarkan",
-        "Bagikan tautan draf terbuka agar banyak orang menerjemahkan",
-        "Unggah draf utuh ke akun pribadi agar cepat"
-      ],
-      "weights": [
-        4,
-        3,
-        5,
-        1,
-        2
-      ],
-      "explanation": "Pemilihan alat dan minimisasi data menjaga privasi serta mutu terjemahan. Respons terbaik: gunakan layanan yang diizinkan dengan data minimum dan tinjau hasil sebelum diedarkan. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
-    },
-    {
-      "category": "TKP",
-      "topic": "Teknologi informasi",
       "source": "Tryout",
       "prompt": "Sistem antrean baru gagal dalam uji dengan pembaca layar. Apa tindakan Anda?",
       "options": [
@@ -4069,28 +3805,6 @@
       ],
       "explanation": "Uji akses yang nyata diperlukan agar layanan digital dapat digunakan secara mandiri. Respons terbaik: catat hambatan, benahi bersama pengguna, dan pertahankan jalur lama sampai fungsi penting lolos uji. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
       "referenceUrl": "https://www.detik.com/edu/detikpedia/d-7581288/50-contoh-soal-skd-cpns-2024-lengkap-ada-twk-tiu-dan-tkp/amp"
-    },
-    {
-      "category": "TKP",
-      "topic": "Teknologi informasi",
-      "source": "2026",
-      "prompt": "Komputer bersama masih menampilkan berkas identitas setelah petugas beralih giliran. Apa tindakan Anda?",
-      "options": [
-        "Ambil foto tampilan untuk grup obrolan umum",
-        "Ingatkan semua staf untuk mengunci layar",
-        "Pindahkan berkas ke folder bersama semua pegawai",
-        "Amankan layar, laporkan kejadian, dan tinjau penutupan sesi serta penyimpanan berkas",
-        "Tutup berkas dan beri tahu petugas sebelumnya"
-      ],
-      "weights": [
-        1,
-        3,
-        2,
-        5,
-        4
-      ],
-      "explanation": "Pengamanan segera dan perbaikan alur mengurangi paparan data berulang. Respons terbaik: amankan layar, laporkan kejadian, dan tinjau penutupan sesi serta penyimpanan berkas. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
     },
     {
       "category": "TKP",
@@ -4139,28 +3853,6 @@
     {
       "category": "TKP",
       "topic": "Teknologi informasi",
-      "source": "2026",
-      "prompt": "Dashboard baru menampilkan angka total yang berbeda dari laporan bulanan. Apa tindakan Anda?",
-      "options": [
-        "Lacak definisi dan versi sumber, tahan publikasi, lalu koreksi bersama pemilik data",
-        "Beri label sementara pada dashboard",
-        "Pilihan aman adalah selalu memilih angka terkecil",
-        "Ganti judul dashboard agar perbedaan tidak tampak",
-        "Bandingkan sampel angka dengan laporan bulanan"
-      ],
-      "weights": [
-        5,
-        3,
-        2,
-        1,
-        4
-      ],
-      "explanation": "Pemeriksaan asal data dan definisi menuntaskan perbedaan secara dapat diaudit. Respons terbaik: lacak definisi dan versi sumber, tahan publikasi, lalu koreksi bersama pemilik data. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TKP",
-      "topic": "Teknologi informasi",
       "source": "2024",
       "prompt": "Pegawai melihat formulir daring meminta NIK meski layanan itu cukup dengan nomor referensi. Apa tindakan Anda?",
       "options": [
@@ -4201,28 +3893,6 @@
       ],
       "explanation": "Kanal resmi dan akses minimum membatasi penyebaran informasi. Respons terbaik: gunakan kanal berbagi resmi dengan penerima dan hak akses yang sesuai. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
       "referenceUrl": "https://www.detik.com/edu/detikpedia/d-7581288/50-contoh-soal-skd-cpns-2024-lengkap-ada-twk-tiu-dan-tkp/amp"
-    },
-    {
-      "category": "TKP",
-      "topic": "Teknologi informasi",
-      "source": "2026",
-      "prompt": "Aplikasi loket akan diperbarui dan mode luring belum pernah diuji. Apa tindakan Anda?",
-      "options": [
-        "Hapus versi lama sebelum uji pengganti",
-        "Jalankan pembaruan serempak saat loket buka",
-        "Uji pembaruan dan skenario luring, siapkan pemulihan, lalu jadwalkan perubahan",
-        "Pemberitahuan dikirim sebelum pembaruan dilakukan",
-        "Cadangkan konfigurasi dan rencanakan pemasangan di luar jam layanan"
-      ],
-      "weights": [
-        1,
-        2,
-        5,
-        3,
-        4
-      ],
-      "explanation": "Uji dan rencana pemulihan mengurangi risiko berhentinya layanan. Respons terbaik: uji pembaruan dan skenario luring, siapkan pemulihan, lalu jadwalkan perubahan. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
     },
     {
       "category": "TKP",
@@ -4513,28 +4183,6 @@
     {
       "category": "TKP",
       "topic": "Profesionalisme",
-      "source": "Tryout",
-      "prompt": "Batas laporan besok sementara satu kumpulan data belum terverifikasi. Apa tindakan Anda?",
-      "options": [
-        "Salin data periode lama dengan tanggal baru",
-        "Ajukan perpanjangan dengan alasan dan siapkan draf parsial",
-        "Masukkan perkiraan tanpa label agar laporan tampak lengkap",
-        "Pisahkan hasil terverifikasi, jelaskan bagian belum pasti, dan beri waktu pembaruan",
-        "Kirim ringkasan data yang tersedia tanpa menyimpulkan bagian kosong"
-      ],
-      "weights": [
-        1,
-        4,
-        2,
-        5,
-        3
-      ],
-      "explanation": "Pelaporan tepat waktu tetap harus menunjukkan keterbatasan bukti. Respons terbaik: pisahkan hasil terverifikasi, jelaskan bagian belum pasti, dan beri waktu pembaruan. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://tirto.id/contoh-soal-cat-bkn-skd-cpns-dan-jawabannya-gEU6"
-    },
-    {
-      "category": "TKP",
-      "topic": "Profesionalisme",
       "source": "2026",
       "prompt": "Anda menerima tugas baru dengan kriteria keberhasilan yang belum jelas. Apa tindakan Anda?",
       "options": [
@@ -4553,50 +4201,6 @@
       ],
       "explanation": "Kesepakatan awal mengurangi salah arah dan mempermudah evaluasi. Respons terbaik: klarifikasi hasil, batas waktu, dan siapa peninjau sebelum mengunci rencana kerja. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TKP",
-      "topic": "Profesionalisme",
-      "source": "Tryout",
-      "prompt": "Selisih kecil ditemukan pada perhitungan menjelang dokumen resmi dikirim. Apa tindakan Anda?",
-      "options": [
-        "Ubah pembulatan agar total cocok tanpa melacak selisih",
-        "Biarkan jika hasil akhirnya masih masuk akal",
-        "Tandai bagian yang perlu diperiksa dalam catatan internal",
-        "Tahan pengiriman dan laporkan kemungkinan selisih",
-        "Periksa asal selisih, koreksi, dan minta pemeriksaan ulang sebelum pengiriman"
-      ],
-      "weights": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "explanation": "Pemeriksaan sebab dan validasi ulang menjaga akurasi dokumen resmi. Respons terbaik: periksa asal selisih, koreksi, dan minta pemeriksaan ulang sebelum pengiriman. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://www.youtube.com/watch?v=2MwEC3JasuI"
-    },
-    {
-      "category": "TKP",
-      "topic": "Profesionalisme",
-      "source": "2024",
-      "prompt": "Rapat evaluasi menunjukkan mutu turun setelah target jumlah pekerjaan dinaikkan. Apa tindakan Anda?",
-      "options": [
-        "Bandingkan data volume dan kesalahan, lalu uji penyesuaian yang terukur",
-        "Abaikan kesalahan kecil pastikan kuota terpenuhi",
-        "Tambah pemeriksaan di bagian yang paling sering gagal",
-        "Usulkan penurunan target sambil meminta ukuran mutu",
-        "Ganti definisi kesalahan agar hasil tampak stabil"
-      ],
-      "weights": [
-        5,
-        2,
-        3,
-        4,
-        1
-      ],
-      "explanation": "Evaluasi yang baik menimbang volume dan mutu secara bersamaan. Respons terbaik: bandingkan data volume dan kesalahan, lalu uji penyesuaian yang terukur. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
     },
     {
       "category": "TKP",
@@ -4652,7 +4256,7 @@
         "Cari pengganti dan bagikan materi inti",
         "Jadwal ulang bagian yang hanya bisa ditangani pengajar utama",
         "Lanjutkan dengan topik yang tidak dikuasai tanpa persiapan",
-        "Evaluasi kapasitas pengganti dan sesuaikan sesi agar tujuan utama dapat dicapai"
+        "Evaluasi kapasitas pengganti, beri tahu peserta, dan sesuaikan sesi agar tujuan utama tetap tercapai"
       ],
       "weights": [
         2,
@@ -4661,7 +4265,7 @@
         1,
         5
       ],
-      "explanation": "Usaha pemulihan perlu menjaga mutu dan komunikasi kepada peserta. Respons terbaik: evaluasi kapasitas pengganti dan sesuaikan sesi agar tujuan utama dapat dicapai. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
+      "explanation": "Pemulihan yang baik menjaga mutu, memberi tahu peserta tentang perubahan, dan menyesuaikan sesi agar tujuan utama tetap tercapai.",
       "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
     },
     {
@@ -4711,28 +4315,6 @@
     {
       "category": "TKP",
       "topic": "Profesionalisme",
-      "source": "2024",
-      "prompt": "Dalam pertemuan daring, Anda menyadari angka yang baru disampaikan salah. Apa tindakan Anda?",
-      "options": [
-        "Beri tanda agar dibahas saat rapat berikutnya",
-        "Abaikan supaya presentasi tidak terganggu",
-        "Koreksi segera, jelaskan angka yang benar, dan perbarui catatan rapat",
-        "Ubah salinan acuan tanpa memberi tahu peserta",
-        "Sampaikan koreksi lewat pesan setelah rapat"
-      ],
-      "weights": [
-        3,
-        2,
-        5,
-        1,
-        4
-      ],
-      "explanation": "Koreksi terbuka mencegah peserta memakai angka yang salah. Respons terbaik: koreksi segera, jelaskan angka yang benar, dan perbarui catatan rapat. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
-    },
-    {
-      "category": "TKP",
-      "topic": "Profesionalisme",
       "source": "Tryout",
       "prompt": "Admin baru menerima keluhan berulang tanpa memahami dasar kebijakannya. Apa tindakan Anda?",
       "options": [
@@ -4778,72 +4360,6 @@
       "category": "TKP",
       "topic": "Profesionalisme",
       "source": "2024",
-      "prompt": "Pemberi tugas memberi komentar umum bahwa presentasi “belum siap”. Apa tindakan Anda?",
-      "options": [
-        "Tanyakan bagian yang perlu diperbaiki dan buat draf revisi",
-        "Hanya mengganti warna dan tata letak",
-        "Minta contoh kekurangan, sepakati revisi prioritas, dan tentukan waktu peninjauan",
-        "Pertahankan presentasi karena komentar tidak rinci",
-        "Hubungi rekan untuk mendapat masukan umum"
-      ],
-      "weights": [
-        4,
-        2,
-        5,
-        1,
-        3
-      ],
-      "explanation": "Umpan balik perlu diterjemahkan menjadi perbaikan yang dapat ditinjau. Respons terbaik: minta contoh kekurangan, sepakati revisi prioritas, dan tentukan waktu peninjauan. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
-    },
-    {
-      "category": "TKP",
-      "topic": "Profesionalisme",
-      "source": "Tryout",
-      "prompt": "Kegiatan hampir selesai tetapi satu risiko operasional belum memiliki penanggung jawab. Apa tindakan Anda?",
-      "options": [
-        "Biarkan orang yang pertama menemukannya menangani sendiri",
-        "Catat risiko, minta penanggung jawab, dan uji tindakan mitigasi sebelum penutupan",
-        "Ajukan pemilik risiko kepada koordinator",
-        "Hapus risiko dari catatan karena kegiatan hampir selesai",
-        "Cantumkan risiko dalam evaluasi akhir"
-      ],
-      "weights": [
-        2,
-        5,
-        4,
-        1,
-        3
-      ],
-      "explanation": "Risiko tanpa pemilik perlu dikelola sebelum keputusan penutupan. Respons terbaik: catat risiko, minta penanggung jawab, dan uji tindakan mitigasi sebelum penutupan. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://www.detik.com/edu/detikpedia/d-7581288/50-contoh-soal-skd-cpns-2024-lengkap-ada-twk-tiu-dan-tkp/amp"
-    },
-    {
-      "category": "TKP",
-      "topic": "Profesionalisme",
-      "source": "2026",
-      "prompt": "Anda menerima draf bagus dari rekan tetapi kutipan pendukung belum jelas sumbernya. Apa tindakan Anda?",
-      "options": [
-        "Tunda draf untuk dibahas bersama editor",
-        "Tambahkan sembarang sumber yang tampak relevan",
-        "Minta rekan menambahkan daftar sumber dan waktu pemeriksaan",
-        "Terbitkan karena mutu tulisan secara umum baik",
-        "Tandai kutipan dan periksa sumber sebelum memberi persetujuan, sambil melanjutkan perbaikan bagian lain"
-      ],
-      "weights": [
-        3,
-        2,
-        4,
-        1,
-        5
-      ],
-      "explanation": "Mutu publikasi mencakup bukti yang dapat ditelusuri. Respons terbaik: tandai kutipan dan periksa sumber sebelum memberi persetujuan, sambil melanjutkan perbaikan bagian lain. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TKP",
-      "topic": "Profesionalisme",
-      "source": "2024",
       "prompt": "Seseorang meminta Anda meninjau lima dokumen tambahan saat giliran jaga segera berakhir. Apa tindakan Anda?",
       "options": [
         "Catat dokumen yang belum dibuka",
@@ -4861,28 +4377,6 @@
       ],
       "explanation": "Serah terima menjaga kesinambungan dan menghindari pemeriksaan yang terburu-buru. Respons terbaik: nilai kebutuhan mendesak dan serahkan sisa pemeriksaan dengan status serta penanggung jawab jelas. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
       "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
-    },
-    {
-      "category": "TKP",
-      "topic": "Profesionalisme",
-      "source": "Tryout",
-      "prompt": "Tim menunda pencatatan masalah kecil yang berulang karena masing-masing cepat diatasi. Apa tindakan Anda?",
-      "options": [
-        "Tutup kanal laporan untuk mengurangi gangguan",
-        "Mulai catat peristiwa baru untuk evaluasi",
-        "Ingatkan staf tentang cara penanganan sementara",
-        "Rekap frekuensinya, cari pola akar masalah, dan uji perbaikan proses",
-        "Biarkan karena tiap masalah cepat selesai"
-      ],
-      "weights": [
-        1,
-        4,
-        3,
-        5,
-        2
-      ],
-      "explanation": "Kejadian kecil yang berulang dapat menjadi hambatan sistemik. Respons terbaik: rekap frekuensinya, cari pola akar masalah, dan uji perbaikan proses. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://www.youtube.com/watch?v=2MwEC3JasuI"
     },
     {
       "category": "TKP",
@@ -4975,28 +4469,6 @@
     {
       "category": "TKP",
       "topic": "Anti radikalisme",
-      "source": "Tryout",
-      "prompt": "Panitia menemukan ajakan daring yang memuat ancaman spesifik pada acara besok. Apa tindakan Anda?",
-      "options": [
-        "Beri tahu koordinator dan minta ia menentukan tindak lanjut",
-        "Hubungi akun pengancam untuk menantangnya",
-        "Sebarkan pesan ancaman ke grup panitia yang luas",
-        "Simpan data relevan sambil menunggu arahan",
-        "Simpan bukti secara terbatas dan segera hubungi penanggung jawab keamanan atau otoritas berwenang"
-      ],
-      "weights": [
-        4,
-        1,
-        2,
-        3,
-        5
-      ],
-      "explanation": "Ancaman spesifik perlu ditangani cepat melalui jalur berwenang dengan bukti yang terjaga. Respons terbaik: simpan bukti secara terbatas dan segera hubungi penanggung jawab keamanan atau otoritas berwenang. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://tirto.id/contoh-soal-cat-bkn-skd-cpns-dan-jawabannya-gEU6"
-    },
-    {
-      "category": "TKP",
-      "topic": "Anti radikalisme",
       "source": "2026",
       "prompt": "Bahan pelatihan mencantumkan satu agama sebagai indikator tunggal ancaman. Apa tindakan Anda?",
       "options": [
@@ -5063,28 +4535,6 @@
     {
       "category": "TKP",
       "topic": "Anti radikalisme",
-      "source": "2026",
-      "prompt": "Sebuah video lama dipakai sebagai bukti konflik baru dan memicu permintaan balasan kekerasan. Apa tindakan Anda?",
-      "options": [
-        "Bagikan tautan klarifikasi dan minta anggota berhenti meneruskan video",
-        "Tanyakan sumber kepada pengunggah dan tunda berbagi",
-        "Dukung tindakan balasan sebelum konteks jelas",
-        "Sebarkan video bersama tanda tanya agar banyak orang memeriksa",
-        "Periksa tanggal serta konteks, sebarkan koreksi dari sumber tepercaya, dan laporkan ajakan kekerasan"
-      ],
-      "weights": [
-        4,
-        3,
-        1,
-        2,
-        5
-      ],
-      "explanation": "Koreksi fakta perlu dibarengi penanganan terhadap ajakan yang membahayakan. Respons terbaik: periksa tanggal serta konteks, sebarkan koreksi dari sumber tepercaya, dan laporkan ajakan kekerasan. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TKP",
-      "topic": "Anti radikalisme",
       "source": "2024",
       "prompt": "Forum sekolah ingin mencegah perundungan dengan tema perbedaan pandangan. Apa tindakan Anda?",
       "options": [
@@ -5107,28 +4557,6 @@
     {
       "category": "TKP",
       "topic": "Anti radikalisme",
-      "source": "Tryout",
-      "prompt": "Rekan tersinggung oleh pemberitaan konflik dan mulai membuat generalisasi terhadap penduduk wilayah tertentu. Apa tindakan Anda?",
-      "options": [
-        "Alihkan diskusi dari isu itu untuk meredakan nada",
-        "Ajak membahas sumber dan dampak generalisasi secara pribadi serta gunakan data yang dapat diperiksa",
-        "Abaikan meskipun tuduhan mulai menyebar",
-        "Tegur generalisasi dan ajukan sumber berita yang lengkap",
-        "Balas dengan generalisasi terhadap wilayah rekan"
-      ],
-      "weights": [
-        3,
-        5,
-        2,
-        4,
-        1
-      ],
-      "explanation": "Dialog berbasis bukti membantu mengurangi prasangka tanpa mempermalukan pihak lain. Respons terbaik: ajak membahas sumber dan dampak generalisasi secara pribadi serta gunakan data yang dapat diperiksa. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://tirto.id/contoh-soal-cat-bkn-skd-cpns-dan-jawabannya-gEU6"
-    },
-    {
-      "category": "TKP",
-      "topic": "Anti radikalisme",
       "source": "2026",
       "prompt": "Pusat komunitas hendak menolak penyewa karena pakaian yang dianggap menandakan pandangan tertentu. Apa tindakan Anda?",
       "options": [
@@ -5147,28 +4575,6 @@
       ],
       "explanation": "Ketentuan yang sah diterapkan setara berdasarkan kegiatan dan bukti. Respons terbaik: gunakan kriteria penggunaan fasilitas yang objektif dan evaluasi risiko dari bukti kegiatan. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TKP",
-      "topic": "Anti radikalisme",
-      "source": "2024",
-      "prompt": "Sebuah kelompok menyabotase diskusi daring dengan pesan yang memusuhi kelompok tertentu. Apa tindakan Anda?",
-      "options": [
-        "Sebarkan identitas semua peserta untuk mencari pelaku",
-        "Jeda forum sambil mencari moderator tambahan",
-        "Aktifkan moderasi sesuai aturan, simpan bukti seperlunya, dan lanjutkan forum dengan akses yang terjaga",
-        "Hapus sesi untuk selamanya tanpa evaluasi",
-        "Membatasi akun pengganggu dan mengingatkan aturan"
-      ],
-      "weights": [
-        1,
-        3,
-        5,
-        2,
-        4
-      ],
-      "explanation": "Moderasi proporsional melindungi forum dan peserta tanpa memperluas paparan. Respons terbaik: aktifkan moderasi sesuai aturan, simpan bukti seperlunya, dan lanjutkan forum dengan akses yang terjaga. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
     },
     {
       "category": "TKP",
@@ -5212,50 +4618,6 @@
         1
       ],
       "explanation": "Tanggapan yang proporsional merawat dialog dan mencegah normalisasi stigma. Respons terbaik: klarifikasi batas acara secara sopan dan beri ruang koreksi serta tanggapan yang aman. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
-    },
-    {
-      "category": "TKP",
-      "topic": "Anti radikalisme",
-      "source": "Tryout",
-      "prompt": "Warga merasa takut mengikuti rapat setelah menerima pesan yang merendahkan latar keyakinannya. Apa tindakan Anda?",
-      "options": [
-        "Minta warga menghindari topik demi kelancaran rapat",
-        "Hubungi moderator untuk menegakkan aturan rapat",
-        "Baca pesan pribadi di depan forum tanpa izin",
-        "Tawarkan dukungan aman, jelaskan mekanisme laporan, dan atur partisipasi yang nyaman bagi warga",
-        "Tawarkan kehadiran daring secara privat"
-      ],
-      "weights": [
-        2,
-        4,
-        1,
-        5,
-        3
-      ],
-      "explanation": "Respons yang baik mengembalikan akses dan kendali kepada pihak terdampak. Respons terbaik: tawarkan dukungan aman, jelaskan mekanisme laporan, dan atur partisipasi yang nyaman bagi warga. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://tirto.id/contoh-soal-cat-bkn-skd-cpns-dan-jawabannya-gEU6"
-    },
-    {
-      "category": "TKP",
-      "topic": "Anti radikalisme",
-      "source": "2026",
-      "prompt": "Pembuat materi mengusulkan latihan mengidentifikasi ekstremisme dari cara berpakaian pada gambar. Apa tindakan Anda?",
-      "options": [
-        "Ganti latihan dengan penilaian contoh perilaku dan bukti yang bisa diperiksa",
-        "Tambahkan catatan bahwa gambar tidak menentukan perilaku",
-        "Hapus gambar dan minta tinjauan dari fasilitator",
-        "Jadikan pakaian sebagai indikator utama karena mudah dinilai",
-        "Putar gambar dengan kelompok berbeda agar lebih bervariasi"
-      ],
-      "weights": [
-        5,
-        3,
-        4,
-        1,
-        2
-      ],
-      "explanation": "Visibilitas identitas bukan dasar yang tepat untuk menilai risiko kekerasan. Respons terbaik: ganti latihan dengan penilaian contoh perilaku dan bukti yang bisa diperiksa. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
     },
     {
@@ -5345,50 +4707,6 @@
       ],
       "explanation": "Konteks dan dialog membantu pembelajaran tanpa membiarkan bahasa merendahkan begitu saja. Respons terbaik: berikan konteks sejarah, beri ruang masukan, dan rumuskan pilihan bahasa yang menghormati semua. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
       "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
-    },
-    {
-      "category": "TKP",
-      "topic": "Anti radikalisme",
-      "source": "Tryout",
-      "prompt": "Kelompok warga ingin menilai apakah pertemuan lintas budaya mengurangi prasangka. Apa tindakan Anda?",
-      "options": [
-        "Sebarkan jawaban pribadi agar peserta saling menilai",
-        "Minta peserta memberi contoh pengalaman pada akhir pertemuan",
-        "Gunakan umpan balik sukarela dan anonim serta ukur perubahan sebelum dan sesudah kegiatan",
-        "Beri nilai toleransi pada setiap peserta berdasarkan latar belakang",
-        "Catat jumlah peserta dan tingkat kehadiran"
-      ],
-      "weights": [
-        1,
-        4,
-        5,
-        2,
-        3
-      ],
-      "explanation": "Penilaian yang aman memisahkan identitas dari evaluasi dampak program. Respons terbaik: gunakan umpan balik sukarela dan anonim serta ukur perubahan sebelum dan sesudah kegiatan. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://www.youtube.com/watch?v=2MwEC3JasuI"
-    },
-    {
-      "category": "TKP",
-      "topic": "Anti radikalisme",
-      "source": "2026",
-      "prompt": "Sebuah pesan berantai menuduh komunitas tertentu menjadi penyebab semua gangguan di lingkungan. Apa tindakan Anda?",
-      "options": [
-        "Verifikasi sumber, sampaikan koreksi secara proporsional, dan laporkan konten jika melanggar aturan",
-        "Susun daftar anggota komunitas untuk diawasi",
-        "Minta anggota berhenti meneruskan pesan sampai ada hasil verifikasi",
-        "Hubungi pengirim dan minta rujukan yang dapat diperiksa",
-        "Bagikan pesan untuk menanyakan apakah tuduhannya benar"
-      ],
-      "weights": [
-        5,
-        1,
-        4,
-        3,
-        2
-      ],
-      "explanation": "Menahan penyebaran dan mengoreksi informasi mengurangi stigma serta menjaga keselamatan sosial. Respons terbaik: verifikasi sumber, sampaikan koreksi secara proporsional, dan laporkan konten jika melanggar aturan. Pilihan lain memberi penanganan yang lebih terbatas atau meningkatkan risiko.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
     },
     {
       "category": "TIU",
@@ -5497,7 +4815,7 @@
         0,
         5
       ],
-      "explanation": "Laju gabungan 9 + 18 bagian dari 162 koleksi per jam, sehingga waktu 162 ÷ 27 = 6 jam.",
+      "explanation": "Praba menyelesaikan 1/18 koleksi per jam dan Tari 1/9 koleksi per jam. Laju mereka bersama adalah 1/18 + 1/9 = 1/6 koleksi per jam. Satu koleksi selesai dalam 6 jam.",
       "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
     },
     {
