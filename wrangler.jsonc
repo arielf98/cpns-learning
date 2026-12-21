@@ -17,5 +17,12 @@
       "database_name": "ruang-skd-kemenlu",
       "database_id": "d0f2e778-a8bb-4b30-ac32-06afdbfe0954"
     }
-  ]
+  ],
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
+  
+}
 }
