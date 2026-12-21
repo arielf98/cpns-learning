@@ -21,7 +21,11 @@ npm run account -- --local user peserta@example.com "Nama peserta"
 
 Perintah akun menghasilkan kata sandi acak dan menampilkannya sekali di terminal. Jika perintah dijalankan lagi untuk peran yang sama, kata sandi diperbarui dan semua sesinya berakhir.
 
-## Deploy ke Cloudflare
+## Deployment melalui GitHub
+
+Ruang SKD diterbitkan ke Cloudflare hanya melalui pipeline yang terhubung ke GitHub. Jalankan `node --test`, periksa perubahan, lalu commit dan push ke GitHub. Periksa status pipeline dan hasilnya di situs. Jangan menjalankan `wrangler deploy` atau `npm run deploy` secara manual, termasuk saat pipeline gagal.
+
+## Penyiapan awal database dan akun
 
 1. Jalankan `npm ci`, `npx wrangler login`, lalu `npx wrangler d1 create ruang-skd-kemenlu`.
 2. Ganti ID contoh di `wrangler.jsonc` dengan ID database dari Cloudflare. Jika Wrangler menawarkan menambahkan binding secara otomatis, lewati pilihan tersebut karena binding `DB` sudah tercantum.
@@ -33,7 +37,7 @@ Perintah akun menghasilkan kata sandi acak dan menampilkannya sekali di terminal
    npm run account -- --remote user peserta@example.com "Nama peserta"
    ```
 
-4. Jalankan `npm run build` untuk memeriksa bundel dan `npm run deploy` untuk menerbitkan Worker. Buka URL yang dicetak Wrangler dan bagikan login peserta secara privat.
+4. Setelah aplikasi tersedia melalui pipeline GitHub, bagikan login peserta secara privat.
 
 Aplikasi menyediakan satu akun per peran, tanpa pendaftaran publik. Gunakan langkah pembuatan akun yang sama bila kata sandi perlu diganti. Konfigurasi deployment menyertakan binding D1 dan aset publik. [Dokumentasi D1](https://developers.cloudflare.com/d1/reference/migrations/) · [Dokumentasi Workers Static Assets](https://developers.cloudflare.com/workers/runtime-apis/bindings/assets/)
 
