@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ruang-skd",
   "main": "src/worker.js",
+  "workers_dev": false,
+  "preview_urls": false,
   "build": {
     "command": "node scripts/migrate-on-deploy.mjs"
   },
