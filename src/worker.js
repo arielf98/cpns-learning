@@ -1,11 +1,10 @@
 import { isDiagramPath, needsDiagram } from '../public/diagrams.js';
+import { format, subtestMinutes, practiceDurationMs } from '../public/timing.js';
 
-const format = { TWK: 30, TIU: 35, TKP: 45 };
 const limits = { TWK: 65, TIU: 80, TKP: 166 };
 const categories = Object.keys(format);
 const sessionMs = 7 * 24 * 60 * 60 * 1000;
 const catMs = 100 * 60 * 1000;
-const subtestMinutes = { TWK: 27, TIU: 32, TKP: 41 };
 const importMaxBytes = 512 * 1024;
 const importMaxQuestions = 500;
 
@@ -216,13 +215,11 @@ function publicAttempt(row) {
   const questions = JSON.parse(row.questions);
   const answers = JSON.parse(row.answers);
   const opened = JSON.parse(row.opened);
-  const study = row.mode === 'study';
-  const immediateFeedback = study || row.mode === 'free';
-  const activeIndex = questions.findIndex((_, index) => !answers[index]);
+  const immediateFeedback = row.mode === 'study' || row.mode === 'free';
   const items = questions.map((question, index) => {
-    if (study && !row.finished && index > activeIndex && activeIndex !== -1) return { category: question.category };
     const { id, category, topic, source, prompt, options, weights, explanation } = question;
-    const item = { id, category, topic, source, prompt, options, imagePath: question.imagePath, opened: opened[index] };
+    const item = { id, category, topic, source, prompt, options, imagePath: question.imagePath,
+      opened: typeof opened[index] === 'number' ? opened[index] : undefined };
     if (row.finished || (immediateFeedback && answers[index])) {
       return { ...item, weights, explanation, referenceUrl: question.referenceUrl, answer: answers[index] };
     }
@@ -256,25 +253,29 @@ async function studyTopics(db) {
 async function startPractice(db, user, input) {
   const { category, mode } = input;
   if (!categories.includes(category)) throw new ApiError(400, 'Pilih materi latihan.');
-  const timed = mode === 'subtest';
-  const topic = !timed && typeof input.topic === 'string' && input.topic ? input.topic : null;
+  const subtest = mode === 'subtest';
+  const topic = !subtest && typeof input.topic === 'string' && input.topic ? input.topic : null;
   const activeSubtest = "SELECT * FROM attempts WHERE role = ? AND mode = 'subtest' AND category = ? AND finished IS NULL";
-  if (timed) {
+  if (subtest) {
     await expire(db, user.role);
     const active = await one(db, activeSubtest, user.role, category);
     if (active) return publicAttempt(active);
   }
   const [rows, settings] = await Promise.all([
     all(db, 'SELECT * FROM questions WHERE active = 1 AND category = ? AND (? IS NULL OR topic = ?)', category, topic, topic),
-    timed ? null : studySettings(db),
+    subtest ? null : studySettings(db),
   ]);
   const pool = uniqueQuestions(shuffled(rows));
-  if (timed && pool.length < format[category]) {
+  if (subtest && pool.length < format[category]) {
     throw new ApiError(409, `Perlu ${format[category]} soal aktif ${category}. Saat ini tersedia ${pool.length}.`);
   }
   if (!pool.length) throw new ApiError(409, 'Belum ada soal aktif untuk materi ini.');
 
-  const size = timed ? format[category] : Math.min(settings.maxStudyQuestions, pool.length);
+  const requested = subtest ? format[category] : input.count ?? settings.maxStudyQuestions;
+  if (!subtest && (!Number.isSafeInteger(requested) || requested < 1 || requested > settings.maxStudyQuestions)) {
+    throw new ApiError(400, `Pilih antara 1 dan ${settings.maxStudyQuestions} soal.`);
+  }
+  const size = Math.min(requested, pool.length);
   const historyFilter = 'role = ? AND mode = ? AND category = ?';
   for (let attempt = 0; attempt < 3; attempt++) {
     const history = await all(db, `SELECT j.value ->> '$.prompt' AS prompt,
@@ -298,23 +299,25 @@ async function startPractice(db, user, input) {
     const selected = fewest === 0
       ? mix(round.map(item => item.row), Math.min(size, round.length))
       : shuffled(round.sort((a, b) => a.lastUsed - b.lastUsed).slice(0, size).map(item => item.row));
-    if (timed && selected.length < size) {
+    if ((subtest || input.count != null) && selected.length < size) {
       const remaining = ranked.filter(item => item.appearances > fewest)
         .sort((a, b) => a.appearances - b.appearances || a.lastUsed - b.lastUsed);
       selected.push(...remaining.slice(0, size - selected.length).map(item => item.row));
     }
     const id = crypto.randomUUID();
     const now = Date.now();
+    const deadline = subtest || (mode === 'study' && topic)
+      ? now + practiceDurationMs(category, selected.length) : null;
     // If another request created a session in this category, reselect with its questions in history.
     const result = await run(db, `INSERT INTO attempts(id, role, mode, category, topic, show_total, questions, started, deadline)
       SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?
       WHERE COALESCE((SELECT MAX(rowid) FROM attempts WHERE ${historyFilter}), 0) = ?
       ON CONFLICT DO NOTHING`,
     id, user.role, mode, category, topic, Number(mode === 'study' && input.showTotal === true),
-    JSON.stringify((timed ? shuffled(selected) : selected).map(snapshot)), now, timed ? now + subtestMinutes[category] * 60_000 : null,
+    JSON.stringify((subtest ? shuffled(selected) : selected).map(snapshot)), now, deadline,
     user.role, mode, category, latest);
     if (result.meta.changes) return publicAttempt(await getAttempt(db, user, id));
-    if (timed) {
+    if (subtest) {
       const active = await one(db, activeSubtest, user.role, category);
       if (active) return publicAttempt(active);
     }
@@ -357,19 +360,24 @@ async function changeAttempt(db, user, id, action, input) {
   const immediateFeedback = study || row.mode === 'free';
   if (!Number.isInteger(index) || !questions[index]) throw new ApiError(400, 'Nomor soal tidak valid.');
   const path = '$."' + index + '"';
-  if (immediateFeedback && answers[index]) return publicAttempt(row);
-  if (study && index !== questions.findIndex((_, position) => !answers[position])) {
-    throw new ApiError(409, 'Selesaikan soal sebelumnya dahulu.');
-  }
   if (action === 'open' && study) {
-    await run(db, 'UPDATE attempts SET opened = json_insert(opened, ?, ?) WHERE id = ? AND finished IS NULL',
-      path, now, id);
+    // A number is a running start time (also used by older sessions).
+    // Pause the previous clock, even when jumping to a checked question.
+    const clocks = JSON.parse(row.opened);
+    for (const [key, start] of Object.entries(clocks)) {
+      if (typeof start === 'number' && !answers[key]) clocks[key] = { elapsed: Math.max(0, now - start) };
+    }
+    if (!answers[index]) clocks[index] = now - (clocks[index]?.elapsed ?? 0);
+    const result = await run(db, 'UPDATE attempts SET opened = ? WHERE id = ? AND opened = ? AND finished IS NULL',
+      JSON.stringify(clocks), id, row.opened);
+    if (!result.meta.changes) throw new ApiError(409, 'Sesi berubah. Muat ulang untuk melanjutkan.');
   }
   if (action === 'answer') {
+    if (immediateFeedback && answers[index]) return publicAttempt(row);
     const choice = input.choice;
     if (!Number.isInteger(choice) || choice < 0 || choice > 4) throw new ApiError(400, 'Pilih satu jawaban.');
     const opened = JSON.parse(row.opened)[index];
-    if (study && opened == null) throw new ApiError(409, 'Buka soal sebelum menjawab.');
+    if (study && typeof opened !== 'number') throw new ApiError(409, 'Buka soal sebelum menjawab.');
     const answer = { choice, points: questions[index].weights[choice], elapsed: study ? Math.max(0, now - opened) : null };
     await run(db, `UPDATE attempts SET answers = CASE WHEN mode IN ('study', 'free')
       THEN json_insert(answers, ?, json(?)) ELSE json_set(answers, ?, json(?)) END

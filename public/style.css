@@ -225,7 +225,23 @@ a.history-row:hover .history-label strong { color: var(--blue-deep); text-decora
 .progress::-webkit-progress-value { background: var(--blue); border-radius: 999px; }
 .progress::-moz-progress-bar { background: var(--blue); border-radius: 999px; }
 .session-grid { display: grid; grid-template-columns: minmax(0, 1fr) 261px; gap: 14px; align-items: start; margin-top: 17px; }
-.study-grid { grid-template-columns: minmax(0, 1fr); max-width: 850px; }
+.review-list details { scroll-margin-top: calc(var(--header) + 12px); }
+.lesson { max-width: 760px; margin: 0 auto; overflow-wrap: anywhere; }
+.lesson > .panel { padding: clamp(15px, 3vw, 30px); }
+.lesson .question-prompt { margin-top: 0; }
+.lesson section { margin: 22px 0; }
+.lesson h3 { margin-bottom: 7px; font-size: 1.05rem; }
+.lesson p { line-height: 1.7; font-size: 1rem; white-space: pre-line; }
+.lesson p + p { margin-top: 12px; }
+.lesson-answer, .lesson-compare { padding: 15px; border-radius: 12px; }
+.lesson-answer { background: var(--teal-bg); color: #155d51; }
+.lesson-compare { background: var(--bg); }
+.lesson-options summary { cursor: pointer; color: var(--blue-deep); font-weight: 700; padding-block: 12px; }
+.lesson small { display: block; margin-top: 14px; color: var(--muted); }
+.lesson > .back-link { margin-top: 12px; }
+.explanation .btn { margin-top: 10px; }
+.question-actions [data-action="study-answer"] { flex-basis: 100%; }
+.question-actions .btn { flex-grow: 1; }
 .question-panel { padding: clamp(14px, 2.45vw, 25px); min-width: 0; }
 .question-meta { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .82rem; }
 .question-meta > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
@@ -264,12 +280,13 @@ button.option:hover, .option.selected { border-color: #8495ee; background: #f0f2
 .palette-heading { width: 100%; justify-content: space-between; padding: 3px 0 8px; min-height: 35px; font-size: .88rem; font-weight: 750; cursor: default; }
 .palette-heading span { display: inline-flex; align-items: center; gap: 5px; }
 .palette-heading span:last-child svg { display: none; }
-.palette-legend { display: flex; gap: 10px; color: var(--muted); font-size: .72rem; margin: 5px 0 8px; }
+.palette-legend { display: flex; flex-wrap: wrap; gap: 6px 10px; color: var(--muted); font-size: .72rem; margin: 5px 0 8px; }
 .palette-legend span { display: flex; align-items: center; gap: 4px; }
 .legend { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
 .legend.answered { background: #b9c4fc; }
+.legend.pending, .number.pending { border: 1px dashed var(--blue); color: var(--blue-deep); }
 .legend.marked { background: #d88a22; }
-.number-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.number-grid { max-height: 48vh; overflow-y: auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
 .number {
   position: relative; min-height: 29px; border-radius: 5px; border: 1px solid var(--line); background: white;
   color: #4a5674; font-weight: 700; font-size: .72rem; text-align: center; padding: 0;
@@ -395,6 +412,7 @@ dialog .dialog-error { color: #a51c3b; background: #fdecef; padding: 9px; border
   .top-brand, .top-logout { display: inline-flex; }
   .topbar { padding-inline: 16px; }
   .main { padding: 22px 16px calc(87px + env(safe-area-inset-bottom)); }
+  .explanation, .question-actions .btn { scroll-margin-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .bottom-nav {
     position: fixed; z-index: 3; inset: auto 0 0; display: flex; justify-content: space-around;
     padding: 5px 9px calc(5px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--paper);
@@ -455,7 +473,7 @@ dialog .dialog-error { color: #a51c3b; background: #fdecef; padding: 9px; border
   .login-card > .icon-tile { display: none; }
   .login-card h2 { margin-top: 0; }
 }
-@media (max-width: 350px) {
+@media (max-width: 375px) {
   .top-tag { font-size: .67rem; padding-inline: 6px; }
   .top-actions { gap: 2px; }
   .topbar, .main { padding-inline: 11px; }

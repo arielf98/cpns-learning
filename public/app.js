@@ -1,5 +1,6 @@
 import { icon, info, sourceNames } from './content.js';
 import { isDiagramPath, needsDiagram } from './diagrams.js';
+import { practiceDurationMs } from './timing.js';
 
 const app = document.querySelector('#app');
 const notice = document.querySelector('#notice');
@@ -9,7 +10,7 @@ const sections = Object.keys(info);
 const emptyActivity = () => ({ stats: { cats: 0, studies: 0, answers: 0, average: 0 }, recent: [], active: [], practiceActive: [], practiceRecent: [] });
 const state = {
   user: null, demo: false, loading: true, page: '', activity: emptyActivity(), topics: [],
-  attempt: null, index: 0, choice: null, flags: [], palette: false, skew: 0,
+  attempt: null, index: 0, reviewIndex: -1, choice: null, drafts: {}, flags: [], palette: false, skew: 0,
   catCategory: '', questions: [], pack: null, learner: null,
   filter: { query: '', category: '', source: '', active: '' }, bankPage: 1,
 };
@@ -125,7 +126,7 @@ const userNav = [
   ['home', 'Beranda', 'home'], ['belajar', 'Belajar', 'book'], ['simulasi', 'Simulasi CAT', 'screen'], ['riwayat', 'Riwayat', 'history'],
 ];
 const adminNav = [['admin', 'Statistik peserta', 'stats'], ['bank', 'Bank soal', 'book']];
-const isTimed = session => session.mode === 'cat' || session.mode === 'subtest';
+const hasImmediateFeedback = session => session.mode === 'study' || session.mode === 'free';
 const sessionLabel = session => session.mode === 'cat' ? 'Simulasi CAT'
   : `${{ subtest: 'Latihan Subtes', free: 'Latihan Bebas' }[session.mode] ?? 'Latihan'} ${session.category}`;
 
@@ -210,7 +211,7 @@ function dashboard() {
 
 function studyPage() {
   const ongoing = state.activity.active.filter(item => item.mode === 'study');
-  return `${heading('Belajar per materi', 'Pahami topik, jawab soal, dan lihat pembahasan segera setelah memilih jawaban.')}
+  return `${heading('Belajar per materi', 'Pilih jumlah soal, lompat antarsoal, dan baca pembahasan setelah memeriksa jawaban.')}
     ${topicCards()}
     ${ongoing.length ? `<section class="section-block"><div class="section-heading"><div><h2>Lanjutkan latihan</h2></div></div>${historyList(ongoing)}</section>` : ''}
     ${practiceModes()}`;
@@ -254,7 +255,7 @@ function material(category) {
   return `${heading(item.name, item.description, route('belajar', 'Semua materi', { variant: 'text back-link', leading: 'back' }))}
     <div class="material-grid">
       <section class="panel material-main">
-        <div class="section-heading"><div><h2>Pilih topik</h2><p>Latihan berisi hingga ${state.activity.maxStudyQuestions} soal per sesi.</p></div>${sectionChip(category)}</div>
+        <div class="section-heading"><div><h2>Pilih topik</h2><p>Pilih hingga ${Math.min(studyQuestionCount(category), state.activity.maxStudyQuestions)} soal per sesi. Batas waktu mengikuti jumlah soal yang kamu pilih.</p></div>${sectionChip(category)}</div>
         <div class="topics-list">${topics.length ? topics.map(({ topic, count }) => `<details class="topic-detail">
           <summary><span>${esc(topic)}</span><small>${count} soal</small>${icon('down', 17)}</summary>
           <div><p>${esc(item.topics[topic] || 'Kerjakan latihan dan pelajari pembahasan untuk topik ini.')}</p>
@@ -329,13 +330,15 @@ function historyPage() {
     ${practiceRecent.length ? `<section class="section-block first"><div class="section-heading"><h2>Riwayat subtes dan latihan bebas</h2></div>${historyList(practiceRecent)}</section>` : ''}`;
 }
 
-function questionPalette(attempt, marking) {
+function questionPalette(attempt) {
+  const pending = i => !attempt.items[i].answer && state.drafts[i] != null;
   return `<aside class="panel palette ${state.palette ? 'expanded' : ''}" id="palette">
     <button class="plain palette-heading" data-action="toggle-palette" type="button" aria-expanded="${state.palette}"><span>${icon('list', 19)} Navigasi soal</span><span>${attempt.answered}/${attempt.size} ${icon('down', 17)}</span></button>
     <div class="palette-body">
-      <div class="palette-legend"><span><i class="legend answered"></i>Dijawab</span>${marking ? '<span><i class="legend marked"></i>Ditandai</span>' : ''}</div>
+      <div class="palette-legend"><span><i class="legend answered"></i>Dijawab</span><span><i class="legend marked"></i>Ditandai</span>
+        ${hasImmediateFeedback(attempt) ? '<span><i class="legend pending"></i>Belum diperiksa</span>' : ''}</div>
       <div class="number-grid">${attempt.items.map((item, i) =>
-        `<button type="button" class="number ${item.answer ? 'answered' : ''} ${state.flags.includes(i) ? 'marked' : ''} ${i === state.index ? 'current' : ''}" data-action="jump" data-value="${i}" aria-label="Soal ${i + 1}${item.answer ? ', dijawab' : ''}${state.flags.includes(i) ? ', ditandai' : ''}" ${i === state.index ? 'aria-current="step"' : ''}>${i + 1}</button>`).join('')}</div>
+        `<button type="button" class="number ${item.answer ? 'answered' : pending(i) ? 'pending' : ''} ${state.flags.includes(i) ? 'marked' : ''} ${i === state.index ? 'current' : ''}" data-action="jump" data-value="${i}" aria-label="Soal ${i + 1}${item.answer ? ', dijawab' : pending(i) ? ', belum diperiksa' : ''}${state.flags.includes(i) ? ', ditandai' : ''}" ${i === state.index ? 'aria-current="step"' : ''}>${i + 1}</button>`).join('')}</div>
     </div>
   </aside>`;
 }
@@ -360,48 +363,99 @@ function optionsFor(item, choice, reveal, locked = false) {
 
 function attemptPage() {
   const session = state.attempt;
+  const review = session.items[state.reviewIndex];
+  if (review?.weights) return explanationPage(session, review, state.reviewIndex);
   if (session.finished) return resultsPage(session);
-  const timed = isTimed(session);
-  const sequential = session.mode === 'study';
+  const immediateFeedback = hasImmediateFeedback(session);
+  const study = session.mode === 'study';
   const item = session.items[state.index];
   const answered = Boolean(item.answer);
-  const reveal = !timed && answered;
+  const reveal = immediateFeedback && answered;
   const marked = state.flags.includes(state.index);
   const isLast = state.index === session.size - 1;
   const previous = button('jump', 'Sebelumnya', { value: state.index - 1, variant: 'secondary', leading: 'back', disabled: state.index === 0 });
   const next = button('jump', 'Selanjutnya', { value: state.index + 1, trailing: 'arrow', disabled: isLast });
   const checkAnswer = button('study-answer', 'Periksa jawaban', { trailing: 'check', disabled: state.choice === null });
+  const firstBlank = session.items.findIndex(q => !q.answer);
+  const forward = !isLast ? next : immediateFeedback && firstBlank >= 0 && firstBlank !== state.index
+    ? button('jump', 'Ke soal kosong', { value: firstBlank, trailing: 'arrow' })
+    : button('finish-setup', 'Selesai', { trailing: 'check' });
   return `<div class="session-header">
     <div class="session-head-text">${route('riwayat', 'Simpan dan kembali', { variant: 'text back-link', leading: 'back' })}<h1>${sessionLabel(session)}</h1>
     <span>Soal ${state.index + 1} dari ${session.size} · ${session.answered} dijawab</span></div>
-    ${timed ? `<div class="timer" title="Waktu tersisa">${icon('clock', 20)} <span id="cat-clock">${timeLeft()}</span></div>`
-      : sequential ? `<div class="timer relaxed" title="Durasi soal">${icon('clock', 20)} <span id="study-clock">${answered ? duration(item.answer.elapsed) : '0 dtk'}</span></div>` : ''}
+    ${session.deadline != null ? countdown()
+      : study ? `<div class="timer relaxed" title="Durasi soal">${icon('clock', 20)} <span id="study-clock">${answered ? duration(item.answer.elapsed) : '0 dtk'}</span></div>` : ''}
   </div>
   ${progress(session.answered, session.size, 'Jumlah soal dijawab')}
-  <div class="session-grid ${sequential ? 'study-grid' : ''}">
+  <div class="session-grid">
     <section class="panel question-panel">
       <div class="question-meta">
-        ${timed ? `<button type="button" class="plain mark-button ${marked ? 'is-marked' : ''}" data-action="mark" aria-pressed="${marked}" aria-label="${marked ? 'Soal ditandai' : 'Tandai soal'}">${icon('bookmark', 18)} <span>${marked ? 'Ditandai' : 'Tandai'}</span></button>`
-          : `${sectionChip(item.category)} <span>${esc(item.topic)}</span>`}
+        ${!immediateFeedback ? '' : `${sectionChip(item.category)} <span>${esc(item.topic)}</span>`}
+        <button type="button" class="plain mark-button ${marked ? 'is-marked' : ''}" data-action="mark" aria-pressed="${marked}" aria-label="${marked ? 'Soal ditandai' : 'Tandai soal'}">${icon('bookmark', 18)} <span>${marked ? 'Ditandai' : 'Tandai'}</span></button>
       </div>
       <h2 class="question-prompt" id="question-title" tabindex="-1">${esc(item.prompt)}</h2>
       ${questionImage(item.imagePath)}
-      ${optionsFor(item, timed || reveal ? item.answer?.choice : state.choice, reveal, reveal)}
-      ${reveal ? `<div class="explanation ${item.answer.points === 5 ? 'correct' : ''}" tabindex="-1">
-        <div><strong>${item.category === 'TKP' ? 'Bobot jawaban' : item.answer.points === 5 ? 'Jawaban tepat' : 'Pembahasan'}</strong><span>${item.answer.points}/5 poin${sequential ? ' · ' + duration(item.answer.elapsed) : ''}</span></div>
-        <p>${esc(item.explanation)}</p><small>${sourceLabel(item.source, item.referenceUrl)}</small>
-      </div>` : ''}
+      ${optionsFor(item, !immediateFeedback || reveal ? item.answer?.choice : state.choice, reveal, reveal)}
+      ${reveal ? feedback(session, item, state.index) : ''}
       <div class="question-actions">
-        ${timed ? `${previous}${isLast ? button('finish-setup', 'Selesai', { trailing: 'check' }) : next}`
-          : sequential ? `${button('finish-setup', 'Akhiri sesi', { variant: 'text' })}
-          ${reveal ? button(isLast ? 'finish' : 'study-next', isLast ? 'Lihat hasil' : 'Soal berikutnya', { trailing: 'arrow' })
-            : checkAnswer}` : `${previous}${reveal ? '' : checkAnswer}${next}`}
+        ${immediateFeedback && !reveal ? checkAnswer : ''}
+        ${previous}${forward}
       </div>
-      ${sequential && session.showTotal ? `<p class="study-total">${icon('clock', 16)} Total durasi jawaban · ${duration(session.totalMs)}</p>` : ''}
+      ${study && session.showTotal ? `<p class="study-total">${icon('clock', 16)} Total durasi jawaban · ${duration(session.totalMs)}</p>` : ''}
     </section>
-    ${!sequential ? `<div class="session-aside">${questionPalette(session, timed)}
-      ${button('finish-setup', session.mode === 'cat' ? 'Akhiri simulasi' : 'Akhiri sesi', { variant: 'secondary wide', leading: 'check' })}</div>` : ''}
+    <div class="session-aside">${questionPalette(session)}
+      ${button('finish-setup', session.mode === 'cat' ? 'Akhiri simulasi' : 'Akhiri sesi', { variant: 'secondary wide', leading: 'check' })}</div>
   </div>`;
+}
+
+function sessionLink(session, param, index) {
+  const query = new URLSearchParams({ [param]: index + 1 });
+  if (state.catCategory) query.set('kategori', state.catCategory);
+  return 'sesi/' + session.id + '?' + query;
+}
+
+function feedback(session, item, index) {
+  const best = item.weights.indexOf(5);
+  const { choice, points, elapsed } = item.answer ?? {};
+  const intro = item.explanation.split('\n', 1)[0];
+  const label = item.category === 'TKP' ? 'Respons terbaik' : 'Jawaban benar';
+  return `<div class="explanation ${points === 5 ? 'correct' : ''}" tabindex="-1">
+    <div><strong>${label} ${letters[best]}</strong><span>${item.answer ? 'Pilihanmu ' + letters[choice] + ' · ' + points + '/5 poin' : 'Tidak dijawab'}${elapsed != null ? ' · ' + duration(elapsed) : ''}</span></div>
+    ${intro.length <= 190 ? `<p>${esc(intro)}</p>` : ''}
+    ${route(sessionLink(session, 'bahas', index), 'Baca pembahasan lengkap', { variant: 'secondary', trailing: 'arrow' })}
+  </div>`;
+}
+
+function explanationPage(session, item, index) {
+  const back = route(sessionLink(session, 'nomor', index), session.finished ? 'Kembali ke hasil' : 'Kembali ke soal', { variant: 'text back-link', leading: 'back' });
+  const best = item.weights.indexOf(5);
+  const tkp = item.category === 'TKP';
+  const choice = item.answer?.choice;
+  const topics = info[item.category].topics;
+  const principle = Object.hasOwn(topics, item.topic) ? topics[item.topic] : '';
+  const compare = tkp && (choice == null || choice === best) ? item.weights.indexOf(4) : choice;
+  const option = i => `<strong>${letters[i]} · ${item.weights[i]}/5 poin</strong><p>${esc(item.options[i])}</p>`;
+  return `<article class="lesson">
+    ${!session.finished && session.deadline != null ? countdown() : ''}
+    ${heading('Pembahasan soal ' + (index + 1), item.category + ' · ' + esc(item.topic), back)}
+    <div class="panel">
+      <h2 class="question-prompt">${esc(item.prompt)}</h2>${questionImage(item.imagePath)}
+      <div class="lesson-answer">
+        <h3>${tkp ? 'Respons terbaik' : 'Jawaban benar'}${choice === best ? ' · Pilihanmu' : ''}</h3>${option(best)}
+      </div>
+      ${choice == null ? '<p class="muted">Kamu melewati soal ini.</p>' : ''}
+      ${principle ? `<section><h3>Konsep dasar</h3><p>${esc(principle)}</p></section>` : ''}
+      <section><h3>${tkp ? 'Mengapa respons ini mendapat 5 poin?' : 'Cara menemukan jawaban'}</h3>
+        ${item.explanation.split(/\n+/).map(line => `<p>${esc(line)}</p>`).join('')}
+      </section>
+      ${compare != null && compare !== best ? `<section class="lesson-compare">
+        <h3>${compare === choice ? 'Bandingkan dengan pilihanmu' : 'Bandingkan dengan respons 4 poin'}</h3>${option(compare)}
+      </section>` : ''}
+      <details class="lesson-options"><summary>Lihat semua pilihan</summary>${optionsFor(item, choice, true, true)}</details>
+      <small>${sourceLabel(item.source, item.referenceUrl)}</small>
+    </div>
+    ${back}
+  </article>`;
 }
 
 function resultsPage(session) {
@@ -414,7 +468,8 @@ function resultsPage(session) {
       <span class="icon-tile violet">${icon(isCat ? 'trophy' : 'target', 27)}</span>
       <div><span>${isCat ? 'Skor simulasi' : 'Poin latihan ' + session.category}</span><strong>${session.total}<small> / ${session.size * 5}</small></strong></div>
       <div class="result-state">${isCat ? `<span class="chip ${session.meetsThreshold ? 'teal' : 'rose'}">${session.meetsThreshold ? 'Memenuhi' : 'Belum memenuhi'} ambang batas</span>` : ''}
-        <p>${session.answered}/${session.size} soal dijawab${isTimed(session) ? ' · ' + duration(session.finished - session.started) : ''}</p>
+        ${session.mode === 'study' && session.finished === session.deadline ? '<span class="chip rose">Waktu habis</span>' : ''}
+        <p>${session.answered}/${session.size} soal dijawab${session.deadline != null ? ' · ' + duration(session.finished - session.started) : ''}</p>
         ${!isCat && session.showTotal ? `<p>Total durasi jawaban · ${duration(session.totalMs)}</p>` : ''}</div>
     </section>
     ${isCat ? `<div class="metrics score-metrics">${scoreCategories.map(category => {
@@ -423,10 +478,10 @@ function resultsPage(session) {
     }).join('')}</div>` : ''}
     <section class="section-block"><div class="section-heading"><div><h2>Pembahasan soal${categoryFilter ? ' ' + categoryFilter : ''}</h2><p>Buka tiap soal untuk melihat jawaban dan alasan penilaiannya.</p></div>
       ${categoryFilter ? route('sesi/' + session.id, 'Semua soal', { variant: 'text', trailing: 'arrow' }) : ''}</div>
-      <div class="topics-list panel review-list">${session.items.map((item, index) => (!categoryFilter || categoryFilter === item.category) ? `<details class="topic-detail">
+      <div class="topics-list panel review-list">${session.items.map((item, index) => (!categoryFilter || categoryFilter === item.category) ? `<details class="topic-detail" id="review-${index}">
         <summary><span>${index + 1}. ${item.category} · ${esc(item.topic)}</span><small>${item.answer ? item.answer.points + '/5 poin' : 'Kosong'}</small>${icon('down', 17)}</summary>
         <div><p class="review-prompt">${esc(item.prompt)}</p>${questionImage(item.imagePath)}${optionsFor(item, item.answer?.choice, true, true)}
-        <div class="explanation"><p>${esc(item.explanation)}</p><small>${sourceLabel(item.source, item.referenceUrl)}${item.answer?.elapsed != null ? ' · ' + duration(item.answer.elapsed) : ''}</small></div></div>
+        ${feedback(session, item, index)}</div>
       </details>` : '').join('')}</div>
     </section>`;
 }
@@ -522,21 +577,34 @@ function go(page) {
 }
 
 function setAttempt(attempt, options = {}) {
+  if (state.attempt !== attempt) state.skew = attempt.now - Date.now();
   state.attempt = attempt;
-  state.skew = attempt.now - Date.now();
-  const cursorKey = 'cat-index-' + attempt.id;
-  const nonanswer = attempt.items.findIndex(item => !item.answer);
-  state.index = options.index ?? (attempt.mode !== 'study' ? readLocal(cursorKey, nonanswer < 0 ? 0 : nonanswer)
-    : nonanswer < 0 ? attempt.size - 1 : nonanswer);
-  state.index = Math.max(0, Math.min(attempt.size - 1, state.index));
+  state.index = options.index ?? resumeIndex(attempt);
   const flags = readLocal('cat-flags-' + attempt.id, []);
   state.flags = Array.isArray(flags) ? flags : [];
-  state.choice = null;
+  if (attempt.finished || !hasImmediateFeedback(attempt)) state.drafts = {};
+  if (attempt.finished && hasImmediateFeedback(attempt)) storeLocal('drafts-' + attempt.id, null);
+  const draft = state.drafts[state.index];
+  state.choice = !attempt.items[state.index].answer && Number.isInteger(draft) && draft >= 0 && draft < 5 ? draft : null;
   expiryRequested = false;
 }
 
+function saveDraft(attempt, index, choice) {
+  if (choice == null) delete state.drafts[index];
+  else state.drafts[index] = choice;
+  storeLocal('drafts-' + attempt.id, state.drafts);
+}
+
+function resumeIndex(attempt) {
+  const cursor = readLocal('cat-index-' + attempt.id, null);
+  if (Number.isInteger(cursor) && attempt.items[cursor]) return cursor;
+  return Math.max(0, attempt.items.findIndex(item => !item.answer));
+}
+
 async function openStudy(attempt, index) {
-  if (attempt.mode !== 'study' || attempt.finished || attempt.items[index].answer || attempt.items[index].opened != null) return attempt;
+  if (attempt.mode !== 'study' || attempt.finished) return attempt;
+  const current = attempt.items.findIndex(item => !item.answer && item.opened != null);
+  if (current === index || (current < 0 && attempt.items[index].answer)) return attempt;
   return api(`/attempts/${attempt.id}/open`, { index });
 }
 
@@ -545,7 +613,10 @@ async function loadRoute() {
   const version = ++routeVersion;
   const admin = state.user.role === 'admin';
   const [requested, query] = location.hash.slice(1).split('?');
-  const category = new URLSearchParams(query).get('kategori');
+  const params = new URLSearchParams(query);
+  const category = params.get('kategori');
+  const number = Number(params.get('nomor')) - 1;
+  state.reviewIndex = Number(params.get('bahas')) - 1;
   const valid = admin ? adminNav.some(([page]) => page === requested)
     : userNav.some(([page]) => page === requested) || /^materi\/(TWK|TIU|TKP)$/.test(requested) || /^sesi\/[\da-f-]{36}$/.test(requested);
   state.page = valid ? requested : admin ? 'admin' : 'home';
@@ -569,10 +640,16 @@ async function loadRoute() {
       const id = state.page.split('/')[1];
       let attempt = await api('/attempts/' + id);
       if (version !== routeVersion) return;
-      const current = attempt.items.findIndex(item => !item.answer);
-      if (current >= 0) attempt = await openStudy(attempt, current);
+      const drafts = readLocal('drafts-' + id, {});
+      state.drafts = typeof drafts === 'object' ? drafts : {};
+      const index = attempt.items[number] ? number : resumeIndex(attempt);
+      if (!attempt.items[state.reviewIndex]?.weights) {
+        state.reviewIndex = -1;
+        attempt = await openStudy(attempt, index);
+      }
       if (version !== routeVersion) return;
-      setAttempt(attempt);
+      setAttempt(attempt, { index });
+      if (!attempt.finished) storeLocal('cat-index-' + id, index);
     } else {
       const [activity, topics] = await Promise.all([
         api(state.page === 'riwayat' ? '/activity?view=history' : '/activity'),
@@ -590,6 +667,12 @@ async function loadRoute() {
       state.loading = false;
       render();
       document.querySelector('#main')?.focus({ preventScroll: true });
+      const review = document.getElementById('review-' + number);
+      if (review) {
+        review.open = true;
+        review.querySelector('summary').focus({ preventScroll: true });
+        review.scrollIntoView({ block: 'start' });
+      }
     }
   }
 }
@@ -615,22 +698,46 @@ function studySetup(config) {
   const available = studyQuestionCount(config.category, config.topic);
   const size = Math.min(state.activity.maxStudyQuestions, available);
   openDialog(`Mulai latihan ${config.category}`, `
-    <p>${config.topic ? esc(config.topic) + ' · ' : ''}Hingga ${size} soal dengan pembahasan langsung. Waktu per soal dicatat tanpa batas pengerjaan.</p>
+    <p>${config.topic
+      ? `<strong>${esc(config.topic)}</strong> · Waktu terus berjalan saat membaca pembahasan atau menutup halaman. Sesi berakhir otomatis saat waktu habis. Hanya jawaban yang sudah diperiksa yang dinilai.`
+      : 'Campuran · Pilih nomor mana saja tanpa batas waktu. Waktu per soal dijeda saat pindah nomor. Tekan Periksa jawaban untuk mengunci pilihan dan melihat pembahasan.'}</p>
     <form id="study-form" data-config="${esc(JSON.stringify(config))}">
-      <label class="check-row"><input type="checkbox" name="showTotal"><span><strong>Tampilkan total waktu</strong><small>Jumlah durasi dari soal yang sudah dijawab.</small></span></label>
+      ${countField(size)}
+      ${config.topic ? '<p>Batas waktu <strong><output id="time-limit"></output></strong></p>' : ''}
+      <label class="check-row"><input type="checkbox" name="showTotal"><span><strong>Tampilkan total durasi jawaban</strong><small>Jumlah durasi dari soal yang sudah dijawab.</small></span></label>
       <div class="dialog-actions">${button('close', 'Batal', { variant: 'secondary' })}<button class="btn primary" type="submit">Mulai latihan ${icon('arrow', 18)}</button></div>
     </form>`);
+  if (config.topic) {
+    const count = dialog.querySelector('[name="count"]');
+    const limit = dialog.querySelector('#time-limit');
+    const updateLimit = () => {
+      const seconds = practiceDurationMs(config.category, count.valueAsNumber) / 1000;
+      const minutes = Math.floor(seconds / 60);
+      limit.value = count.validity.valid
+        ? [minutes && `${minutes} menit`, seconds % 60 && `${seconds % 60} detik`].filter(Boolean).join(' ')
+        : '—';
+    };
+    count.addEventListener('input', updateLimit);
+    updateLimit();
+  }
+}
+
+function countField(size) {
+  return `<label><span>Jumlah soal (maksimal <span data-count-max>${size}</span>)</span>
+    <input type="number" inputmode="numeric" name="count" min="1" max="${size}" step="1" required value="${size}">
+  </label>`;
 }
 
 function freeSetup(category) {
   const topics = state.topics.filter(item => item.category === category);
   const size = Math.min(state.activity.maxStudyQuestions, studyQuestionCount(category));
   openDialog(`Latihan Bebas ${category}`, `
-    <p>Hingga ${size} soal. Pilih nomor mana saja saat mengerjakan. Jawaban tersimpan setelah diperiksa.</p>
+    <p>Pilih nomor mana saja saat mengerjakan. Hanya jawaban yang sudah diperiksa yang masuk skor.</p>
     <form id="free-form" data-category="${category}">
       <label>Topik<select name="topic"><option value="">Campuran ${category}</option>
         ${topics.map(({ topic, count }) => `<option value="${esc(topic)}">${esc(topic)} (${count} soal)</option>`).join('')}
       </select></label>
+      ${countField(size)}
       <div class="dialog-actions">${button('close', 'Batal', { variant: 'secondary' })}<button class="btn primary" type="submit">Mulai latihan ${icon('arrow', 18)}</button></div>
     </form>`);
 }
@@ -657,7 +764,7 @@ function questionEditor(item) {
     </fieldset>
     <label class="key-field">Kunci jawaban<select name="key">${Array.from(letters, (letter, index) => `<option value="${index}" ${weights[index] === 5 ? 'selected' : ''}>${letter}</option>`).join('')}</select></label>
     <p class="field-hint tkp-hint">Gunakan setiap bobot 1–5 tepat sekali. Bobot 5 untuk respons terbaik.</p>
-    <div class="form-field"><label for="editor-explanation">Pembahasan</label><textarea id="editor-explanation" name="explanation" rows="3" required maxlength="2200">${esc(item?.explanation)}</textarea></div>
+    <div class="form-field"><label for="editor-explanation">Pembahasan</label><textarea id="editor-explanation" name="explanation" rows="6" required maxlength="2200" placeholder="Jelaskan konsep dari awal, uraikan tiap langkah, lalu tunjukkan mengapa pilihan lain kurang tepat. Pisahkan langkah dengan baris baru.">${esc(item?.explanation)}</textarea></div>
     <div class="dialog-actions">${button('close', 'Batal', { variant: 'secondary' })}<button class="btn primary" type="submit">Simpan soal ${icon('check', 18)}</button></div>
   </form>`);
   updateEditor();
@@ -698,6 +805,10 @@ function focusQuestion() {
   if (window.scrollY > 100) window.scrollTo(0, 0);
 }
 
+function countdown() {
+  return `<div class="timer" role="timer" aria-label="Sisa waktu" title="Sisa waktu">${icon('clock', 20)} <span id="countdown">${timeLeft()}</span></div>`;
+}
+
 function timeLeft() {
   const seconds = Math.max(0, Math.ceil((state.attempt.deadline - Date.now() - state.skew) / 1000));
   return `${String(Math.floor(seconds / 3600)).padStart(2, '0')}:${String(Math.floor(seconds % 3600 / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
@@ -706,11 +817,13 @@ function timeLeft() {
 function paintClocks() {
   if (!state.attempt || state.attempt.finished) return;
   const now = Date.now() + state.skew;
-  const catClock = document.querySelector('#cat-clock');
+  const countdownClock = document.querySelector('#countdown');
   const studyClock = document.querySelector('#study-clock');
-  if (catClock) {
-    catClock.textContent = timeLeft();
-    catClock.parentElement.classList.toggle('urgent', state.attempt.deadline - now < 300000);
+  if (countdownClock) {
+    countdownClock.textContent = timeLeft();
+    const { mode, deadline, started } = state.attempt;
+    const warningMs = mode === 'study' ? Math.min(300_000, (deadline - started) / 5) : 300_000;
+    countdownClock.parentElement.classList.toggle('urgent', deadline - now < warningMs);
   }
   if (studyClock) {
     const item = state.attempt.items[state.index];
@@ -721,13 +834,17 @@ function paintClocks() {
 setInterval(async () => {
   paintClocks();
   const attempt = state.attempt;
-  if (!attempt || attempt.finished || !isTimed(attempt) || expiryRequested || busy
+  if (!attempt || attempt.finished || attempt.deadline == null || expiryRequested || busy
       || Date.now() + state.skew < attempt.deadline) return;
   expiryRequested = true;
   try {
     const result = await api('/attempts/' + attempt.id);
     if (state.attempt?.id !== attempt.id) return;
     closeDialog();
+    if (result.finished && state.reviewIndex >= 0) {
+      state.reviewIndex = -1;
+      history.replaceState(null, '', '#' + state.page);
+    }
     setAttempt(result);
     render();
     if (result.finished) window.scrollTo(0, 0);
@@ -761,6 +878,10 @@ async function mutateSession(action, body = {}, focus = '') {
   }
   render();
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+  if (action === 'answer' && hasImmediateFeedback(next) && !next.finished) {
+    saveDraft(next, index, null);
+    document.querySelector('.explanation')?.scrollIntoView({ block: 'nearest' });
+  }
 }
 
 async function refreshBank(message, showNewest = false) {
@@ -826,13 +947,16 @@ const actions = {
     palette.classList.toggle('expanded', state.palette);
     palette.querySelector('button').setAttribute('aria-expanded', String(state.palette));
   },
-  jump(value) {
+  async jump(value) {
     const index = Number(value);
-    if (index < 0 || index >= state.attempt.size) return;
-    state.index = index;
-    if (state.attempt.mode === 'free') state.choice = null;
+    const attempt = state.attempt;
+    if (!attempt.items[index]) return;
+    const updated = await openStudy(attempt, index);
+    if (state.attempt !== attempt) return;
     state.palette = false;
-    storeLocal('cat-index-' + state.attempt.id, index);
+    storeLocal('cat-index-' + attempt.id, index);
+    if (location.hash.includes('?nomor=')) history.replaceState(null, '', '#' + state.page);
+    setAttempt(updated, { index });
     render();
     focusQuestion();
   },
@@ -845,8 +969,14 @@ const actions = {
   },
   async choice(value) {
     const choice = Number(value);
-    if (isTimed(state.attempt)) return mutateSession('answer', { index: state.index, choice }, `[data-action="choice"][data-value="${choice}"]`);
+    if (!hasImmediateFeedback(state.attempt)) return mutateSession('answer', { index: state.index, choice }, `[data-action="choice"][data-value="${choice}"]`);
     state.choice = choice;
+    saveDraft(state.attempt, state.index, choice);
+    const current = document.querySelector('.number.current');
+    if (!current.classList.contains('pending')) {
+      current.classList.add('pending');
+      current.setAttribute('aria-label', current.getAttribute('aria-label') + ', belum diperiksa');
+    }
     document.querySelectorAll('[data-action="choice"]').forEach(option => {
       const selected = Number(option.dataset.value) === choice;
       option.classList.toggle('selected', selected);
@@ -855,18 +985,11 @@ const actions = {
     document.querySelector('[data-action="study-answer"]').disabled = false;
   },
   'study-answer': () => mutateSession('answer', { index: state.index, choice: state.choice }, '.explanation'),
-  async 'study-next'() {
-    const attempt = state.attempt;
-    const index = state.index + 1;
-    const updated = await openStudy(attempt, index);
-    if (state.attempt?.id !== attempt.id) return;
-    setAttempt(updated, { index });
-    render();
-    focusQuestion();
-  },
   'finish-setup'() {
-    const { answered, size } = state.attempt;
-    confirmDialog('Akhiri sesi?', `${answered} dari ${size} soal sudah dijawab. Sesi ini akan ditutup dan hasilnya ditampilkan.`, 'finish', 'Akhiri dan lihat hasil', undefined, true);
+    const { answered, size, items } = state.attempt;
+    const pending = items.filter((item, i) => !item.answer && state.drafts[i] != null).length;
+    const warning = pending ? `Ada ${pending} pilihan yang belum diperiksa dan akan dihitung kosong.` : 'Sesi ini akan ditutup dan hasilnya ditampilkan.';
+    confirmDialog('Akhiri sesi?', `${answered} dari ${size} soal sudah dijawab. ${warning}`, 'finish', 'Akhiri dan lihat hasil', undefined, true);
   },
   finish: () => mutateSession('finish'),
   'bank-page'(value) {
@@ -931,8 +1054,8 @@ document.addEventListener('submit', event => {
   const data = new FormData(form);
   perform(event.submitter, async () => {
     if (form.id === 'login-form') return handleAuth(api('/login', Object.fromEntries(data)));
-    if (form.id === 'study-form') return start({ ...JSON.parse(form.dataset.config), mode: 'study', showTotal: data.has('showTotal') });
-    if (form.id === 'free-form') return start({ mode: 'free', category: form.dataset.category, topic: data.get('topic') });
+    if (form.id === 'study-form') return start({ ...JSON.parse(form.dataset.config), mode: 'study', count: Number(data.get('count')), showTotal: data.has('showTotal') });
+    if (form.id === 'free-form') return start({ mode: 'free', count: Number(data.get('count')), category: form.dataset.category, topic: data.get('topic') });
     if (form.id === 'study-settings-form') {
       const { maxStudyQuestions } = await api('/admin/study-settings', { maxStudyQuestions: Number(data.get('maxStudyQuestions')) }, 'PATCH');
       state.maxStudyQuestions = maxStudyQuestions;
@@ -968,6 +1091,14 @@ document.addEventListener('input', event => {
 });
 
 document.addEventListener('change', event => {
+  const form = event.target.form;
+  if (form?.id === 'free-form' && event.target.name === 'topic') {
+    const size = Math.min(state.activity.maxStudyQuestions, studyQuestionCount(form.dataset.category, event.target.value));
+    const input = form.elements.count;
+    input.value = input.value === input.max ? size : Math.min(size, Number(input.value) || size);
+    input.max = size;
+    form.querySelector('[data-count-max]').textContent = size;
+  }
   if (event.target.name === 'category' && event.target.form?.id === 'question-form') updateEditor();
 });
 

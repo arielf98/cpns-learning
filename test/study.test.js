@@ -180,7 +180,7 @@ test('an expired subtest rejects late answers and distinct active questions dete
 });
 
 test('free practice opens every number and shows feedback only after that question is checked', async t => {
-  const { add, request, start, finish } = await fixture(t, { limit: 3 });
+  const { add, request, finish } = await fixture(t, { limit: 3 });
   add('a', 'Soal pertama.');
   add('b', 'Soal kedua.');
   add('c', 'Soal ketiga.');
@@ -198,13 +198,127 @@ test('free practice opens every number and shows feedback only after that questi
   assert.equal(retry.items[2].answer.choice, 1);
   await finish(attempt);
 
-  const old = await start('Berhitung');
-  assert.equal(old.items[2].prompt, undefined);
-  const error = await request(`/attempts/${old.id}/answer`, { index: 2, choice: 1 }, 409);
-  assert.equal(error.error, 'Selesaikan soal sebelumnya dahulu.');
   const activity = await request('/activity?view=history');
   assert.equal(activity.practiceRecent[0].id, attempt.id);
   assert.equal(activity.stats.answers, 0);
+});
+
+test('topic countdown scales the subtest pace to the actual number of questions', async t => {
+  const { request, sql } = await fixture(t, { seed: true });
+  for (const [category, seconds] of [['TWK', 378], ['TIU', 384], ['TKP', 383]]) {
+    sql.prepare("UPDATE questions SET topic = 'Contoh' WHERE category = ?").run(category);
+    const session = await request('/attempts', { mode: 'study', category, topic: 'Contoh', count: 7 });
+    assert.equal(session.size, 7);
+    assert.equal(session.deadline - session.started, seconds * 1000);
+  }
+});
+
+test('topic countdown survives navigation and only checked answers before expiry count', async t => {
+  const { request, sql, add } = await fixture(t);
+  add('a', 'Soal pertama.');
+  add('b', 'Soal kedua.');
+  const session = await request('/attempts', { mode: 'study', topic: 'Berhitung', category: 'TIU', count: 10 });
+  assert.equal(session.size, 2);
+  assert.equal(session.deadline - session.started, 110_000);
+  const path = '/attempts/' + session.id;
+  await request(path + '/open', { index: 0 });
+  const checked = await request(path + '/answer', { index: 0, choice: 0 });
+  assert.equal(checked.items[0].explanation, 'Pembahasan.');
+  assert.equal(checked.items[1].weights, undefined);
+  assert.equal((await request(path + '/open', { index: 1 })).deadline, session.deadline);
+  assert.equal((await request(path)).deadline, session.deadline);
+  const deadline = Date.now() - 1;
+  sql.prepare('UPDATE attempts SET deadline = ? WHERE id = ?').run(deadline, session.id);
+  const result = await request(path + '/answer', { index: 1, choice: 0 });
+  assert.equal(result.finished, deadline);
+  assert.equal(result.answered, 1);
+  assert.equal(result.total, checked.total);
+  assert.equal(result.items[1].explanation, 'Pembahasan.');
+});
+
+test('study allows jumps and pauses the per-question clock without leaking unchecked keys', async t => {
+  const { request, add, sql, start, finish } = await fixture(t);
+  for (const id of ['a', 'b', 'c']) add(id, id);
+  const session = await start('Berhitung');
+  const path = '/attempts/' + session.id;
+  assert.ok(session.items.every(q => q.prompt && q.options && !q.explanation && !q.weights));
+  await request(path + '/answer', { index: 2, choice: 0 }, 409);
+  // Simulate a running clock saved by an older, sequential session.
+  sql.prepare('UPDATE attempts SET opened = ? WHERE id = ?').run(JSON.stringify({ 0: Date.now() - 5000 }), session.id);
+  const jumped = await request(path + '/open', { index: 2 });
+  assert.equal(jumped.items[0].opened, undefined);
+  assert.ok(jumped.items[2].opened);
+  const paused = JSON.parse(sql.prepare('SELECT opened FROM attempts').get().opened);
+  assert.ok(paused[0].elapsed >= 5000);
+  paused[2] -= 30000;
+  sql.prepare('UPDATE attempts SET opened = ?').run(JSON.stringify(paused));
+  const checked = await request(path + '/answer', { index: 2, choice: 0 });
+  assert.equal(checked.items[2].explanation, 'Pembahasan.');
+  assert.ok(checked.items[2].answer.elapsed >= 30000);
+  assert.equal(checked.items[0].weights, undefined);
+  const retry = await request(path + '/answer', { index: 2, choice: 1 });
+  assert.equal(retry.items[2].answer.choice, 0);
+  const resumed = await request(path + '/open', { index: 0 });
+  assert.ok(resumed.now - resumed.items[0].opened >= paused[0].elapsed);
+  assert.ok(resumed.now - resumed.items[0].opened < 30000);
+  const reviewed = await request(path + '/open', { index: 2 });
+  assert.equal(reviewed.items[0].opened, undefined);
+  const result = await finish(session);
+  assert.equal(result.answered, 1);
+  assert.equal(result.totalMs, checked.items[2].answer.elapsed);
+  assert.ok(result.items.every(q => q.weights && q.explanation));
+});
+
+test('explicit counts fill the set across rounds within the topic and admin limit', async t => {
+  const { request, add } = await fixture(t, { limit: 3 });
+  for (const id of ['a', 'b', 'c']) add(id, id);
+  add('other', 'other', { topic: 'Analitis' });
+  for (const mode of ['study', 'free']) {
+    const config = { mode, category: 'TIU', topic: 'Berhitung' };
+    for (const count of [0, 1.5, 4, '3']) await request('/attempts', { ...config, count }, 400);
+    const first = await request('/attempts', { ...config, count: 2 });
+    const next = await request('/attempts', { ...config, count: 2 });
+    assert.equal(first.size, 2);
+    assert.equal(next.size, 2);
+    assert.deepEqual(new Set([...ids(first), ...ids(next)]), new Set(['a', 'b', 'c']));
+    const limited = await request('/attempts', { ...config, topic: 'Analitis', count: 3 });
+    assert.equal(limited.size, 1);
+  }
+});
+
+test('mixed study can use subtest-sized sets with no deadline when the admin limit allows it', async t => {
+  const { request } = await fixture(t, { seed: true, limit: 45 });
+  for (const [category, count] of [['TWK', 30], ['TIU', 35], ['TKP', 45]]) {
+    const attempt = await request('/attempts', { mode: 'study', category, count, showTotal: true });
+    assert.equal(attempt.size, count);
+    assert.equal(ids(attempt).size, count);
+    assert.equal(attempt.deadline, null);
+    assert.equal(attempt.showTotal, true);
+    assert.ok(attempt.items.every(q => q.category === category && !q.weights && !q.explanation));
+    await request('/attempts/' + attempt.id + '/open', { index: count - 1 });
+    const updated = await request('/attempts/' + attempt.id + '/answer', { index: count - 1, choice: 0 });
+    assert.ok(updated.items.at(-1).explanation);
+    assert.equal(updated.items[0].explanation, undefined);
+  }
+});
+
+test('explanation migration preserves custom edits and earlier snapshots', async t => {
+  const { sql, request, finish } = await fixture(t, { seed: true });
+  const file = new URL('../migrations/0011_pembahasan_dasar.sql', import.meta.url);
+  const migration = readFileSync(file, 'utf8');
+  const prompt = 'Berapa hasil 180 dikurangi 15% dari 180?';
+  sql.prepare('DELETE FROM questions WHERE prompt <> ?').run(prompt);
+  const old = '15% × 180 = 27. Kurangi 180 dengan 27 sehingga hasilnya 153.';
+  sql.prepare('UPDATE questions SET explanation = ?').run(old);
+  const start = () => request('/attempts', { mode: 'study', category: 'TIU' });
+  const earlier = await start();
+  sql.exec(migration);
+  const current = await finish(await start());
+  assert.match(current.items[0].explanation, /Persen berarti per seratus/);
+  assert.equal((await finish(earlier)).items[0].explanation, old);
+  sql.exec("UPDATE questions SET explanation = 'Catatan admin.'");
+  sql.exec(migration);
+  assert.equal(sql.prepare('SELECT explanation FROM questions').get().explanation, 'Catatan admin.');
 });
 
 test('the corrected TKP rubric gives a second payment the lowest score after choices are shuffled', async t => {

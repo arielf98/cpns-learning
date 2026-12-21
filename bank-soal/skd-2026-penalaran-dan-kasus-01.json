@@ -72,7 +72,7 @@
         0,
         0
       ],
-      "explanation": "Nomor 1 sampai 9 memakai 9 digit. Nomor 10 sampai 99 memakai 90 × 2 = 180 digit. Sisa 432 − 189 = 243 digit cukup untuk 81 nomor tiga digit. Mulai dari 100, nomor ke-81 adalah 180.",
+      "explanation": "Digit berarti satu angka yang dicetak. Misalnya halaman 8 memakai satu digit dan halaman 12 memakai dua. Kelompokkan halaman menurut panjang nomor. Untuk menghitung banyak nomor dari 10 sampai 99, hitung 99 − 10 + 1 karena kedua ujung ikut dihitung.\nNomor 1 sampai 9 memakai 9 digit. Nomor 10 sampai 99 memakai 90 × 2 = 180 digit. Sisa 432 − 189 = 243 digit cukup untuk 81 nomor tiga digit. Mulai dari 100, nomor ke-81 adalah 180.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
     },
     {
@@ -138,7 +138,7 @@
         5,
         0
       ],
-      "explanation": "Setiap pecahan dapat dipecah menjadi selisih dua kebalikan berurutan, misalnya 1/(2 × 3) = 1/2 − 1/3. Suku −1/3 terhapus oleh +1/3 berikutnya dan begitu seterusnya hingga 1/6. Hasilnya 1/2 − 1/7 = 5/14.",
+      "explanation": "Samakan penyebut untuk melihat asal polanya. Pada 1/2 − 1/3, hasilnya 3/6 − 2/6 = 1/6. Begitu juga 1/3 − 1/4 = 1/12. Bentuk selisih ini berguna karena dua pecahan di tengah mempunyai nilai sama dengan tanda berlawanan.\nSetiap pecahan dapat dipecah menjadi selisih dua kebalikan berurutan, misalnya 1/(2 × 3) = 1/2 − 1/3. Suku −1/3 terhapus oleh +1/3 berikutnya dan begitu seterusnya hingga 1/6. Hasilnya 1/2 − 1/7 = 5/14.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
     },
     {
@@ -204,7 +204,7 @@
         0,
         0
       ],
-      "explanation": "Nomori kursi searah jarum jam mulai dari Ana di kursi 1. Beni di 2, Dira di 4. Eko harus di 6 karena kursi 2 sudah terisi. Fani di 5, sehingga Cici di 3. Kursi 3 berhadapan dengan kursi 6.",
+      "explanation": "Supaya susunan melingkar mudah dicatat, tetapkan satu orang sebagai patokan lalu beri nomor kursi dengan arah tetap. Setelah posisi yang pasti terisi, uji larangan untuk menyingkirkan kursi yang tidak mungkin ditempati.\nNomori kursi searah jarum jam mulai dari Ana di kursi 1. Beni di 2, Dira di 4. Eko harus di 6 karena kursi 2 sudah terisi. Fani di 5, sehingga Cici di 3. Kursi 3 berhadapan dengan kursi 6.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
     },
     {
@@ -226,7 +226,7 @@
         0,
         0
       ],
-      "explanation": "Uji tiap kemungkinan lokasi. Jika di K, ketiga petunjuk benar. Jika di L, dua petunjuk pertama benar. Jika di M, semuanya salah. Jika di N, dua petunjuk terakhir benar. Di P, hanya petunjuk kedua yang benar.",
+      "explanation": "Buat satu baris untuk setiap kemungkinan lokasi. Baca petunjuk dengan menganggap lokasi pada baris itu benar. Beri tanda setiap kali isi petunjuk sesuai, kemudian cocokkan banyak tanda dengan jumlah petunjuk benar yang diminta.\nUji tiap kemungkinan lokasi. Jika di K, ketiga petunjuk benar. Jika di L, dua petunjuk pertama benar. Jika di M, semuanya salah. Jika di N, dua petunjuk terakhir benar. Di P, hanya petunjuk kedua yang benar.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
     },
     {
@@ -359,7 +359,7 @@
         0,
         0
       ],
-      "explanation": "Jarak x ke 4 kurang dari 2 sehingga 2 < x < 6. Karena Q − P = x − 2, selisihnya selalu positif, tetapi besarnya dapat berubah. Nilai x = 2 yang membuat keduanya sama tidak termasuk.",
+      "explanation": "Dua garis tegak menyatakan nilai mutlak, yaitu jarak tanpa memperhatikan arah. Dari 4, bergerak dua langkah ke kiri sampai 2 dan dua langkah ke kanan sampai 6. Kata “kurang” membuat kedua ujung itu tidak masuk. Untuk membandingkan dua besaran, periksa tanda hasil pengurangannya.\nJarak x ke 4 kurang dari 2 sehingga 2 < x < 6. Karena Q − P = x − 2, selisihnya selalu positif, tetapi besarnya dapat berubah. Nilai x = 2 yang membuat keduanya sama tidak termasuk.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
     },
     {
@@ -447,7 +447,7 @@
         0,
         0
       ],
-      "explanation": "Pasal 24 ayat (1) UUD NRI Tahun 1945 menjamin kemerdekaan kekuasaan kehakiman. Menempatkan isi putusan di bawah persetujuan pejabat eksekutif memberi pihak yang berperkara kendali atas hasil peradilan.",
+      "explanation": "Pasal 24 ayat (1) UUD NRI Tahun 1945 menjamin kemerdekaan kekuasaan kehakiman. Menempatkan isi putusan di bawah persetujuan pejabat eksekutif memberi pihak yang berperkara kendali atas hasil peradilan.\nTanyakan siapa yang menentukan isi putusan. Jika pihak di luar pengadilan bisa mengarahkan hasil perkara, hakim tidak lagi bebas menilai perkara berdasarkan fakta dan hukum. Itu sebabnya perhatian tertuju pada kemandirian lembaga peradilan.",
       "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {

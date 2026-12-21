@@ -262,7 +262,7 @@
         0,
         0
       ],
-      "explanation": "Kalikan dengan 10 dan 100 agar bagian berulang sejajar. Diperoleh 10x = 2,333… dan 100x = 23,333…. Selisihnya 90x = 21 sehingga x = 21/90 = 7/30. Pecahan 23/99 akan mengulang kedua digit 2 dan 3.",
+      "explanation": "Saat koma digeser dengan perkalian 10, angka yang tidak berulang pindah ke kiri koma. Geser sekali lagi agar kedua bilangan memiliki ekor 0,333… yang sama. Saat dikurangkan, seluruh ekor itu hilang, sehingga tersisa persamaan bilangan bulat.\nKalikan dengan 10 dan 100 agar bagian berulang sejajar. Diperoleh 10x = 2,333… dan 100x = 23,333…. Selisihnya 90x = 21 sehingga x = 21/90 = 7/30. Pecahan 23/99 akan mengulang kedua digit 2 dan 3.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
     },
     {
@@ -394,7 +394,7 @@
         0,
         0
       ],
-      "explanation": "Dua selisih pertama 96 dan 48. Selisih yang diharapkan berikutnya 24, 12, 6, dan 3. Dari 175 seharusnya diperoleh 187, lalu 193 dan 196. Mengoreksi 189 sekaligus memperbaiki kedua selisih di sekelilingnya.",
+      "explanation": "Hitung perubahan dari satu bilangan ke bilangan berikutnya dengan mengurangi angka di kanan dengan angka di kiri. Bagi dua perubahan terakhir yang sudah cocok untuk memprediksi langkah berikutnya. Setelah menemukan selisih yang meleset, uji juga angka sesudahnya.\nDua selisih pertama 96 dan 48. Selisih yang diharapkan berikutnya 24, 12, 6, dan 3. Dari 175 seharusnya diperoleh 187, lalu 193 dan 196. Mengoreksi 189 sekaligus memperbaiki kedua selisih di sekelilingnya.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
     },
     {
@@ -438,7 +438,7 @@
         0,
         0
       ],
-      "explanation": "Ubah semua bilangan ke basis 2. P = (2³)¹¹ = 2³³, Q = (2²)¹⁷ = 2³⁴, dan R = 2³⁵. Setiap kenaikan satu pada pangkat menggandakan nilai. R memang empat kali P, tetapi hanya dua kali Q.",
+      "explanation": "Pangkat menyatakan banyaknya faktor yang sama. Misalnya (2³)² = 2³ × 2³, sehingga ada enam faktor 2. Itulah sebabnya pangkat berlapis dikalikan. Tulis 8 sebagai 2³ dan 4 sebagai 2² agar perbandingannya cukup memakai jumlah faktor 2.\nUbah semua bilangan ke basis 2. P = (2³)¹¹ = 2³³, Q = (2²)¹⁷ = 2³⁴, dan R = 2³⁵. Setiap kenaikan satu pada pangkat menggandakan nilai. R memang empat kali P, tetapi hanya dua kali Q.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
     },
     {
@@ -702,7 +702,7 @@
         0,
         0
       ],
-      "explanation": "Baca lima simbol pada panel terakhir dari kiri ke kanan. Hasil penggantiannya berurutan adalah [▲○], [▲], [▲○], [▲○], [▲]. Gabungkan menjadi ▲○▲▲○▲○▲. Lakukan penggantian hanya sekali per langkah.",
+      "explanation": "Beri nomor pada simbol asal. Tuliskan pengganti tiap simbol persis di bawahnya, lalu gabungkan tanpa mengubah urutan. Mulai menghitung posisi dari 1 pada hasil gabungan, karena satu simbol asal bisa menghasilkan lebih dari satu posisi.\nBaca lima simbol pada panel terakhir dari kiri ke kanan. Hasil penggantiannya berurutan adalah [▲○], [▲], [▲○], [▲○], [▲]. Gabungkan menjadi ▲○▲▲○▲○▲. Lakukan penggantian hanya sekali per langkah.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17",
       "imagePath": "/figural/skd26-tiu02-32.png"
     },
@@ -725,7 +725,7 @@
         5,
         0
       ],
-      "explanation": "Kolom kiri berisi ★, ■, ○ dari atas ke bawah. Ketiganya menjadi baris pertama. Kolom kanan ◇, △, ◆ menjadi baris kedua. Membaca dari bawah ke atas akan membalik urutan isi setiap kolom.",
+      "explanation": "Bayangkan mengambil kolom pertama dari atas ke bawah lalu menyusunnya dari kiri ke kanan. Simbol paling atas menjadi yang paling kiri. Ulangi pada kolom berikutnya dan pertahankan bentuk serta isi simbol.\nKolom kiri berisi ★, ■, ○ dari atas ke bawah. Ketiganya menjadi baris pertama. Kolom kanan ◇, △, ◆ menjadi baris kedua. Membaca dari bawah ke atas akan membalik urutan isi setiap kolom.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17",
       "imagePath": "/figural/skd26-tiu02-33.png"
     },
@@ -748,7 +748,7 @@
         0,
         0
       ],
-      "explanation": "Baris ketiga dan kolom kedua sama-sama kekurangan persegi. Keduanya juga belum memiliki simbol hitam. Maka simbol yang diperlukan adalah persegi hitam ■. Persegi kosong memenuhi syarat bentuk saja.",
+      "explanation": "Periksa jenis bentuk dahulu tanpa memikirkan warna. Carilah bentuk yang belum ada pada baris dan kolom yang berpotongan di kotak kosong. Ulangi pemeriksaan hanya untuk warna, lalu gabungkan kedua syarat.\nBaris ketiga dan kolom kedua sama-sama kekurangan persegi. Keduanya juga belum memiliki simbol hitam. Maka simbol yang diperlukan adalah persegi hitam ■. Persegi kosong memenuhi syarat bentuk saja.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17",
       "imagePath": "/figural/skd26-tiu02-34.png"
     },
