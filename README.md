@@ -25,14 +25,19 @@ Perintah akun menghasilkan kata sandi acak dan menampilkannya sekali di terminal
 
 Ruang SKD diterbitkan ke Cloudflare hanya melalui pipeline yang terhubung ke GitHub. Jalankan `node --test`, periksa perubahan, lalu commit dan push ke GitHub. Periksa status pipeline dan hasilnya di situs. Jangan menjalankan `wrangler deploy` atau `npm run deploy` secara manual, termasuk saat pipeline gagal.
 
+### Migrasi D1 otomatis
+
+Saat Workers Builds menerbitkan cabang `main` dari GitHub, perintah build di `wrangler.jsonc` memanggil `scripts/migrate-on-deploy.mjs`. Skrip menjalankan `npm run db:remote` sebelum Worker diterbitkan. D1 mencatat berkas yang sudah diterapkan di `d1_migrations`. Kegagalan migrasi menghentikan deployment. Pratinjau, pengembangan lokal dan `npm run build` melewati langkah ini.
+
+Gunakan token Workers Builds dengan izin **D1 Edit** pada akun yang memiliki binding `DB`. Pastikan perubahan di `migrations/` termasuk dalam pemicu build. Tambahkan berkas SQL baru dengan nomor berikutnya dan jalankan `node --test` sebelum push. Migrasi harus kompatibel dengan Worker yang masih aktif karena perubahan D1 dapat bertahan jika penerbitan Worker kemudian gagal. Untuk soal bergambar baru, terbitkan aset lewat push sebelumnya.
+
 ## Penyiapan awal database dan akun
 
 1. Jalankan `npm ci`, `npx wrangler login`, lalu `npx wrangler d1 create ruang-skd-kemenlu`.
 2. Ganti ID contoh di `wrangler.jsonc` dengan ID database dari Cloudflare. Jika Wrangler menawarkan menambahkan binding secara otomatis, lewati pilihan tersebut karena binding `DB` sudah tercantum.
-3. Jalankan migrasi dan siapkan kedua akun. Ganti contoh email dan nama dengan identitas yang akan dipakai.
+3. Tunggu migrasi melalui pipeline GitHub berhasil, lalu siapkan kedua akun. Ganti contoh email dan nama dengan identitas yang akan dipakai.
 
    ```sh
-   npm run db:remote
    npm run account -- --remote admin admin@example.com "Admin"
    npm run account -- --remote user peserta@example.com "Nama peserta"
    ```

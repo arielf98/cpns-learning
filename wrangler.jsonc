@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ruang-skd-kemenlu",
   "main": "src/worker.js",
+  "build": {
+    "command": "node scripts/migrate-on-deploy.mjs"
+  },
   "compatibility_date": "2026-08-27",
   "assets": {
     "directory": "./public",
