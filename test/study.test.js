@@ -402,7 +402,7 @@ test('importing an older pack cannot bring back a retired question', async t => 
 });
 
 test('every curated package imports fully beside the built-in bank and can be retried', async t => {
-  const { request } = await fixture(t, { seed: true, role: 'admin' });
+  const { request, sql } = await fixture(t, { seed: true, role: 'admin' });
   const directory = new URL('../bank-soal/', import.meta.url);
   for (const file of readdirSync(directory).filter(name => name.endsWith('.json')).sort()) {
     const { questions } = JSON.parse(readFileSync(new URL(file, directory), 'utf8'));
@@ -410,4 +410,48 @@ test('every curated package imports fully beside the built-in bank and can be re
     assert.deepEqual(await request(path, { questions }), { added: questions.length, duplicates: 0 }, file);
     assert.deepEqual(await request(path, { questions }), { added: 0, duplicates: questions.length }, file);
   }
+
+  const active = sql.prepare('SELECT * FROM questions WHERE active = 1').all();
+  const normalize = text => text.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)?.join(' ') ?? '';
+  const prompts = new Set(), keys = new Set(), combinations = new Set();
+  const fresh = active.filter(q => q.id.startsWith('skd26-04-'));
+  const optionTexts = new Set();
+  for (const q of active) {
+    const options = JSON.parse(q.options);
+    const weights = JSON.parse(q.weights);
+    assert.equal(new Set(options).size, 5, q.prompt);
+    assert.deepEqual(weights.toSorted(), q.category === 'TKP' ? [1, 2, 3, 4, 5] : [0, 0, 0, 0, 5], q.prompt);
+    const key = normalize(options[weights.indexOf(5)]);
+    const combination = JSON.stringify(options.map(normalize).sort());
+    assert.ok(!prompts.has(normalize(q.prompt)), q.prompt);
+    assert.ok(key && !keys.has(key), key);
+    assert.ok(!combinations.has(combination), q.prompt);
+    prompts.add(normalize(q.prompt));
+    keys.add(key);
+    combinations.add(combination);
+    if (!q.id.startsWith('skd26-04-')) {
+      for (const option of options) optionTexts.add(option.trim().toLowerCase());
+    }
+  }
+
+  for (const [category, topics] of [['TIU', 10], ['TWK', 5], ['TKP', 6]]) {
+    const batch = fresh.filter(q => q.category === category);
+    assert.equal(batch.length, 18);
+    assert.equal(new Set(batch.map(q => q.topic)).size, topics);
+  }
+  for (const q of fresh) {
+    assert.equal(q.source, '2026');
+    assert.match(q.reference_url, /^https:\/\/(?:[\w.-]+\.go\.id|openstax\.org)\//);
+    assert.ok(q.explanation.includes('\n'), q.prompt);
+    // EYD options within one item may differ only in capitalization.
+    const choices = JSON.parse(q.options).map(option => option.trim().toLowerCase());
+    for (const text of choices) assert.ok(!optionTexts.has(text), text);
+    for (const text of choices) optionTexts.add(text);
+  }
+  const diagrams = fresh.filter(q => q.image_path);
+  assert.deepEqual(Object.fromEntries(diagrams.map(q => [q.image_path, JSON.parse(q.weights).indexOf(5)])), {
+    '/figural/skd26-jejak.png': 2,
+    '/figural/skd26-bingkai.png': 3,
+    '/figural/skd26-batang.png': 1,
+  });
 });

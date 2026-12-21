@@ -290,44 +290,44 @@
       "category": "TWK",
       "topic": "Bahasa Indonesia",
       "source": "2026",
-      "prompt": "Pilih kalimat yang efektif untuk pengumuman kelas.",
+      "prompt": "Pengumuman berbunyi “Hanya instruktur boleh meminjam alat pada hari Jumat.” Seorang penyunting ingin mengubah batasan pelaku menjadi batasan hari. Kalimat mana yang berarti instruktur boleh meminjam alat pada Jumat saja?",
       "options": [
-        "Untuk peserta yang telah membayar dapat mencetak kartu.",
-        "Bagi peserta yang telah membayar dapat mencetak kartu.",
-        "Peserta yang telah membayar dapat mencetak kartu.",
-        "Kepada peserta yang telah membayar dapat mencetak kartu.",
-        "Dengan peserta yang telah membayar dapat mencetak kartu."
+        "Instruktur boleh meminjam hanya alat praktik pada hari Jumat.",
+        "Hanya instruktur yang boleh meminjam alat pada hari Jumat.",
+        "Instruktur hanya boleh meminjam alat, bukan membelinya, pada hari Jumat.",
+        "Pada hari Jumat, hanya instruktur yang boleh meminjam alat.",
+        "Instruktur boleh meminjam alat hanya pada hari Jumat."
       ],
       "weights": [
         0,
         0,
-        5,
         0,
-        0
+        0,
+        5
       ],
-      "explanation": "Subjek “peserta yang telah membayar” tidak memerlukan kata depan di awal.\nCoba baca inti kalimat tanpa “yang telah membayar”. Hasilnya “Peserta dapat mencetak kartu”. Subjeknya sudah jelas. Kembalikan bagian tadi untuk membatasi peserta mana yang dimaksud.",
-      "referenceUrl": "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/SK_EYD_Edisi_V_16082022.pdf"
+      "explanation": "Kata “hanya” membatasi unsur yang langsung mengikutinya. Jika batasan mengenai hari, letakkan “hanya” tepat sebelum keterangan waktu.\n“Hanya instruktur” membatasi orang yang diizinkan. “Hanya alat praktik” membatasi jenis benda. Keduanya tidak melarang instruktur meminjam pada hari lain.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
     },
     {
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Siapa yang menjalankan kekuasaan tertinggi atas Angkatan Darat, Angkatan Laut, dan Angkatan Udara menurut Pasal 10?",
+      "prompt": "Pada pameran ketatanegaraan, keterangan Pasal 10 menyebut kekuasaan tertinggi Presiden hanya atas Angkatan Darat dan Angkatan Laut. Koreksi minimum apa yang membuat cakupannya sesuai UUD 1945?",
       "options": [
-        "Menteri Pertahanan",
-        "Presiden",
-        "Ketua DPR",
-        "Panglima TNI",
-        "Majelis Permusyawaratan Rakyat"
+        "Tambahkan Angkatan Udara pada daftar tersebut",
+        "Ganti Angkatan Darat dengan kementerian pertahanan",
+        "Hapus rincian angkatan dan cantumkan seluruh aparat penegak hukum",
+        "Sertakan Angkatan Udara sekaligus Kepolisian Negara",
+        "Ganti Angkatan Laut dengan Kepolisian Negara"
       ],
       "weights": [
-        0,
         5,
+        0,
         0,
         0,
         0
       ],
-      "explanation": "Pasal 10 menetapkan kedudukan Presiden untuk ketiga angkatan.\nGarisbawahi bahwa soal mencakup tiga angkatan sekaligus. Panglima atau pimpinan satu angkatan dan pemegang kekuasaan tertinggi menurut UUD merupakan pertanyaan berbeda. Gunakan kedudukan yang disebut Pasal 10.",
+      "explanation": "Identifikasi dua unsur yang sudah benar dalam teks pameran. Angkatan Darat dan Angkatan Laut memang tercakup. Satu unsur yang belum dicantumkan adalah Angkatan Udara.\nPasal 10 menyebut ketiga angkatan itu. Menambah kepolisian atau seluruh aparat penegak hukum sekaligus justru memperluas daftar di luar rumusannya.",
       "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
@@ -356,13 +356,13 @@
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Menurut UU Nomor 24 Tahun 2009, bagaimana susunan dan ukuran relatif bagian merah dan putih pada Bendera Negara?",
+      "prompt": "Penjahit menyiapkan Bendera Negara setinggi 80 cm. Ia meletakkan bidang merah setinggi 30 cm di atas bidang putih setinggi 50 cm. Bagaimana membetulkannya tanpa mengubah tinggi total?",
       "options": [
-        "Putih dua kali lebar merah dan berada di atas",
-        "Kedua bagian berukuran sama; merah di atas dan putih di bawah",
-        "Merah berada di samping kiri putih dengan lebar berbeda",
-        "Putih berada di atas merah dengan ukuran sama",
-        "Merah dua kali lebar putih dan berada di atas"
+        "Tambah bidang merah 20 cm dengan mengurangi putih 20 cm",
+        "Geser batas warna 10 cm ke bawah dengan merah tetap di atas",
+        "Geser batas warna 10 cm ke atas dengan putih tetap di bawah",
+        "Buat putih setinggi 40 cm di atas merah setinggi 40 cm",
+        "Tukar letak dua bidang tanpa mengubah tingginya"
       ],
       "weights": [
         0,
@@ -371,8 +371,8 @@
         0,
         0
       ],
-      "explanation": "Pasal 4 ayat (1) UU Nomor 24 Tahun 2009 menempatkan merah di atas putih dan menyatakan kedua bagiannya berukuran sama.\nUji pilihan dengan dua syarat. Warna merah menempati bagian atas dan putih bagian bawah. Jika tinggi seluruh bendera 100 cm, setiap warna mendapat tinggi 50 cm.",
-      "referenceUrl": "https://peraturan.bpk.go.id/Download/27970/UU%20Nomor%2024%20Tahun%202009.pdf"
+      "explanation": "Periksa posisi warna dan ukuran setiap bagian menurut Pasal 4 ayat (1) UU Nomor 24 Tahun 2009. Merah sudah di atas. Dua bidang yang sama tinggi masing-masing memerlukan 80 ÷ 2 = 40 cm.\nMerah perlu bertambah 10 cm dan putih berkurang 10 cm. Batas warna harus turun. Memindahkan 20 cm hanya menukar besar kedua bidang.",
+      "referenceUrl": "https://peraturan.go.id/id/uu-no-24-tahun-2009"
     },
     {
       "category": "TWK",
@@ -400,13 +400,13 @@
       "category": "TIU",
       "topic": "Berhitung",
       "source": "2026",
-      "prompt": "Dari 500 entri stasiun Cibatu, 12% semula ditandai salah. Petugas telah memperbaiki 30 entri salah. Berapa entri yang masih perlu diperbaiki?",
+      "prompt": "Audit awal menemukan 12% dari 500 entri salah. Petugas membetulkan 30 kesalahan. Pemeriksaan berikutnya mengambil sampel acak hanya dari 60 entri yang semula salah. Berapa persentase entri yang masih salah dalam kelompok yang menjadi sumber sampel?",
       "options": [
-        "440",
-        "30",
-        "33",
-        "29",
-        "60"
+        "60% dari kelompok awal yang salah",
+        "50% dari kelompok awal yang salah",
+        "30% dari kelompok awal yang salah",
+        "12% dari kelompok awal yang salah",
+        "6% dari kelompok awal yang salah"
       ],
       "weights": [
         0,
@@ -415,7 +415,7 @@
         0,
         0
       ],
-      "explanation": "Pertanyaan meminta banyaknya kesalahan yang tersisa. Cari jumlah kesalahan semula dengan mengubah 12% menjadi 12/100. Ada lima kelompok berisi 100 entri dalam 500, jadi mula-mula ada 5 × 12 kesalahan. Perbaikan 30 entri mengurangi jumlah tersebut sebanyak 30.\nJumlah awal 500 × 12% = 60. Setelah 30 diperbaiki, jumlah tersisa 30.",
+      "explanation": "Tentukan kelompok yang menjadi dasar persentase. Mula-mula 12/100 × 500 = 60 entri salah. Setelah perbaikan, tersisa 30 entri salah di kelompok yang sama.\nPertanyaan membatasi pengamatan pada 60 entri awal, jadi gunakan 30 ÷ 60 × 100% = 50%. Hasil 6% memakai seluruh 500 entri sebagai penyebut.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
     },
     {

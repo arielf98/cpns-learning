@@ -269,20 +269,20 @@
       "category": "TIU",
       "topic": "Berhitung",
       "source": "2026",
-      "prompt": "Tanpa menuliskan seluruh hasil perkalian 1 × 2 × 3 × … × 80, tentukan banyak angka nol berturut-turut di ujung kanan hasilnya.",
+      "prompt": "Untuk mencari banyak nol di ujung hasil kali 1 × 2 × … × 80, Ratna hanya menghitung kelipatan 5 dan mendapat 16. Koreksi mana yang tepat?",
       "options": [
-        "20",
-        "18",
-        "16",
-        "8",
-        "19"
+        "Tambahkan 8 nol karena setiap kelipatan 10 memuat satu faktor 2",
+        "Pertahankan 16 nol karena kelipatan 25 sudah masuk hitungan",
+        "Tambahkan 1 nol karena 25 adalah satu-satunya pangkat 5 di atas 5 yang muncul",
+        "Tambahkan 3 nol karena tiga kelipatan 25 menyumbang faktor 5 kedua",
+        "Kurangi 3 nol karena kelipatan 25 ikut terhitung dua kali"
       ],
       "weights": [
         0,
         0,
         0,
-        0,
-        5
+        5,
+        0
       ],
       "explanation": "Setiap nol di ujung membutuhkan satu pasangan faktor 2 dan 5. Faktor 2 lebih banyak sehingga cukup hitung faktor 5. Ada 16 kelipatan 5, termasuk 25, 50, dan 75 yang masing-masing menyumbang satu faktor 5 tambahan. Belum ada kelipatan 125. Totalnya 16 + 3 = 19.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"
@@ -710,7 +710,7 @@
       "category": "TIU",
       "topic": "Analogi figural",
       "source": "2026",
-      "prompt": "Terapkan aturan perubahan pada contoh ke panel di sebelah kanan. Pilih susunan yang tepat.",
+      "prompt": "Temukan cara memindahkan enam simbol dari susunan awal ke petak hasil. Gunakan pasangan lengkap sebagai acuan.",
       "options": [
         "Baris atas bintang, belah ketupat, persegi",
         "Baris atas lingkaran, persegi, bintang",

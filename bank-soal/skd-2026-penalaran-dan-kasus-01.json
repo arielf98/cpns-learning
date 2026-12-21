@@ -233,18 +233,18 @@
       "category": "TIU",
       "topic": "Soal cerita",
       "source": "2026",
-      "prompt": "Kurir dapat melewati jalur dua arah berikut dengan waktu tempuh dalam menit. A–B (6), A–C (3), C–B (2), B–D (4), C–D (9), D–E (3), dan B–E (8). Tanpa waktu singgah, berapa menit tercepat dari A ke E?",
+      "prompt": "Kurir berangkat dari A ke E. Jalur dua arah dan waktu tempuh dalam menit ialah A–B (6), A–C (3), C–B (2), B–D (4), C–D (9), D–E (3), dan B–E (8). Tanpa berhenti, rute mana yang paling cepat?",
       "options": [
-        "13",
-        "12",
-        "20",
-        "15",
-        "14"
+        "A–C–B–E",
+        "A–B–E",
+        "A–C–B–D–E",
+        "A–C–D–E",
+        "A–B–D–E"
       ],
       "weights": [
         0,
-        5,
         0,
+        5,
         0,
         0
       ],

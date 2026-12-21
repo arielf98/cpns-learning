@@ -4,13 +4,13 @@
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Menurut UUD, untuk memberikan grasi Presiden memperhatikan pertimbangan lembaga mana?",
+      "prompt": "Staf menyusun daftar keputusan yang memerlukan pertimbangan Mahkamah Agung menurut Pasal 14 UUD 1945. Pasangan manakah yang seharusnya ia tempatkan dalam kelompok itu?",
       "options": [
-        "Badan Pemeriksa Keuangan",
-        "Komisi Yudisial",
-        "Dewan Perwakilan Daerah",
-        "Dewan Perwakilan Rakyat",
-        "Mahkamah Agung"
+        "Amnesti dan abolisi",
+        "Abolisi dan rehabilitasi",
+        "Amnesti dan grasi",
+        "Rehabilitasi dan amnesti",
+        "Grasi dan rehabilitasi"
       ],
       "weights": [
         0,
@@ -19,20 +19,20 @@
         0,
         5
       ],
-      "explanation": "Pasal 14 ayat 1 menetapkan peran pertimbangan Mahkamah Agung pada grasi dan rehabilitasi.\nKelompokkan kewenangan menurut jenis keputusan. Grasi dan rehabilitasi dikaitkan dengan pertimbangan MA. Amnesti dan abolisi dikaitkan dengan DPR. Fokus pada kata “grasi” untuk menentukan kelompok.",
+      "explanation": "Pertanyaan meminta dua tindakan yang memakai sumber pertimbangan yang sama. Pasal 14 ayat (1) mengelompokkan grasi dengan rehabilitasi. Presiden memperhatikan pertimbangan Mahkamah Agung untuk keduanya.\nAyat (2) memasangkan amnesti dengan abolisi dan melibatkan DPR. Satu istilah yang benar saja belum cukup jika pasangannya berasal dari ayat lain.",
       "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Ketika memilih anggota BPK, DPR memperhatikan pertimbangan lembaga apa?",
+      "prompt": "Dalam bagan pembentukan BPK, pemilihan anggota dan pemilihan pimpinan digambar sebagai satu pemungutan suara di DPR. Apa kesalahan utama bagan ini menurut Pasal 23F UUD 1945?",
       "options": [
-        "DPD",
-        "Majelis Permusyawaratan Rakyat",
-        "KPU",
-        "Komisi Yudisial",
-        "Mahkamah Agung"
+        "Pimpinan dipilih oleh sesama anggota BPK dari kalangan mereka sendiri",
+        "Pimpinan ditetapkan langsung oleh Presiden bersama peresmian anggota",
+        "Anggota dan pimpinan harus dipilih bersama oleh DPR dan DPD",
+        "Pimpinan dipilih melalui pemungutan suara dalam sidang MPR",
+        "Pemilihan anggota dilakukan DPD setelah mendapat masukan DPR"
       ],
       "weights": [
         5,
@@ -41,7 +41,7 @@
         0,
         0
       ],
-      "explanation": "Pasal 23F ayat 1 menetapkan pertimbangan DPD dan peresmian oleh Presiden.\nPisahkan tiga kata kerja. DPR memilih, DPD memberi pertimbangan, dan Presiden meresmikan. Karena yang diminta pemberi pertimbangan, pilih lembaga pada tahap kedua itu.",
+      "explanation": "Pisahkan pertanyaan tentang masuk menjadi anggota dari pertanyaan tentang memimpin lembaga. Pada tahap pertama DPR memilih anggota dengan memperhatikan pertimbangan DPD, lalu Presiden meresmikannya.\nTahap kedua berlangsung di dalam BPK. Anggotanya sendiri menjadi pemilih sekaligus pihak yang dapat dipilih sebagai pimpinan. Karena itu kedua tahap tidak dapat digabung menjadi satu pemungutan suara di DPR.",
       "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
@@ -224,22 +224,22 @@
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Mahasiswa memeriksa pembebanan pungutan negara yang bersifat memaksa. Berdasarkan Pasal 23A, dasar pengaturannya harus berupa …",
+      "prompt": "Sebutan “sumbangan” dipakai untuk pembayaran wajib demi keperluan negara. Panitia berpendapat Pasal 23A UUD 1945 hanya berlaku jika namanya pajak. Bagaimana menilai alasan tersebut?",
       "options": [
-        "Undang-undang",
-        "Keputusan rapat warga",
-        "Pernyataan kepala unit",
-        "Surat edaran pejabat",
-        "Kesepakatan pelaksana internal"
+        "Pungutan di luar pajak cukup memperoleh persetujuan pembayar terbanyak",
+        "Sifat memaksa dan tujuan pungutan membuat dasar undang-undangnya perlu diperiksa",
+        "Besarnya pungutan menentukan apakah dasar hukum dibutuhkan",
+        "Istilah sumbangan otomatis membuat pembayarannya sukarela",
+        "Pasal tersebut berlaku hanya jika pungutan dihitung dari pendapatan"
       ],
       "weights": [
-        5,
         0,
+        5,
         0,
         0,
         0
       ],
-      "explanation": "Pajak dan pungutan lain yang bersifat memaksa untuk keperluan negara diatur dengan undang-undang.\nTemukan ciri pungutan yang ditanyakan, yaitu bersifat memaksa dan untuk keperluan negara. Fokus pada bentuk aturan yang menjadi dasar pungutan, bukan pada instansi yang menarik pembayaran.",
+      "explanation": "Lihat dua petunjuk pada kasus, yaitu kewajiban membayar dan penggunaan untuk keperluan negara. Pasal 23A menjangkau pajak serta pungutan lain yang bersifat memaksa untuk keperluan negara.\nMengubah judul pembayaran tidak mengubah sifatnya. Karena itu perlu diperiksa pengaturannya dalam undang-undang. Besaran atau persetujuan mayoritas bukan ukuran yang disebut pasal tersebut.",
       "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
@@ -334,7 +334,7 @@
       "category": "TWK",
       "topic": "Bahasa Indonesia",
       "source": "2026",
-      "prompt": "Manakah kalimat dalam naskah Label Status yang memperlakukan bentuk terikat menurut EYD?",
+      "prompt": "Label arsip memerlukan bentuk non- yang diikuti nama berhuruf awal kapital. Bagaimana petugas menuliskannya di dalam kalimat?",
       "options": [
         "Berkas non--Indonesia memerlukan terjemahan.",
         "Berkas non -Indonesia memerlukan terjemahan.",
@@ -555,7 +555,7 @@
       "category": "TIU",
       "topic": "Analitis",
       "source": "2026",
-      "prompt": "Pada susunan kerja audit gudang, boks peta di posisi 2; peti kabel sebelum map foto; laci kertas langsung sesudah paket buku. Apa himpunan semua posisi yang mungkin untuk map foto?",
+      "prompt": "Sebuah pameran memiliki lima ruang berurutan. Ruang kedua berisi lukisan. Keramik harus tampil sebelum tekstil, sedangkan ruang patung tepat setelah ruang ukiran. Setiap koleksi menempati satu ruang. Di nomor berapa saja tekstil mungkin dipamerkan?",
       "options": [
         "posisi 2 atau 3",
         "posisi 2 atau 5",
@@ -570,7 +570,7 @@
         0,
         5
       ],
-      "explanation": "Boks peta mengisi tempat kedua. Paket buku dan laci kertas harus berdampingan, sehingga hanya bisa di 3–4 atau 4–5. Jika di 3–4, peti dan map mengisi 1 dan 5. Jika di 4–5, keduanya mengisi 1 dan 3. Peti harus lebih dahulu, sehingga map selalu mendapat tempat yang lebih akhir.",
+      "explanation": "Ukiran dan patung memerlukan dua tempat berdampingan dalam urutan itu. Karena tempat kedua sudah diisi lukisan, keduanya hanya bisa di ruang 3–4 atau 4–5.\nJika pasangan di 3–4, keramik dan tekstil mengisi 1 dan 5. Jika pasangan di 4–5, keduanya mengisi 1 dan 3. Keramik selalu lebih dahulu, sehingga tekstil hanya bisa di ruang 3 atau 5.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
     },
     {

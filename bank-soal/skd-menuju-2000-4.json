@@ -4,22 +4,22 @@
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Dalam hal kegentingan yang memaksa, peraturan pemerintah pengganti undang-undang ditetapkan oleh siapa?",
+      "prompt": "Ada kegentingan yang memaksa. Seorang penulis menyatakan bahwa Perppu baru dapat ditetapkan setelah persetujuan awal DPR. Bagian mana yang perlu diluruskan berdasarkan Pasal 22 UUD 1945?",
       "options": [
-        "Presiden",
-        "Menteri yang membidangi persoalannya",
-        "Mahkamah Agung",
-        "Majelis Permusyawaratan Rakyat",
-        "Dewan Perwakilan Rakyat"
+        "DPR menetapkan Perppu terlebih dahulu, Presiden meresmikannya pada masa sidang berikut",
+        "Persetujuan awal DPD menggantikan persetujuan awal DPR",
+        "Presiden menetapkannya setelah memperoleh putusan pendahuluan MK",
+        "Presiden menetapkannya lebih dahulu, persetujuan DPR diminta dalam persidangan berikut",
+        "DPR memberikan persetujuan sebelum penetapan dan menilai lagi setelah satu tahun"
       ],
       "weights": [
+        0,
+        0,
+        0,
         5,
-        0,
-        0,
-        0,
         0
       ],
-      "explanation": "Pasal 22 ayat 1 memberi kewenangan penetapan Perppu kepada Presiden.\nKenali dahulu tahap prosesnya. Soal menyebut keadaan mendesak dan meminta siapa yang menetapkan Perppu. Tugas DPR untuk menilai persetujuan terjadi pada tahap yang berbeda.",
+      "explanation": "Perppu adalah peraturan pemerintah pengganti undang-undang. Kuncinya terletak pada urutan. Dalam kegentingan yang memaksa, Pasal 22 ayat (1) memberi Presiden kewenangan menetapkannya.\nAyat (2) mengatur persetujuan DPR pada persidangan berikut. Persetujuan itu tetap perlu, tetapi memindahkannya ke tahap sebelum penetapan mengubah mekanisme yang diuji.",
       "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
@@ -70,7 +70,7 @@
       "category": "TWK",
       "topic": "Bahasa Indonesia",
       "source": "2026",
-      "prompt": "Pilih kalimat yang efektif untuk notulensi rapat.",
+      "prompt": "Penyunting ingin menyandingkan dua kelompok pegawai dalam satu kalimat dengan pasangan penghubung yang baku. Rumusan mana yang dapat dimuat dalam notula?",
       "options": [
         "Kelengkapan itu diperlukan baik untuk pegawai tetap tetapi untuk tenaga kontrak.",
         "Kelengkapan itu diperlukan baik untuk pegawai tetap maupun untuk tenaga kontrak.",
@@ -158,13 +158,13 @@
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Usul perubahan naskah UUD telah dijadwalkan. Ambang kehadiran untuk sidang perubahan menurut Pasal 37 ayat 3 ialah …",
+      "prompt": "Dalam simulasi, anggota MPR berjumlah 720 orang. Sebanyak 479 hadir pada sidang perubahan pasal UUD. Semua yang hadir mendukung usulnya. Apa yang harus diperhatikan sebelum pemungutan suara?",
       "options": [
-        "Tepat setengah dari anggota MPR",
-        "Dua pertiga dari anggota DPR saja",
-        "Sepertiga dari anggota yang hadir di gedung",
-        "Seluruh anggota DPD tanpa DPR",
-        "Sekurang-kurangnya dua pertiga dari jumlah anggota MPR"
+        "Masih diperlukan 61 anggota untuk memenuhi kuorum tiga perempat",
+        "Dukungan seluruh peserta menghapus persyaratan kuorum",
+        "Kehadiran cukup sebab seluruh peserta sidang sepakat",
+        "Kehadiran sudah cukup karena melampaui separuh anggota",
+        "Kehadiran kurang satu anggota dari kuorum sidang perubahan"
       ],
       "weights": [
         0,
@@ -173,7 +173,7 @@
         0,
         5
       ],
-      "explanation": "Kuorum sidang perubahan dihitung dari jumlah anggota MPR.\nKuorum adalah jumlah minimum orang yang harus hadir agar sidang dapat berlangsung. Misalkan ada 600 anggota. Dua pertiga berarti 600 ÷ 3 × 2 = 400 orang hadir. Ini berbeda dari banyaknya suara setuju untuk mengambil putusan.",
+      "explanation": "Kuorum adalah jumlah minimum anggota yang harus hadir. Pasal 37 ayat (3) mensyaratkan setidaknya dua pertiga dari seluruh anggota untuk sidang perubahan. Dua pertiga dari 720 adalah 480.\nKehadiran 479 masih kurang satu. Kesepakatan orang yang hadir tidak menggantikan syarat untuk mengadakan sidang.",
       "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
@@ -224,22 +224,22 @@
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Menurut UUD, siapa menetapkan hakim agung setelah calon disetujui DPR?",
+      "prompt": "Tiga kartu alur pengangkatan hakim agung bertuliskan “persetujuan”, “penetapan”, dan “pengusulan”. Urutan pelaku mana yang benar jika dibaca sejak pengusulan hingga penetapan menurut UUD 1945?",
       "options": [
-        "Ketua Mahkamah Agung",
-        "Ketua Mahkamah Konstitusi",
-        "Presiden",
-        "Ketua DPR",
-        "Ketua Komisi Yudisial"
+        "DPR → Komisi Yudisial → Mahkamah Agung",
+        "Komisi Yudisial → DPR → Presiden",
+        "Mahkamah Agung → DPR → Presiden",
+        "Presiden → DPR → Komisi Yudisial",
+        "Komisi Yudisial → Presiden → DPR"
       ],
       "weights": [
         0,
-        0,
         5,
+        0,
         0,
         0
       ],
-      "explanation": "Pasal 24A ayat 3 membedakan pengusulan KY, persetujuan DPR, dan penetapan Presiden.\nUrutkan tahapannya. Komisi Yudisial mengusulkan calon, DPR memberikan persetujuan, lalu Presiden menetapkan. Karena kata yang dipakai adalah “menetapkan”, cari pelaku pada tahap terakhir.",
+      "explanation": "Mulailah dari tindakan paling awal, bukan dari urutan kartu yang diberikan. Komisi Yudisial mengusulkan calon. DPR berikutnya memberikan persetujuan. Presiden lalu menetapkan hakim agung sesuai Pasal 24A ayat (3).\nPilihan yang memuat ketiga lembaga yang tepat masih dapat salah bila persetujuan dan penetapan dipertukarkan.",
       "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
@@ -356,13 +356,13 @@
       "category": "TIU",
       "topic": "Soal cerita",
       "source": "2026",
-      "prompt": "Lantai ruang di posko Muncar berbentuk persegi panjang 10 m × 8 m. Berapa ubin persegi sisi 50 cm yang diperlukan bila tidak ada celah dan ubin tidak dipotong?",
+      "prompt": "Lantai 10 m × 8 m ditutup rapat dengan ubin persegi bersisi 50 cm tanpa pemotongan. Ubin yang menyentuh dinding dicat biru, termasuk di sudut. Berapa ubin biru yang diperlukan?",
       "options": [
-        "320",
-        "400",
-        "80",
-        "4.000",
-        "240"
+        "68 ubin",
+        "80 ubin",
+        "74 ubin",
+        "72 ubin",
+        "76 ubin"
       ],
       "weights": [
         5,
@@ -371,7 +371,7 @@
         0,
         0
       ],
-      "explanation": "Samakan satuan lebih dulu. Sisi 50 cm sama dengan setengah meter, jadi tiap meter muat 2 ubin. Sepanjang 10 meter ada 20 ubin dalam satu baris. Selebar 8 meter ada 16 baris. Kalikan 20 × 16 untuk menghitung semua ubin. Bisa juga memakai luas.",
+      "explanation": "Setiap meter memuat dua ubin, sehingga tersusun 20 kolom dan 16 baris. Baris paling atas dan paling bawah memakai 2 × 20 = 40 ubin.\nDua tepi samping masing-masing menyisakan 16 − 2 = 14 ubin karena sudutnya telah dicat. Jumlahnya 40 + 2 × 14 = 68 ubin. Menjumlahkan empat sisi penuh menghasilkan 72 karena tiap sudut terhitung dua kali.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
     },
     {
@@ -400,22 +400,22 @@
       "category": "TIU",
       "topic": "Soal cerita",
       "source": "2026",
-      "prompt": "Pada peta fasilitas gudang Ambarawa, panjang lintasan adalah 8 cm pada skala 1:4000. Berapa panjang sebenarnya dalam meter?",
+      "prompt": "Peta berskala 1 banding 4.000 diperbesar hingga setiap panjang pada kertas menjadi 160% dari semula. Label skalanya belum diganti. Skala berapa yang sesuai untuk hasil cetak baru?",
       "options": [
-        "280",
-        "32.000",
-        "360",
-        "320",
-        "32"
+        "1 banding 2.500",
+        "1 banding 2.400",
+        "1 banding 4.000",
+        "1 banding 1.600",
+        "1 banding 6.400"
       ],
       "weights": [
-        0,
-        0,
-        0,
         5,
+        0,
+        0,
+        0,
         0
       ],
-      "explanation": "Skala 1 banding 4.000 berarti satu satuan pada peta sama dengan 4.000 satuan yang sama di lapangan. Kalikan 8 cm dengan 4.000 menjadi 32.000 cm. Karena setiap 100 cm sama dengan satu meter, bagi 32.000 dengan 100.\nPanjang sebenarnya adalah 32.000 ÷ 100 = 320 meter.",
+      "explanation": "Pilih satu ruas yang semula tergambar sepanjang 1 cm. Panjang sebenarnya 4.000 cm. Setelah diperbesar, ruas yang sama menjadi 1,6 cm sedangkan panjang sebenarnya tetap.\nBagi kedua nilai dengan 1,6. Kini 1 cm mewakili 2.500 cm. Mengalikan 4.000 dengan 1,6 akan membuat gambar justru lebih kecil.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
     },
     {

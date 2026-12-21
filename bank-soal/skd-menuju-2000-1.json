@@ -444,22 +444,22 @@
       "category": "TIU",
       "topic": "Berhitung",
       "source": "2026",
-      "prompt": "Kode tempat penyimpanan di sekolah laut Labuan menggunakan 5 bilangan bulat berurutan yang jumlahnya 165. Apa kode terbesar dalam kelompok itu?",
+      "prompt": "Lima kode loker berupa bilangan bulat berurutan dengan jumlah 165. Petugas mengalikan kode terkecil dengan kode terbesar sebagai angka kontrol. Berapa hasilnya?",
       "options": [
-        "35",
-        "38",
-        "33",
-        "31",
-        "34"
+        "1.089",
+        "1.085",
+        "1.088",
+        "1.155",
+        "1.024"
       ],
       "weights": [
-        5,
         0,
+        5,
         0,
         0,
         0
       ],
-      "explanation": "Pada lima bilangan berurutan, dua angka di kiri lebih kecil 1 dan 2 dari angka tengah. Dua angka di kanan lebih besar 1 dan 2. Selisih itu saling menutup, sehingga rata-ratanya tepat di tengah. Urutannya menjadi 31, 32, 33, 34, 35.\nUntuk mengecek, jumlahkan 31 + 32 + 33 + 34 + 35 = 165. Jadi kode terbesar adalah 35.",
+      "explanation": "Pada lima bilangan berurutan, angka di kiri dan kanan berjarak sama dari tengah. Karena itu kode tengah sama dengan rata-rata, yaitu 165 ÷ 5 = 33.\nDua langkah ke kiri menghasilkan 31 dan dua langkah ke kanan menghasilkan 35. Kalikan 31 × 35 = 1.085. Nilai 1.089 berasal dari mengalikan kode tengah dengan dirinya sendiri.",
       "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
     },
     {

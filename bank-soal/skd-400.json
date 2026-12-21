@@ -1104,44 +1104,44 @@
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Aturan layanan daerah bertentangan dengan undang-undang yang menjadi rujukannya. Lembaga yang berwenang menguji peraturan di bawah undang-undang terhadap undang-undang adalah …",
+      "prompt": "Pemandu kunjungan pengadilan mengatakan bahwa lembaga yang mengadili tingkat kasasi juga memutus pembubaran partai politik. Bagaimana memperbaiki keterangannya sesuai pembagian wewenang dalam UUD 1945?",
       "options": [
-        "Mahkamah Konstitusi",
-        "Mahkamah Agung",
-        "Dewan Perwakilan Daerah",
-        "Komisi Yudisial",
-        "Badan Pemeriksa Keuangan"
+        "Kasasi di Komisi Yudisial dan pembubaran partai di Mahkamah Konstitusi",
+        "Kasasi di Mahkamah Konstitusi dan pembubaran partai di Mahkamah Agung",
+        "Kasasi di Mahkamah Agung dan pembubaran partai di pengadilan tinggi",
+        "Kasasi di Mahkamah Agung dan pembubaran partai di Mahkamah Konstitusi",
+        "Kasasi di pengadilan tinggi dan pembubaran partai di Komisi Pemilihan Umum"
       ],
       "weights": [
         0,
+        0,
+        0,
         5,
-        0,
-        0,
         0
       ],
-      "explanation": "Pasal 24A ayat 1 membedakan pengujian oleh MA dari kewenangan MK atas undang-undang terhadap UUD.\nSusun dua tingkat aturan yang dibandingkan. Jika yang diuji adalah peraturan di bawah undang-undang dengan undang-undang sebagai ukurannya, pemeriksanya MA. Cek kedua tingkat itu sebelum memilih.",
+      "explanation": "Pisahkan dua tugas yang disebut pemandu. Kasasi adalah pemeriksaan perkara pada tingkat yang oleh Pasal 24A ayat (1) diserahkan kepada Mahkamah Agung. Ingat kata kuncinya, yaitu tingkat kasasi.\nUntuk tugas kedua, cari objek putusannya. Pembubaran partai politik disebut tersendiri dalam Pasal 24C ayat (1) sebagai wewenang Mahkamah Konstitusi. Mengingat lembaga yang pertama saja belum cukup untuk memilih pasangan yang tepat.",
       "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
       "category": "TWK",
       "topic": "Empat konsensus",
       "source": "2026",
-      "prompt": "Siapa yang berwenang menguji undang-undang terhadap Undang-Undang Dasar sesuai Pasal 24C ayat 1?",
+      "prompt": "Seorang pemohon mempersoalkan isi pasal dalam undang-undang karena dianggap melanggar UUD 1945. Ia hendak mengajukannya ke Mahkamah Agung (MA). Koreksi mana yang tepat terhadap pilihan forum itu?",
       "options": [
-        "Komisi Yudisial",
-        "Mahkamah Konstitusi",
-        "Dewan Pertimbangan Presiden",
-        "Mahkamah Agung",
-        "Dewan Perwakilan Daerah"
+        "Ajukan ke MK karena objeknya undang-undang dan batu ujinya UUD",
+        "Tetap ke MA karena semua pengujian peraturan berada di bawah MA",
+        "Ajukan ke KY karena keberatan menyangkut penerapan hukum",
+        "Tetap ke MA jika undang-undang berlaku di lebih dari satu provinsi",
+        "Ajukan ke MPR karena lembaga itu berwenang mengubah UUD"
       ],
       "weights": [
-        0,
         5,
+        0,
         0,
         0,
         0
       ],
-      "explanation": "MK menguji undang-undang terhadap UUD pada tingkat pertama dan terakhir dengan putusan final.\nTemukan kata “undang-undang” sebagai objek dan UUD sebagai ukuran pengujian. Pasangan itulah penanda kewenangan MK. Untuk peraturan di bawah undang-undang, periksa kembali peran MA.",
+      "explanation": "Batu uji berarti aturan yang dipakai untuk menilai aturan lain. Pasal 24C ayat (1) menempatkan pengujian undang-undang terhadap UUD pada Mahkamah Konstitusi (MK).\nMA menangani pengujian peraturan di bawah undang-undang terhadap undang-undang. Luas wilayah berlakunya peraturan tidak menentukan pilihan forum.",
       "referenceUrl": "https://jdih.dpr.go.id/index/uu1945"
     },
     {
@@ -1522,23 +1522,23 @@
       "category": "TWK",
       "topic": "Bahasa Indonesia",
       "source": "2026",
-      "prompt": "Kata penghubung mana yang paling tepat? “Jadwal semula sudah diumumkan. …, jadwal itu berubah setelah aula tidak dapat digunakan.”",
+      "prompt": "Jadwal pentas sudah diumumkan. Ternyata aula mendadak tidak dapat dipakai. Penyunting ingin menggabungkan kedua informasi menjadi satu kalimat yang menekankan bahwa keadaan berlawanan dengan perkiraan. Pilih hasilnya.",
       "options": [
-        "Namun",
-        "Oleh sebab itu",
-        "Bahkan",
-        "Selain itu",
-        "Dengan demikian"
+        "Jadwal pentas sudah diumumkan jika aula mendadak tidak dapat dipakai.",
+        "Jadwal pentas sudah diumumkan agar aula mendadak tidak dapat dipakai.",
+        "Jadwal pentas sudah diumumkan karena aula mendadak tidak dapat dipakai.",
+        "Jadwal pentas sudah diumumkan sehingga aula mendadak tidak dapat dipakai.",
+        "Jadwal pentas sudah diumumkan, tetapi aula mendadak tidak dapat dipakai."
       ],
       "weights": [
-        5,
         0,
         0,
         0,
-        0
+        0,
+        5
       ],
-      "explanation": "Namun menyatakan pertentangan antara jadwal semula dan keadaan yang berubah.\nPeriksa apakah keadaan kedua sesuai dengan dugaan dari kalimat pertama. Bila jadwal yang sudah dibuat ternyata berubah, penghubung pertentangan memperlihatkan perubahan arah informasi itu.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+      "explanation": "Pengumuman jadwal membuat pembaca menduga tempatnya siap. Kabar bahwa aula mendadak tidak dapat dipakai berlawanan dengan dugaan itu. Gunakan “tetapi” untuk mempertemukan dua bagian kalimat yang bertentangan.\n“Karena” dan “sehingga” menambahkan hubungan sebab dan akibat. “Agar” menyatakan tujuan, sedangkan “jika” memperkenalkan syarat.",
+      "referenceUrl": "https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-tanda-baca/tanda-koma/"
     },
     {
       "category": "TWK",
@@ -1632,7 +1632,7 @@
       "category": "TWK",
       "topic": "Bahasa Indonesia",
       "source": "2026",
-      "prompt": "Siapkan penulisan kebangsaan yang sesuai huruf kapital.",
+      "prompt": "Seorang editor memeriksa frasa tentang identitas bangsa di laporan lokakarya. Kalimat mana yang menempatkan huruf kapital pada unsur yang tepat?",
       "options": [
         "seminar ini membahas Kebudayaan bangsa Indonesia.",
         "Pameran itu mengenalkan kebudayaan Bangsa Indonesia.",
@@ -2116,23 +2116,23 @@
       "category": "TIU",
       "topic": "Silogisme",
       "source": "2026",
-      "prompt": "Jika angkutan dipindah, semua penumpang terdaftar dikirimi notifikasi. Sebagian yang terdaftar mengonfirmasi tidak dikirimi notifikasi. Apa simpulannya dari premis itu?",
+      "prompt": "Sistem akan mengirim peringatan ke seluruh penumpang bila dermaga berubah. Data hanya menunjukkan enam orang belum membaca pesan. Informasi tambahan mana yang cukup untuk memastikan dermaga tidak berubah, dengan asumsi aturan selalu dipenuhi?",
       "options": [
-        "Angkutan tidak dipindah.",
-        "Angkutan dipindah dua kali.",
-        "Tidak ada penumpang yang terdaftar.",
-        "Semua penumpang tidak dikirimi notifikasi.",
-        "Sistem pendaftaran ditutup."
+        "Seorang penumpang tidak membuka telepon sepanjang hari",
+        "Enam orang belum membalas notifikasi",
+        "Setidaknya satu penumpang tidak dikirimi peringatan",
+        "Satu telepon tidak tersambung ke jaringan saat keberangkatan",
+        "Sebagian besar penumpang tetap datang ke dermaga lama"
       ],
       "weights": [
+        0,
+        0,
         5,
-        0,
-        0,
         0,
         0
       ],
-      "explanation": "Anggap angkutan benar-benar dipindah. Akibatnya, seorang pun yang terdaftar tidak boleh terlewat dari pengiriman. Fakta tentang penumpang yang terlewat bertentangan dengan akibat wajib itu, sehingga anggapan awal gugur.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+      "explanation": "Bedakan tindakan mengirim dari menerima, membaca, dan membalas. Keempat hal itu bisa terjadi pada waktu berbeda. Tidak adanya tanda baca pesan masih sejalan dengan pengiriman kepada semua penumpang.\nJika satu orang saja tidak dikirimi peringatan, akibat wajib dari perubahan dermaga gagal terjadi. Dengan aturan yang selalu berlaku, perubahan itu mustahil.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"
     },
     {
       "category": "TIU",
@@ -2160,22 +2160,22 @@
       "category": "TIU",
       "topic": "Analitis",
       "source": "2024",
-      "prompt": "Tiga pemeriksa harus menyelesaikan tugas P, Q, R. Nia hanya bisa P atau R. Hadi hanya bisa R. Tio hanya bisa Q atau P. Jika tugas berbeda, apa tugas Nia?",
+      "prompt": "Tiga pemeriksa masing-masing harus menerima satu tugas berbeda. Nia bisa mengerjakan P atau R, Hadi bisa Q atau R, dan Tio bisa P atau Q. Berapa pembagian tugas yang mungkin dan bagaimana perubahan tugas Tio jika Nia beralih dari P ke R?",
       "options": [
-        "P atau R",
-        "R",
-        "P atau Q",
-        "Q",
-        "P"
+        "Dua pembagian, Tio tetap di Q",
+        "Satu pembagian, Tio harus mengerjakan P",
+        "Dua pembagian, Tio beralih dari Q ke P",
+        "Tiga pembagian, Tio beralih dari P ke Q",
+        "Tiga pembagian, Tio bisa tetap di P"
       ],
       "weights": [
         0,
         0,
+        5,
         0,
-        0,
-        5
+        0
       ],
-      "explanation": "Mulailah dari orang yang pilihannya paling sedikit. Setelah Hadi mendapat R, coret R dari semua daftar lain. Nia semula hanya memiliki P dan R sehingga tinggal P. Tio masih bisa mengambil Q dan setiap orang mendapat tugas berbeda.",
+      "explanation": "Pisahkan seluruh kemungkinan menurut tugas Nia. Jika Nia mengambil P, Tio hanya bisa mengambil Q dan Hadi mendapat R. Jika Nia mengambil R, Hadi terpaksa mengambil Q sehingga Tio mendapat P.\nKedua kemungkinan sah dan tidak ada pilihan ketiga bagi Nia. Perubahan tugas satu orang memaksa kedua rekannya ikut bertukar tugas.",
       "referenceUrl": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851"
     },
     {
@@ -2576,25 +2576,25 @@
     },
     {
       "category": "TKP",
-      "topic": "Pelayanan publik",
+      "topic": "Teknologi informasi",
       "source": "2026",
-      "prompt": "Warga berulang kali gagal mencetak dokumen karena instruksi tersembunyi pada langkah terakhir. Apa tindakan Anda?",
+      "prompt": "Mesin cetak layanan mengeluarkan nomor antrean baru setiap kali tombol ditekan. Pengunjung kerap menekan dua kali karena layar diam selama delapan detik. Anda dapat mengajukan perubahan antarmuka. Perbaikan mana yang paling membantu?",
       "options": [
-        "Salahkan gawai pengguna tanpa memeriksa langkah",
-        "Pandu pengguna saat meminta bantuan",
-        "Perbaiki urutan instruksi, uji panduan dengan pengguna, dan bantu pemohon yang sedang menunggu",
-        "Buat panduan bergambar untuk pencetakan",
-        "Minta setiap pengguna mencoba dari awal tanpa penjelasan"
+        "Sediakan petugas untuk mengambil tiket kedua yang tercetak di jam sibuk.",
+        "Tampilkan hitung mundur setelah sentuhan pertama dan arahkan pengguna ke petugas jika tiket belum keluar.",
+        "Pasang stiker berisi waktu tunggu di dekat layar dan tunjukkan cara menekan tombol.",
+        "Tampilkan status permintaan segera, cegah pengiriman ganda selama diproses, dan sediakan cara mencoba ulang bila gagal.",
+        "Abaikan semua sentuhan tambahan selama satu menit tanpa memberikan keterangan pada layar."
       ],
       "weights": [
-        1,
+        2,
+        4,
         3,
         5,
-        4,
-        2
+        1
       ],
-      "explanation": "Perbaikan berbasis penggunaan menangani kegagalan sekarang dan mencegahnya berulang.\nGambar bisa membantu, tetapi urutan yang membingungkan tetap memicu kesalahan. Uji apakah pengguna baru dapat mencetak sendiri dengan mengikuti panduan yang diperbaiki.",
-      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+      "explanation": "Pengunjung tidak tahu apakah mesin sudah menerima perintah. Mereka mencoba lagi, lalu memperoleh nomor tambahan. Umpan balik langsung menjawab keraguan, pembatasan saat proses berlangsung mencegah duplikasi, dan jalur coba ulang menangani kegagalan nyata.\nHitung mundur membantu tetapi masih memungkinkan pengiriman ganda. Stiker dan bantuan petugas bergantung pada perhatian orang. Memblokir masukan tanpa penjelasan memperpanjang ketidakpastian.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=18"
     },
     {
       "category": "TKP",
@@ -4646,23 +4646,23 @@
       "category": "TKP",
       "topic": "Anti radikalisme",
       "source": "Tryout",
-      "prompt": "Berita tentang konflik luar negeri mengundang komentar yang menyasar tetangga dari asal tertentu. Apa tindakan Anda?",
+      "prompt": "Seusai pemberitaan konflik luar negeri, rekan Anda merencanakan acara solidaritas. Ia mengusulkan setiap peserta dari negara yang terlibat diminta membacakan penolakan terhadap kekerasan sebelum masuk. Anda turut menyusun tata acara. Apa usulan Anda?",
       "options": [
-        "Ajak anggota membahas berita tanpa menyinggung individu",
-        "Hentikan komentar yang menargetkan, berikan informasi terverifikasi, dan dukung tetangga yang terdampak",
-        "Tutup seluruh pembicaraan berita sampai batas waktu tidak jelas",
-        "Laporkan komentar pada moderator untuk penanganan",
-        "Balas dengan seruan boikot terhadap kelompok lain"
+        "Minta komunitas bersangkutan mengirim satu wakil untuk menyampaikan pendirian kelompoknya.",
+        "Hapus pembacaan khusus dan ganti dengan pengingat tertulis tentang perilaku selama kegiatan.",
+        "Terapkan tata tertib damai bagi semua orang dan buka sesi solidaritas secara sukarela tanpa mengelompokkan asal peserta.",
+        "Beri peserta dari negara terkait pilihan mengirim pernyataan secara pribadi kepada panitia.",
+        "Pertahankan pembacaan khusus agar peserta lain merasa mendapatkan jaminan keamanan."
       ],
       "weights": [
         3,
+        4,
         5,
         2,
-        4,
         1
       ],
-      "explanation": "Konflik luar negeri tidak boleh dijadikan alasan mendiskriminasi orang di sekitar.\nPelaporan memulai proses penanganan. Menghentikan serangan saat itu juga dan memberi informasi yang benar mengurangi dampak sambil menunggu moderator bertindak.",
-      "referenceUrl": "https://www.detik.com/edu/detikpedia/d-7581288/50-contoh-soal-skd-cpns-2024-lengkap-ada-twk-tiu-dan-tkp/amp"
+      "explanation": "Tujuan acara adalah solidaritas. Menuntut seseorang membuktikan sikap berdasarkan asalnya membebankan kepadanya tanggung jawab atas tindakan pihak lain.\nAturan perilaku yang berlaku umum menjaga ketertiban. Sesi sukarela juga memberi ruang menyampaikan solidaritas. Pengingat tertulis menghapus tekanan tetapi kurang membuka kesempatan berpartisipasi. Perwakilan dan pernyataan privat masih menandai kelompok tertentu. Pembacaan wajib paling menekan.",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=18"
     },
     {
       "category": "TKP",
@@ -4756,22 +4756,22 @@
       "category": "TIU",
       "topic": "Soal cerita",
       "source": "Tryout",
-      "prompt": "Ayumi membeli 30 kotak seharga Rp360.000. Sebanyak 5 rusak dan sisanya terjual dengan harga Rp16.000 per kotak. Berapa laba penjualannya dalam ribu rupiah?",
+      "prompt": "Ayumi membeli 30 kotak seharga Rp360.000. Lima kotak rusak tanpa nilai jual. Sebanyak 15 kotak telah laku dengan harga Rp16.000 per kotak. Jika sisa kotak yang layak dijual habis dengan harga seragam, berapa harga minimum per kotak agar Ayumi tidak rugi?",
       "options": [
-        "30",
-        "35",
-        "50",
-        "45",
-        "40"
+        "Rp10.000",
+        "Rp16.000",
+        "Rp12.000",
+        "Rp15.000",
+        "Rp14.400"
       ],
       "weights": [
         0,
         0,
+        5,
         0,
-        0,
-        5
+        0
       ],
-      "explanation": "Ubah semua nilai uang ke ribuan rupiah. Dari 30 kotak, hanya 30 − 5 = 25 yang menghasilkan uang. Modal tetap 360 karena lima kotak rusak juga sudah dibeli. Laba adalah uang penjualan dikurangi seluruh modal tersebut.\nPenerimaan 25 × 16 = 400 ribu. Setelah dikurangi biaya 360 ribu, laba 40 ribu.",
+      "explanation": "Titik impas tercapai ketika seluruh hasil penjualan sama dengan modal. Lima belas kotak menghasilkan 15 × Rp16.000 = Rp240.000. Kekurangan untuk menutup modal adalah Rp120.000.\nKotak layak yang belum terjual tinggal 30 − 5 − 15 = 10. Bagi kekurangan itu dengan 10 sehingga harganya Rp12.000 per kotak. Membagi modal awal dengan 25 mengabaikan penjualan yang sudah terjadi.",
       "referenceUrl": "https://tirto.id/contoh-soal-cat-bkn-skd-cpns-dan-jawabannya-gEU6"
     },
     {
@@ -4977,7 +4977,7 @@
       "category": "TIU",
       "topic": "Analogi figural",
       "source": "Tryout",
-      "prompt": "Pasangan kiri menjadi contoh. Gambar apa yang melengkapi pasangan kanan?",
+      "prompt": "Amati perubahan penanda sudut, arah panah, dan titik pada pasangan pertama. Kartu mana yang memenuhi ketiga pola sekaligus?",
       "options": [
         "Panah ke kanan atas, lingkaran kosong di kanan atas, 3 titik",
         "Panah ke kanan bawah, lingkaran isi di kanan atas, 3 titik",
