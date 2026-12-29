@@ -240,7 +240,6 @@ a.history-row:hover .history-label strong { color: var(--blue-deep); text-decora
 .lesson small { display: block; margin-top: 14px; color: var(--muted); }
 .lesson > .back-link { margin-top: 12px; }
 .explanation .btn { margin-top: 10px; }
-.question-actions [data-action="study-answer"] { flex-basis: 100%; }
 .question-actions .btn { flex-grow: 1; }
 .question-panel { padding: clamp(14px, 2.45vw, 25px); min-width: 0; }
 .question-meta { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .82rem; }
@@ -284,7 +283,6 @@ button.option:hover, .option.selected { border-color: #8495ee; background: #f0f2
 .palette-legend span { display: flex; align-items: center; gap: 4px; }
 .legend { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
 .legend.answered { background: #b9c4fc; }
-.legend.pending, .number.pending { border: 1px dashed var(--blue); color: var(--blue-deep); }
 .legend.marked { background: #d88a22; }
 .number-grid { max-height: 48vh; overflow-y: auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
 .number {
