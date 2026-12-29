@@ -189,11 +189,14 @@ function attemptSummary(row) {
     scores[questions[index].category] += answer.points;
     totalMs += answer.elapsed ?? 0;
   }
-  return {
+  const progress = {
     id: row.id, mode: row.mode, category: row.category, topic: row.topic, showTotal: Boolean(row.show_total),
     started: row.started, finished: row.finished, deadline: row.deadline,
-    answered: Object.keys(answers).length, size: questions.length,
-    scores, total: Object.values(scores).reduce((sum, score) => sum + score, 0), totalMs,
+    answered: Object.keys(answers).length, size: questions.length, totalMs,
+  };
+  if (!row.finished) return progress;
+  return {
+    ...progress, scores, total: Object.values(scores).reduce((sum, score) => sum + score, 0),
     meetsThreshold: categories.every(category => scores[category] >= limits[category]),
   };
 }
@@ -215,21 +218,20 @@ function publicAttempt(row) {
   const questions = JSON.parse(row.questions);
   const answers = JSON.parse(row.answers);
   const opened = JSON.parse(row.opened);
-  const immediateFeedback = row.mode === 'study' || row.mode === 'free';
   const items = questions.map((question, index) => {
     const { id, category, topic, source, prompt, options, weights, explanation } = question;
     const item = { id, category, topic, source, prompt, options, imagePath: question.imagePath,
       opened: typeof opened[index] === 'number' ? opened[index] : undefined };
-    if (row.finished || (immediateFeedback && answers[index])) {
+    if (row.finished) {
       return { ...item, weights, explanation, referenceUrl: question.referenceUrl, answer: answers[index] };
     }
-    if (answers[index]) item.answer = { choice: answers[index].choice };
+    const answer = answers[index];
+    if (answer) {
+      item.answer = { choice: answer.choice };
+      if (row.mode === 'study') item.answer.elapsed = answer.elapsed;
+    }
     return item;
   });
-  if (!immediateFeedback && !row.finished) {
-    const { scores, total, meetsThreshold, ...progress } = summary;
-    return { ...progress, items, now: Date.now() };
-  }
   return { ...summary, items, now: Date.now() };
 }
 
@@ -357,12 +359,11 @@ async function changeAttempt(db, user, id, action, input) {
   const questions = JSON.parse(row.questions);
   const answers = JSON.parse(row.answers);
   const study = row.mode === 'study';
-  const immediateFeedback = study || row.mode === 'free';
   if (!Number.isInteger(index) || !questions[index]) throw new ApiError(400, 'Nomor soal tidak valid.');
   const path = '$."' + index + '"';
   if (action === 'open' && study) {
     // A number is a running start time (also used by older sessions).
-    // Pause the previous clock, even when jumping to a checked question.
+    // Pause the previous clock, even when returning to an answered question.
     const clocks = JSON.parse(row.opened);
     for (const [key, start] of Object.entries(clocks)) {
       if (typeof start === 'number' && !answers[key]) clocks[key] = { elapsed: Math.max(0, now - start) };
@@ -373,16 +374,16 @@ async function changeAttempt(db, user, id, action, input) {
     if (!result.meta.changes) throw new ApiError(409, 'Sesi berubah. Muat ulang untuk melanjutkan.');
   }
   if (action === 'answer') {
-    if (immediateFeedback && answers[index]) return publicAttempt(row);
     const choice = input.choice;
     if (!Number.isInteger(choice) || choice < 0 || choice > 4) throw new ApiError(400, 'Pilih satu jawaban.');
     const opened = JSON.parse(row.opened)[index];
-    if (study && typeof opened !== 'number') throw new ApiError(409, 'Buka soal sebelum menjawab.');
-    const answer = { choice, points: questions[index].weights[choice], elapsed: study ? Math.max(0, now - opened) : null };
-    await run(db, `UPDATE attempts SET answers = CASE WHEN mode IN ('study', 'free')
-      THEN json_insert(answers, ?, json(?)) ELSE json_set(answers, ?, json(?)) END
+    if (study && !answers[index] && typeof opened !== 'number') throw new ApiError(409, 'Buka soal sebelum menjawab.');
+    // Revisiting a question should not add time spent on other questions.
+    const elapsed = study ? (answers[index]?.elapsed ?? Math.max(0, now - opened)) : null;
+    const answer = { choice, points: questions[index].weights[choice], elapsed };
+    await run(db, `UPDATE attempts SET answers = json_set(answers, ?, json(?))
       WHERE id = ? AND finished IS NULL AND (deadline IS NULL OR deadline > ?)`,
-      path, JSON.stringify(answer), path, JSON.stringify(answer), id, now);
+      path, JSON.stringify(answer), id, now);
   }
   return publicAttempt(await getAttempt(db, user, id));
 }

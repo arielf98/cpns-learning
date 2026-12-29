@@ -129,6 +129,42 @@ test('the curated built-in bank still starts a full CAT with 110 distinct items'
     attempt.items.filter(item => item.category === category).length), [30, 35, 45]);
 });
 
+test('all modes persist the latest selection and hide scores until completion', async t => {
+  const { request, finish } = await fixture(t, { seed: true });
+  const topic = (await request('/topics')).find(item => item.category === 'TIU').topic;
+  for (const config of [
+    { mode: 'study', topic }, { mode: 'study' }, { mode: 'free' }, { mode: 'subtest' }, { mode: 'cat' },
+  ]) {
+    const attempt = await request('/attempts', { category: 'TIU', ...config });
+    const path = '/attempts/' + attempt.id;
+    if (config.mode === 'study') await request(path + '/open', { index: 0 });
+    const choose = choice => request(path + '/answer', { index: 0, choice });
+    const first = await choose(4);
+    const changed = await choose(0);
+    const resumed = await request(path);
+    assert.equal(first.items[0].answer.choice, 4);
+    assert.equal(resumed.items[0].answer.choice, 0);
+    const activity = await request('/activity?view=history');
+    const summary = [...activity.active, ...activity.practiceActive].find(item => item.id === attempt.id);
+    for (const active of [first, changed, resumed, summary]) {
+      assert.equal(active.answered, 1);
+      assert.equal(active.total, undefined);
+      assert.equal(active.scores, undefined);
+      assert.equal(active.meetsThreshold, undefined);
+      for (const item of active.items ?? []) {
+        assert.equal(item.weights, undefined);
+        assert.equal(item.explanation, undefined);
+        assert.equal(item.answer?.points, undefined);
+      }
+    }
+    const result = await finish(attempt);
+    assert.equal(result.items[0].answer.choice, 0);
+    assert.equal(result.total, result.items[0].weights[0]);
+    assert.ok(result.items[0].explanation);
+    assert.deepEqual((await choose(2)).items[0].answer, result.items[0].answer);
+  }
+});
+
 test('subtests use the selected category, full quota and their own deadline', async t => {
   const { request, finish } = await fixture(t, { seed: true, limit: 1 });
   let firstTwk;
@@ -179,7 +215,7 @@ test('an expired subtest rejects late answers and distinct active questions dete
   assert.match(error.error, /35 soal aktif TIU.*tersedia 1\./);
 });
 
-test('free practice opens every number and shows feedback only after that question is checked', async t => {
+test('free practice saves edits and reveals feedback only at the end', async t => {
   const { add, request, finish } = await fixture(t, { limit: 3 });
   add('a', 'Soal pertama.');
   add('b', 'Soal kedua.');
@@ -192,11 +228,12 @@ test('free practice opens every number and shows feedback only after that questi
 
   const first = await request(`/attempts/${attempt.id}/answer`, { index: 2, choice: 1 });
   assert.equal(first.items[2].answer.choice, 1);
-  assert.equal(first.items[2].explanation, 'Pembahasan.');
-  assert.equal(first.items[0].explanation, undefined);
-  const retry = await request(`/attempts/${attempt.id}/answer`, { index: 2, choice: 2 });
-  assert.equal(retry.items[2].answer.choice, 1);
-  await finish(attempt);
+  assert.equal(first.items[2].explanation, undefined);
+  const changed = await request(`/attempts/${attempt.id}/answer`, { index: 2, choice: 2 });
+  assert.deepEqual(changed.items[2].answer, { choice: 2 });
+  const result = await finish(attempt);
+  assert.equal(result.items[2].explanation, 'Pembahasan.');
+  assert.equal(result.total, result.items[2].weights[2]);
 
   const activity = await request('/activity?view=history');
   assert.equal(activity.practiceRecent[0].id, attempt.id);
@@ -213,7 +250,7 @@ test('topic countdown scales the subtest pace to the actual number of questions'
   }
 });
 
-test('topic countdown survives navigation and only checked answers before expiry count', async t => {
+test('topic countdown survives navigation and only the last choice saved before expiry counts', async t => {
   const { request, sql, add } = await fixture(t);
   add('a', 'Soal pertama.');
   add('b', 'Soal kedua.');
@@ -222,9 +259,10 @@ test('topic countdown survives navigation and only checked answers before expiry
   assert.equal(session.deadline - session.started, 110_000);
   const path = '/attempts/' + session.id;
   await request(path + '/open', { index: 0 });
-  const checked = await request(path + '/answer', { index: 0, choice: 0 });
-  assert.equal(checked.items[0].explanation, 'Pembahasan.');
-  assert.equal(checked.items[1].weights, undefined);
+  await request(path + '/answer', { index: 0, choice: 0 });
+  const changed = await request(path + '/answer', { index: 0, choice: 3 });
+  assert.equal(changed.items[0].explanation, undefined);
+  assert.equal(changed.items[0].weights, undefined);
   assert.equal((await request(path + '/open', { index: 1 })).deadline, session.deadline);
   assert.equal((await request(path)).deadline, session.deadline);
   const deadline = Date.now() - 1;
@@ -232,11 +270,12 @@ test('topic countdown survives navigation and only checked answers before expiry
   const result = await request(path + '/answer', { index: 1, choice: 0 });
   assert.equal(result.finished, deadline);
   assert.equal(result.answered, 1);
-  assert.equal(result.total, checked.total);
+  assert.equal(result.items[0].answer.choice, 3);
+  assert.equal(result.total, result.items[0].weights[3]);
   assert.equal(result.items[1].explanation, 'Pembahasan.');
 });
 
-test('study allows jumps and pauses the per-question clock without leaking unchecked keys', async t => {
+test('study allows jumps and pauses the per-question clock and keeps the original duration on edits', async t => {
   const { request, add, sql, start, finish } = await fixture(t);
   for (const id of ['a', 'b', 'c']) add(id, id);
   const session = await start('Berhitung');
@@ -252,20 +291,20 @@ test('study allows jumps and pauses the per-question clock without leaking unche
   assert.ok(paused[0].elapsed >= 5000);
   paused[2] -= 30000;
   sql.prepare('UPDATE attempts SET opened = ?').run(JSON.stringify(paused));
-  const checked = await request(path + '/answer', { index: 2, choice: 0 });
-  assert.equal(checked.items[2].explanation, 'Pembahasan.');
-  assert.ok(checked.items[2].answer.elapsed >= 30000);
-  assert.equal(checked.items[0].weights, undefined);
-  const retry = await request(path + '/answer', { index: 2, choice: 1 });
-  assert.equal(retry.items[2].answer.choice, 0);
+  const saved = await request(path + '/answer', { index: 2, choice: 0 });
+  assert.equal(saved.items[2].explanation, undefined);
+  assert.ok(saved.items[2].answer.elapsed >= 30000);
+  assert.equal(saved.items[2].weights, undefined);
   const resumed = await request(path + '/open', { index: 0 });
   assert.ok(resumed.now - resumed.items[0].opened >= paused[0].elapsed);
   assert.ok(resumed.now - resumed.items[0].opened < 30000);
   const reviewed = await request(path + '/open', { index: 2 });
   assert.equal(reviewed.items[0].opened, undefined);
+  const changed = await request(path + '/answer', { index: 2, choice: 1 });
+  assert.equal(changed.items[2].answer.choice, 1);
   const result = await finish(session);
   assert.equal(result.answered, 1);
-  assert.equal(result.totalMs, checked.items[2].answer.elapsed);
+  assert.equal(result.totalMs, saved.items[2].answer.elapsed);
   assert.ok(result.items.every(q => q.weights && q.explanation));
 });
 
@@ -297,7 +336,7 @@ test('mixed study can use subtest-sized sets with no deadline when the admin lim
     assert.ok(attempt.items.every(q => q.category === category && !q.weights && !q.explanation));
     await request('/attempts/' + attempt.id + '/open', { index: count - 1 });
     const updated = await request('/attempts/' + attempt.id + '/answer', { index: count - 1, choice: 0 });
-    assert.ok(updated.items.at(-1).explanation);
+    assert.equal(updated.items.at(-1).explanation, undefined);
     assert.equal(updated.items[0].explanation, undefined);
   }
 });
@@ -329,7 +368,8 @@ test('the corrected TKP rubric gives a second payment the lowest score after cho
   const choice = attempt.items[0].options.findIndex(option => option.startsWith('Menyarankan pembayaran kedua'));
   assert.ok(choice >= 0);
   await request(`/attempts/${attempt.id}/open`, { index: 0 });
-  const result = await request(`/attempts/${attempt.id}/answer`, { index: 0, choice });
+  await request(`/attempts/${attempt.id}/answer`, { index: 0, choice });
+  const result = await request(`/attempts/${attempt.id}/finish`, {});
 
   assert.equal(result.items[0].answer.points, 1);
   assert.match(result.items[0].explanation, /biaya ganda/);
